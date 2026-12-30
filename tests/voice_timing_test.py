@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import numpy as np
 from voice import trim,speech_tail_ratio,scene_pause
-from speech_qa import Word,assess,normalized,spoken_form,strip_detached_tail
+from speech_qa import Word,assess,normalized,spoken_form,strip_detached_tail,add_sentence_pauses,cut_guarded_utterance
 
 class VoiceTimingTest(unittest.TestCase):
  def test_quiet_final_phone_kept_with_release(self):
@@ -49,5 +49,24 @@ class VoiceTimingTest(unittest.TestCase):
   sr=48000;t=np.arange(sr)/sr;body=(np.sin(2*np.pi*200*t)*np.linspace(.5,.002,sr)).astype(np.float32);x=np.concatenate([body,np.zeros(sr//4)])
   cleaned,report=strip_detached_tail(x,sr,.92)
   self.assertIsNone(report);np.testing.assert_array_equal(x,cleaned)
+
+ def test_short_period_pause_inserted_in_quiet_valley(self):
+  sr=48000;body=lambda sec: (np.sin(np.arange(round(sr*sec))*2*np.pi*200/sr)*.3).astype(np.float32)
+  x=np.concatenate([body(.2),np.zeros(round(sr*.03),np.float32),body(.4),np.zeros(round(sr*.1),np.float32)])
+  words=[Word('ra',.0,.2),Word('trung',.23,.43),Word('cu',.43,.63)]
+  y,w,r=add_sentence_pauses(x,sr,'Ra. Chung cư.',words)
+  self.assertEqual(len(r),1);self.assertFalse(r[0]['needsRetake']);self.assertAlmostEqual(r[0]['inserted'],.19,places=2);self.assertAlmostEqual(w[1].start,.42,places=2)
+ def test_voiced_boundary_needs_retake_not_cut(self):
+  sr=48000;x=(np.sin(np.arange(sr)*2*np.pi*200/sr)*.3).astype(np.float32)
+  y,w,r=add_sentence_pauses(x,sr,'Ra. Cư.',[Word('ra',0,.5),Word('cu',.5,1.)]);self.assertTrue(r[0]['needsRetake']);np.testing.assert_array_equal(x,y)
+
+ def test_guard_cut_preserves_reference_and_removes_continuation(self):
+  sr=48000;wave=lambda n:(np.sin(np.arange(n)*2*np.pi*180/sr)*.3).astype(np.float32)
+  x=np.concatenate([wave(round(.45*sr)),np.zeros(round(.25*sr),np.float32),wave(round(.5*sr))]);words=[Word('buoc',0,.2),Word('ra',.2,.45),Word('do',.7,.85),Word('la',.85,1),Word('dieu',1,1.1),Word('quan',1.1,1.15),Word('trong',1.15,1.2)]
+  y,w,r=cut_guarded_utterance(x,sr,'Bước ra.','Đó là điều quan trọng.',words)
+  self.assertTrue(r['ok']);self.assertEqual([z.token for z in w],['buoc','ra']);self.assertGreater(len(y)/sr,.45);self.assertLess(len(y)/sr,.7)
+ def test_guard_rejects_short_final_word(self):
+  sr=48000;data=np.zeros(sr,dtype=np.float32);words=[Word('ra',0,.1),Word('do',.4,.5),Word('la',.5,.6),Word('dieu',.6,.7),Word('quan',.7,.8),Word('trong',.8,.9)]
+  y,w,r=cut_guarded_utterance(data,sr,'Ra.','Đó là điều quan trọng.',words);self.assertFalse(r['ok']);self.assertIn('short',r['reason'])
 
 if __name__=='__main__':unittest.main()

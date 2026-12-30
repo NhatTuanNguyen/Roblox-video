@@ -6,7 +6,7 @@ import soundfile as sf
 from scipy import signal
 from zerotts import ZeroTTS
 from zerotts.voices import load_voice_dir
-from speech_qa import SpeechRecognizer,assess,spoken_form,normalized,sentence_groups,strip_detached_tail,Word
+from speech_qa import SpeechRecognizer,assess,spoken_form,normalized,sentence_groups,strip_detached_tail,add_sentence_pauses,cut_guarded_utterance,Word
 
 SR=48000
 def ff(args):subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y',*map(str,args)],check=True)
@@ -89,16 +89,21 @@ def audio_key(ep,assets,seed):
  h.update(Path(__file__).read_bytes());h.update(Path(__file__).with_name('speech_qa.py').read_bytes());h.update(str(seed).encode())
  return h.hexdigest()
 def main():
- p=argparse.ArgumentParser();p.add_argument('episode',type=Path);p.add_argument('--assets',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--seed',type=int,default=9);a=p.parse_args()
- ep=json.loads(a.episode.read_text(encoding='utf-8'));out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);assets=a.assets.resolve()
+ p=argparse.ArgumentParser();p.add_argument('episode',type=Path);p.add_argument('--assets',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--seed',type=int,default=9);p.add_argument('--approved-take',action='append',default=[],help='scene-id=directory with user-approved voice take');a=p.parse_args()
+ ep=json.loads(a.episode.read_text(encoding='utf-8'));out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);assets=a.assets.resolve();approved={k:Path(v).resolve() for k,v in (x.split('=',1) for x in a.approved_take)}
  voice_dir=assets/'boxy';meta=json.loads((voice_dir/'meta.json').read_text(encoding='utf-8'))
- tempo=min(float(meta.get('tempo',1.15)),1.06); cfg=float(meta.get('cfg_scale',1.5));eq=meta.get('eq','')
+ tempo=min(float(meta.get('tempo',1.15)),1.0); cfg=float(meta.get('cfg_scale',1.5));eq=meta.get('eq','')
  if not .75<=tempo<=1.5 or not .5<=cfg<=3:raise SystemExit('Invalid voice preset settings')
  if eq and not re.fullmatch(r'entry\(-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?\)(?:;entry\(-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?\))*',eq):raise SystemExit('Invalid EQ preset')
  track=None if ep['music']=='none' else assets/'music'/f"{ep['music']}.mp3"
  if track and not track.is_file():raise SystemExit('Music is missing: '+str(track))
  # Verified local asset fingerprints guard against stale audio when the script changes.
  key=audio_key(ep,assets,a.seed)
+ if approved:
+  h=hashlib.sha256(key.encode())
+  for name,directory in sorted(approved.items()):
+   h.update(name.encode());h.update((directory/'voice-segments/00-00.wav').read_bytes());h.update((directory/'voice-segments/00-00-verified.json').read_bytes())
+  key=h.hexdigest()
  if all((out/f).is_file() for f in ['mix.wav','voice.wav','timeline.json','captions.ass','audio-key.txt','speech-quality.json']) and (out/'audio-key.txt').read_text()==key:
   print('Reusing matched narration and mix',flush=True);return
  tts=ZeroTTS.from_pretrained('zeroweight-ai/ZeroTTS',intra_op_num_threads=max(1,min(8,int(os.getenv('STORYFORGE_TTS_THREADS','4')))));v=load_voice_dir(str(voice_dir));native=int(tts.sample_rate)
@@ -114,12 +119,13 @@ def main():
    if saved.get('key')==sk and sr==SR and saved.get('verified') and len(data)==saved.get('samples'):
     return data,saved,[Word(w['token'],w['start'],w['end']) for w in saved['words']]
   raw=segments/(stem+'-raw.wav');last_error=''
-  for attempt in range(7):
+  for attempt in range(4 if j==0 and len(sentence_groups(text))>1 else 7):
    np.random.seed(a.seed+i*100+j*13+seed_offset+attempt*5)
    extra=[2,2,3,1,3,2,4][attempt]
-   generated=tts.synthesize(spoken_form(text),voice=v,cfg_scale=cfg,eoa_extra_frames=extra)
-   ratio=speech_tail_ratio(generated,native)
-   if ratio>.018: last_error=f'active endpoint {ratio:.4f}';continue
+   # The temporary phrase moves the intended ending away from ZeroTTS EOA. It is cut, never delivered.
+   guard='Đó là điều quan trọng.'
+   spoken=spoken_form(text);guarded=spoken.rstrip(' .!?…’”\"')+('…' if attempt%2 else '.')+' '+guard
+   generated=tts.synthesize(guarded,voice=v,cfg_scale=cfg,eoa_extra_frames=extra)
    wav=trim(generated,native)
    if len(wav)<native*.15: last_error='speech too short';continue
    sf.write(raw,wav/max(abs(wav).max(),.001)*.62,native)
@@ -127,12 +133,20 @@ def main():
    if eq:filters+=f",firequalizer=gain_entry='{eq}'"
    # No per-sentence loudness normalization: preserve consistent tone, mix once at the end.
    ff(['-i',raw,'-af',filters,'-ar',SR,'-ac',1,processed]);data,sr=sf.read(processed,dtype='float32')
-   w=asr.recognize(data,SR);r=assess(text,w)
+   w=asr.recognize(data,SR);data,w,guard_report=cut_guarded_utterance(data,SR,text,guard,w)
+   if data is None:last_error=str(guard_report);print(f'Retake guard {stem} #{attempt+1}: {last_error}',flush=True);continue
+   ratio=speech_tail_ratio(data,SR)
+   if ratio>.018:last_error=f'active endpoint {ratio:.4f}';continue
+   r=assess(text,w)
    if not r['ok']:
     last_error=f"coverage={r['coverage']:.2f}, endings={r['failedEndings']}, extra={r['extraTail'][:5]}";print(f'Retake {stem} #{attempt+1}: {last_error}',flush=True);continue
    # The ASR word endpoint is only an estimate. Preserve an actual quiet release, never chop audible speech.
    final_word=float(r['lastWordEnd']);data,detached=strip_detached_tail(data,SR,final_word)
    if detached:print(f'Removed isolated post-word fragment {stem}: {detached}',flush=True)
+   data,w,pauses=add_sentence_pauses(data,SR,text,w)
+   if any(q.get('needsRetake') for q in pauses):last_error='no quiet boundary for a verified sentence pause';print(f'Retake {stem} #{attempt+1}: {last_error}',flush=True);continue
+   r=assess(text,w);final_word=float(r['lastWordEnd'])
+   if pauses:print(f'Punctuation pauses {stem}: {pauses}',flush=True)
    win=max(8,round(SR*.020));power=signal.convolve(data*data,np.ones(win,np.float32)/win,mode='same',method='fft');active=np.flatnonzero(power>max(float(power.max())*.00008,1e-9))
    if not len(active):last_error='silence';continue
    final_word=float(r['lastWordEnd']);active_end=(int(active[-1])+1)/SR
@@ -142,7 +156,7 @@ def main():
    if keep<=0 or actual_end>len(data)/SR+.04:last_error='ASR endpoint outside audio';continue
    data=data[:keep].copy();fade=min(len(data)//2,round(SR*.010));data[:fade]*=np.linspace(0,1,fade,dtype=np.float32);data[-fade:]*=np.linspace(1,0,fade,dtype=np.float32)
    sf.write(processed,data,SR)
-   report={'key':sk,'verified':True,'text':text,'rawTailEnergyRatio':ratio,'eoaExtraFrames':extra,'seedOffset':seed_offset+attempt*5,'coverage':r['coverage'],'transcript':r['transcript'],'lastWordEnd':final_word,'speechEnd':actual_end,'detachedTailRemoved':detached,'samples':len(data),'words':[dict(token=x.token,start=x.start,end=x.end) for x in w]}
+   report={'key':sk,'verified':True,'text':text,'rawTailEnergyRatio':ratio,'eoaExtraFrames':extra,'seedOffset':seed_offset+attempt*5,'coverage':r['coverage'],'transcript':r['transcript'],'lastWordEnd':final_word,'speechEnd':actual_end,'detachedTailRemoved':detached,'sentencePauses':pauses,'guard':guard_report,'samples':len(data),'words':[dict(token=x.token,start=x.start,end=x.end) for x in w]}
    cached.write_text(json.dumps(report,ensure_ascii=False,indent=2));return data,report,w
   raise ValueError(f"Could not verify utterance {stem}: {last_error}; text={text}")
  def actual_captions(text,start,report,words):
@@ -162,20 +176,28 @@ def main():
   scene_start=pos;pos+=round(.03*SR);voice_start=pos/SR
   text=s['narration'];offsets=s.get('voiceSeedOffsets',[])
   # Read the entire natural scene in one take. If the model cannot verify a long take, split only at real sentence ends.
-  try:
-   candidates=[(text,*generate(text,i,0,0))]
-  except ValueError as first_error:
-   parts=sentence_groups(text)
-   if len(parts)<2:raise
-   print(f'Whole-scene retakes failed; retry natural sentences for {s["id"]}',flush=True)
-   candidates=[]
-   for j,part in enumerate(parts):candidates.append((part,*generate(part,i,j+1,offsets[j] if j<len(offsets) else 0)))
+  if s['id'] in approved:
+   d=approved[s['id']]/'voice-segments';m=json.loads((d/'00-00-verified.json').read_text());data,sr=sf.read(d/'00-00.wav',dtype='float32');w=[Word(**x) for x in m['words']]
+   if sr!=SR or not m.get('userApproved') or m['text']!=text or not assess(text,w)['ok']:raise ValueError('Approved take does not match the requested scene')
+   # Keep the exact user-approved waveform. Verification and caption alignment still apply.
+   win=max(8,round(SR*.02));power=signal.convolve(data*data,np.ones(win,np.float32)/win,mode='same',method='fft');active=np.flatnonzero(power>max(float(power.max())*.00008,1e-9));speech_end=max(m['lastWordEnd'],(int(active[-1])+1)/SR)
+   report={**m,'speechEnd':speech_end,'detachedTailRemoved':None,'sentencePauses':[],'guard':{'userApproved':True},'eoaExtraFrames':0,'seedOffset':0}
+   sf.write(segments/f'{i:02}-00.wav',data,SR);(segments/f'{i:02}-00-verified.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+   candidates=[(text,data,report,w)]
+  else:
+   try:candidates=[(text,*generate(text,i,0,0))]
+   except ValueError as first_error:
+    parts=sentence_groups(text)
+    if len(parts)<2:raise
+    print(f'Whole-scene retakes failed; retry natural sentences for {s["id"]}',flush=True)
+    candidates=[]
+    for j,part in enumerate(parts):candidates.append((part,*generate(part,i,j+1,offsets[j] if j<len(offsets) else 0)))
   for j,(utterance,data,report,words) in enumerate(candidates):
    start=pos/SR;clips.append((pos,data));word_end=start+report['speechEnd'];clip_end=pos+len(data)
    actual_captions(utterance,start,report,words)
-   qa.append(dict(sceneId=s['id'],sentence=j,text=utterance,voiceStart=start,voiceEnd=word_end,clipEnd=clip_end/SR,**{k:report[k] for k in ('verified','coverage','transcript','rawTailEnergyRatio','eoaExtraFrames','seedOffset','detachedTailRemoved')}))
+   qa.append(dict(sceneId=s['id'],sentence=j,text=utterance,voiceStart=start,voiceEnd=word_end,clipEnd=clip_end/SR,**{k:report[k] for k in ('verified','coverage','transcript','rawTailEnergyRatio','eoaExtraFrames','seedOffset','detachedTailRemoved','sentencePauses','guard')}))
    # Short controlled pause from the last audible sound, not additive tail + gap.
-   pos=max(clip_end,math.ceil((word_end+.16)*SR)) if j+1<len(candidates) else clip_end
+   pos=max(clip_end,math.ceil((word_end+.23)*SR)) if j+1<len(candidates) else clip_end
   voice_end=word_end;hold=scene_pause(text,i==len(ep['scenes'])-1);pos=max(pos,math.ceil((voice_end+hold)*SR))
   frame_end=math.ceil(pos*fps/SR);pos=round(frame_end*SR/fps)
   timeline.append(dict(sceneId=s['id'],start=scene_start/SR,end=frame_end/fps,frames=frame_end-round(scene_start*fps/SR),voiceStart=voice_start,voiceEnd=voice_end,postVoiceHold=frame_end/fps-voice_end))

@@ -14,7 +14,7 @@ const args=parseArgs({allowPositionals:true,options:{
  assets:{type:'string',default:'assets/private'},out:{type:'string'},
  preview:{type:'boolean',default:false},silent:{type:'boolean',default:false},
  width:{type:'string',default:'720'},'output-width':{type:'string',default:'1080'},
- seed:{type:'string',default:'9'},'full-quality':{type:'boolean',default:false},help:{type:'boolean'}
+ seed:{type:'string',default:'9'},'approved-take':{type:'string',multiple:true},'full-quality':{type:'boolean',default:false},help:{type:'boolean'}
 }});
 if(args.values.help){console.log('npm run render -- episodes/nguoi-thua.json [--assets assets/private] [--preview|--silent] [--width 720] [--full-quality]');process.exit(0)}
 const epPath=path.resolve(args.positionals[0]??path.join(root,'episodes/nguoi-thua.json'));
@@ -47,7 +47,7 @@ else {
  const assetDir=path.resolve(args.values.assets);
  if(!fs.existsSync(path.join(assetDir,'boxy/voice.npz')))throw new Error('Import the authorized Boxy bundle first: python scripts/import-assets.py PATH_TO_ZIP');
  const python=process.env.STORYFORGE_PYTHON??(process.platform==='win32'?'python':'python3');
- run(python,[path.join(root,'scripts/voice.py'),epFile,'--assets',assetDir,'--out',out,'--seed',args.values.seed]);
+ run(python,[path.join(root,'scripts/voice.py'),epFile,'--assets',assetDir,'--out',out,'--seed',args.values.seed,...(args.values['approved-take']??[]).flatMap(x=>['--approved-take',x])]);
  timeline=JSON.parse(fs.readFileSync(path.join(out,'timeline.json'),'utf8'));
  // Narration must end before the camera cut, not exactly on it.
  if(timeline.some(t=>t.end-t.voiceEnd<.379))throw new Error('Voice timing lacks the required 380 ms scene hold');

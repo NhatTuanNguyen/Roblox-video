@@ -109,3 +109,78 @@ def strip_detached_tail(data,sr,last_word_end):
    cutoff=min(len(a),max(round(last_word_end*sr),begin*w+min(i-begin,8)*w))
    return a[:cutoff].copy(),{'gapStart':gap_start,'gapMs':round((i-begin)*w/sr*1000,1),'fragmentStart':i*w/sr,'removedSeconds':(len(a)-cutoff)/sr,'cutoff':cutoff/sr}
  return a,None
+
+def add_sentence_pauses(data,sr,text,words,min_pause=.22):
+ """Add natural full-stop pauses only at a quiet acoustic valley between verified words.
+
+ The complete take remains continuous; no syllable is synthesized or cut separately.
+ Returned word timestamps include the inserted silence, for caption alignment.
+ """
+ import numpy as np,math
+ a=np.asarray(data,dtype=np.float32);word_list=[Word(x.token,x.start,x.end) for x in words]
+ assessment=assess(text,word_list);mapping=assessment['mapping'];parts=sentence_groups(text);boundaries=[];count=0;unmapped=[]
+ for p in parts[:-1]:
+  count+=len(normalized(p));left=mapping.get(count-1);right=mapping.get(count)
+  # ASR may misrecognize the first syllable of the next sentence while its neighbors align.
+  if right is None and left is not None and mapping.get(count+1)==left+2:right=left+1
+  if left is not None and right is not None and right>left:boundaries.append((left,right,.24 if p.rstrip('”\"').endswith(('!','?')) else min_pause))
+  else:unmapped.append({'afterWord':normalized(p)[-1] if normalized(p) else '', 'inserted':0.,'needsRetake':True,'reason':'sentence boundary not aligned'})
+ # Work from the end so earlier positions remain stable. Later words are shifted as needed.
+ report=list(unmapped)
+ for left,right,target in reversed(boundaries):
+  l,r=word_list[left],word_list[right];mid=(l.end+r.start)/2
+  if l.end-l.start<.18-1e-5:
+   report.append({'afterWord':l.token,'beforeWord':r.token,'inserted':0.,'needsRetake':True,'reason':'sentence-ending syllable too short','duration':l.end-l.start});continue
+  if r.start-l.end>=target-.02:continue
+  w=max(1,round(sr*.01));n=len(a)//w;rms=np.sqrt(np.mean(a[:n*w].reshape(n,w)**2,axis=1));peak=float(rms.max())
+  quiet=max(peak*.025,1e-6);lo=max(0,math.floor((min(l.end,r.start)-.12)*sr/w));hi=min(n,math.ceil((max(l.end,r.start)+.16)*sr/w))
+  runs=[];i=lo
+  while i<hi:
+   if rms[i]>quiet:i+=1;continue
+   start=i
+   while i<n and rms[i]<=quiet:i+=1
+   if i-start>=1:runs.append((start,i))
+  if not runs:
+   report.append({'afterWord':l.token,'beforeWord':r.token,'inserted':0.,'needsRetake':True,'reason':'no safe quiet boundary'});continue
+  # Favor a genuine quiet gap near the recognized boundary rather than silence inside another word.
+  start,end=max(runs,key=lambda q:((q[1]-q[0])*.01-abs(((q[0]+q[1])*w/(2*sr))-mid)*.35))
+  gap=(end-start)*w/sr;need=max(0.,target-gap)
+  if need<.035:continue
+  cut=(start+end)*w//2;added=round(need*sr)
+  # A short click-prevention fade only in the low-energy trough.
+  fade=min(round(sr*.003),cut,len(a)-cut);before=a[:cut].copy();after=a[cut:].copy()
+  if fade:before[-fade:]*=np.linspace(1,0,fade,dtype=np.float32);after[:fade]*=np.linspace(0,1,fade,dtype=np.float32)
+  a=np.concatenate([before,np.zeros(added,dtype=np.float32),after]);delta=added/sr;cut_t=cut/sr
+  for j,q in enumerate(word_list):
+   if j>=right:q.start+=delta;q.end+=delta
+  report.append({'afterWord':l.token,'beforeWord':r.token,'at':cut_t,'originalGap':gap,'inserted':delta,'needsRetake':False})
+ return a,word_list,sorted(report,key=lambda p:p.get('at',0.))
+
+def cut_guarded_utterance(data,sr,text,guard,words,min_final=.18):
+ """Keep an intended utterance before a temporary spoken continuation.
+
+ Speaking a short guard phrase moves the real last word away from model EOA.
+ The guard is never delivered: cut only in a verified quiet valley after the
+ full intended word and before the guard's first word. Retake if uncertain.
+ """
+ import numpy as np,math
+ ref=normalized(text);expected=normalized(text+' '+guard);heard=[w.token for w in words];mapping=align(expected,heard);left=mapping.get(len(ref)-1);right=mapping.get(len(ref))
+ if left is None:return None,None,{'ok':False,'reason':'intended last word missing'}
+ if right is None and mapping.get(len(ref)+1)==left+2:right=left+1
+ if right is None or right<=left:return None,None,{'ok':False,'reason':'guard boundary missing'}
+ ref_words=words[:left+1];r=assess(text,ref_words)
+ if not r['ok']:return None,None,{'ok':False,'reason':'reference transcript failed','coverage':r['coverage'],'endings':r['failedEndings']}
+ L,R=words[left],words[right];dur=L.end-L.start
+ if dur<min_final-1e-5:return None,None,{'ok':False,'reason':'last syllable too short','lastWordDuration':dur}
+ a=np.asarray(data,dtype=np.float32);w=max(1,round(sr*.01));n=len(a)//w;rms=np.sqrt(np.mean(a[:n*w].reshape(n,w)**2,axis=1));quiet=max(float(rms.max())*.025,1e-6)
+ lo=max(0,math.floor((L.end-.10)*sr/w));hi=min(n,math.ceil((R.start+.12)*sr/w));runs=[];i=lo
+ while i<hi:
+  if rms[i]>quiet:i+=1;continue
+  start=i
+  while i<n and rms[i]<=quiet:i+=1
+  if i-start>=4 and (start*w/sr)>=L.end-.055:runs.append((start,i))
+ if not runs:return None,None,{'ok':False,'reason':'no quiet guard cut boundary','lastWordDuration':dur}
+ mid=(L.end+R.start)/2.;start,end=max(runs,key=lambda q:(q[1]-q[0])*.01-abs((q[0]+q[1])*w/(2*sr)-mid)*.35)
+ cut=min(len(a),(start+end)*w//2);x=a[:cut].copy();fade=min(round(sr*.005),len(x));x[-fade:]*=np.linspace(1,0,fade,dtype=np.float32)
+ # No guard audio can be present after the quiet midpoint; word timings stay unaltered.
+ return x,ref_words,{'ok':True,'lastWordDuration':dur,'guardCut':cut/sr,'quietGapMs':(end-start)*w/sr*1000,'coverage':r['coverage']}

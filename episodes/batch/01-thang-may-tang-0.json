@@ -349,7 +349,7 @@
       "id": "mother-outside",
       "set": "hallway",
       "lighting": "suspense",
-      "narration": "Nam thấy mẹ đứng ngoài. Bà vẫy tay, như thể đã chờ cậu rất lâu.",
+      "narration": "Nam thấy mẹ đứng ngoài. Bà vẫy tay, như thể đã chờ cậu rất lâu rồi.",
       "camera": {
         "from": {
           "position": [
