@@ -746,7 +746,7 @@
     },
     {
       "id": "warning",
-      "narration": "Máy in một tờ giấy ghi: “Đừng quay lại.” Khánh lạnh sống lưng. Cậu nhìn xuống tờ giấy, không dám nhúc nhích.",
+      "narration": "Máy in dòng chữ “Đừng quay lại” khiến Khánh lạnh sống lưng, mắt nhìn xuống tờ giấy, người đứng im.",
       "set": "factory",
       "lighting": "night",
       "camera": {
