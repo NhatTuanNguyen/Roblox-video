@@ -129,7 +129,7 @@ def add_sentence_pauses(data,sr,text,words,min_pause=.22):
  report=list(unmapped)
  for left,right,target in reversed(boundaries):
   l,r=word_list[left],word_list[right];mid=(l.end+r.start)/2
-  if l.end-l.start<.18-1e-5:
+  if l.end-l.start<min_syllable_duration(l.token)-1e-5:
    report.append({'afterWord':l.token,'beforeWord':r.token,'inserted':0.,'needsRetake':True,'reason':'sentence-ending syllable too short','duration':l.end-l.start});continue
   if r.start-l.end>=target-.02:continue
   w=max(1,round(sr*.01));n=len(a)//w;rms=np.sqrt(np.mean(a[:n*w].reshape(n,w)**2,axis=1));peak=float(rms.max())
@@ -156,7 +156,12 @@ def add_sentence_pauses(data,sr,text,words,min_pause=.22):
   report.append({'afterWord':l.token,'beforeWord':r.token,'at':cut_t,'originalGap':gap,'inserted':delta,'needsRetake':False})
  return a,word_list,sorted(report,key=lambda p:p.get('at',0.))
 
-def cut_guarded_utterance(data,sr,text,guard,words,min_final=.18):
+def min_syllable_duration(token):
+ # Vietnamese closed syllables with a final consonant naturally release faster than open vowels.
+ # User-reported open endings (ra, ba, lau) retain the stricter 180 ms heuristic.
+ return .18 if token and token[-1] in "aeiouy" else .12
+
+def cut_guarded_utterance(data,sr,text,guard,words,min_final=None):
  """Keep an intended utterance before a temporary spoken continuation.
 
  Speaking a short guard phrase moves the real last word away from model EOA.
@@ -170,8 +175,8 @@ def cut_guarded_utterance(data,sr,text,guard,words,min_final=.18):
  if right is None or right<=left:return None,None,{'ok':False,'reason':'guard boundary missing'}
  ref_words=words[:left+1];r=assess(text,ref_words)
  if not r['ok']:return None,None,{'ok':False,'reason':'reference transcript failed','coverage':r['coverage'],'endings':r['failedEndings']}
- L,R=words[left],words[right];dur=L.end-L.start
- if dur<min_final-1e-5:return None,None,{'ok':False,'reason':'last syllable too short','lastWordDuration':dur}
+ L,R=words[left],words[right];dur=L.end-L.start;minimum=min_syllable_duration(ref[-1]) if min_final is None else min_final
+ if dur<minimum-1e-5:return None,None,{'ok':False,'reason':'last syllable too short','lastWordDuration':dur}
  a=np.asarray(data,dtype=np.float32);w=max(1,round(sr*.01));n=len(a)//w;rms=np.sqrt(np.mean(a[:n*w].reshape(n,w)**2,axis=1));quiet=max(float(rms.max())*.025,1e-6)
  lo=max(0,math.floor((L.end-.10)*sr/w));hi=min(n,math.ceil((R.start+.12)*sr/w));runs=[];i=lo
  while i<hi:
