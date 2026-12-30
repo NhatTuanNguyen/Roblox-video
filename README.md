@@ -27,7 +27,7 @@ python -m pip install -r requirements-voice.txt
 python scripts/import-assets.py /path/to/giong-va-nhac.zip
 ```
 
-The provided bundle is **not** in this public repository. Import a copy that you are authorized to use. The importer copies only expected audio and preset files; it does not run the archive's scripts. The first local ZeroTTS generation downloads model weights (~1 GB). The supplied Boxy metadata controls speaking speed and EQ. No API key is required. If you use a different Python binary, set `STORYFORGE_PYTHON` to its path.
+The provided bundle is **not** in this public repository. Import a copy that you are authorized to use. The importer copies only expected audio and preset files; it does not run the archive's scripts. The first local generation downloads ZeroTTS model weights (~1 GB) and a local multilingual Whisper small speech-check model (~0.5 GB). The supplied Boxy metadata controls speaking speed and EQ. No API key is required. If you use a different Python binary, set `STORYFORGE_PYTHON` to its path.
 
 The renderer uses Playwright-managed Chromium or an explicit `CHROMIUM_PATH`. On compatible Linux systems it can fall back to the optional packaged Chromium when the managed browser is missing. Windows/macOS use the Playwright download or your local Chrome.
 
@@ -45,7 +45,7 @@ npm test
 npm run build
 ```
 
-The spoken production timeline is not estimated from reading speed: each complete sentence is synthesized and measured. The renderer keeps extra codec frames through each utterance’s release, preserves quiet endings, and holds 460–580 ms after the spoken audio before cutting (850 ms on the last scene). Within-sentence caption groups are approximate, not forced word alignment. Running again with identical spoken content/asset fingerprints reuses the matching audio, and frame checkpoints resume an interrupted render when the visual inputs are unchanged.
+The spoken timeline is measured from actual audio. The renderer synthesizes each complete scene in a continuous take, checks the transcript and sentence endings with local multilingual ASR, retries incomplete or extra speech, and preserves a quiet release. Only when a whole scene cannot be verified does it use shorter natural sentences. Cut timing waits 380–430 ms after the last measured sound (650 ms on the final scene), without stacking individual sentence pauses. Caption timing follows aligned ASR words with interpolation for unmatched short phrases; ASR is not a substitute for listening. Running again with identical spoken content/asset fingerprints reuses the matching audio, and frame checkpoints resume an interrupted render when the visual inputs are unchanged.
 
 ## Project layout
 

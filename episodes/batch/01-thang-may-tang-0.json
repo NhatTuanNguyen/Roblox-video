@@ -234,7 +234,7 @@
       "id": "zero",
       "set": "hallway",
       "lighting": "night",
-      "narration": "Cửa thang máy mở ở tầng 0. Nam giật mình khi thấy con số đỏ rực, dù cậu đã bấm tầng trệt.",
+      "narration": "Cửa thang máy mở ở tầng 0. Nam giật mình khi thấy con số đỏ rực, dù cậu đã chọn tầng một.",
       "camera": {
         "from": {
           "position": [

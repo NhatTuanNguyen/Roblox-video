@@ -4,6 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import numpy as np
 from voice import trim,speech_tail_ratio,scene_pause
+from speech_qa import Word,assess,normalized,spoken_form
 
 class VoiceTimingTest(unittest.TestCase):
  def test_quiet_final_phone_kept_with_release(self):
@@ -19,9 +20,21 @@ class VoiceTimingTest(unittest.TestCase):
   a[-sr//5:]=0
   self.assertLess(speech_tail_ratio(a,sr),.001)
  def test_narration_pause_and_final_hold(self):
-  self.assertGreaterEqual(scene_pause('Nhảy lên số ba!'),.58)
-  self.assertGreaterEqual(scene_pause('“Ai đang ở trong?”'),.58)
-  self.assertGreaterEqual(scene_pause('Tôi chạy về nhà.'),.46)
-  self.assertGreaterEqual(scene_pause('Hết.',True),.85)
+  self.assertGreaterEqual(scene_pause('Nhảy lên số ba!'),.43)
+  self.assertGreaterEqual(scene_pause('“Ai đang ở trong?”'),.43)
+  self.assertGreaterEqual(scene_pause('Tôi chạy về nhà.'),.38)
+  self.assertGreaterEqual(scene_pause('Hết.',True),.65)
+
+ def test_qc_rejects_missing_ending_and_extra_tail(self):
+  def heard(text):return [Word(t,0.,1.) for t in normalized(text)]
+  line='Cả người Nam lạnh toát.'
+  self.assertTrue(assess(line,heard(line))['ok'])
+  self.assertFalse(assess(line,heard('Cả người Nam lạnh'))['ok'])
+  self.assertFalse(assess(line,heard('Cả người Nam lạnh toát bệnh'))['ok'])
+ def test_number_forms_and_sentence_ending(self):
+  self.assertIn('ba mươi mốt',spoken_form('31 học sinh'))
+  txt='Đồng hồ nhảy lên số ba! Mẹ bước ra.'
+  self.assertTrue(assess(txt,[Word(t,0.,1.) for t in normalized('Đồng hồ nhảy lên số 3! Mẹ bước ra.')])['ok'])
+  self.assertFalse(assess(txt,[Word(t,0.,1.) for t in normalized('Đồng hồ nhảy lên số. Mẹ bước ra.')])['ok'])
 
 if __name__=='__main__':unittest.main()
