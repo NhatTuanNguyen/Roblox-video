@@ -1,0 +1,7 @@
+# Release quality
+
+- Story: first sentence introduces a vivid anomaly, not a title or biography. Each scene adds a fact or action. The ending resolves or reverses a clue planted earlier. Keep subject and timeline consistent.
+- Visual: preview the actual scene frames at several points. Characters face the appropriate subject, walk/run toward their destination, hands and props do not intersect conspicuously, camera does not clip crucial faces or counters. Put important objects within the mobile-safe region. Use bright readable silhouettes even in night scenes.
+- Audio: use the supplied Boxy preset and music authorized for this job. Narrate whole sentences, avoid all-caps spoken text, spell out numbers if pronunciation needs it. Inspect generated timing; regenerate unclear lines when identifiable. Music is actively ducked; never let continuous noise obscure narration. Check actual encoded audio has no clipping, and distinguish objective measurements from listening.
+- Captions: short phrases, white with selected yellow keywords, high contrast outline; no overlay on the main clue where avoidable. Sentence cut timing follows measured speech; within-sentence caption timing is estimated rather than claimed as exact word-level alignment.
+- Final file: ffprobe reports expected frame count, duration, H.264 video, AAC audio, portrait dimensions. Decode all streams. Watch/inspect key action and reveal frames after export. Deliver only the finished MP4 unless the user wants other assets.

@@ -1,0 +1,1212 @@
+{
+  "title": "NGƯỜI THỪA TRONG NHÀ",
+  "slug": "nguoi-thua",
+  "language": "vi",
+  "music": "ky-bi",
+  "targetSeconds": 45,
+  "fps": 30,
+  "characters": {
+    "nam": {
+      "name": "Nam",
+      "skin": "#edbd90",
+      "shirt": "#eeb549",
+      "pants": "#29486e",
+      "hair": "#302937",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 0.86
+    },
+    "mom": {
+      "name": "Mẹ",
+      "skin": "#e5b18d",
+      "shirt": "#bd5767",
+      "pants": "#4c5778",
+      "hair": "#52364b",
+      "style": "coat",
+      "accessory": "glasses",
+      "scale": 0.92
+    },
+    "cop1": {
+      "name": "Công an 1",
+      "skin": "#e1ae81",
+      "shirt": "#456fa2",
+      "pants": "#294358",
+      "hair": "#342f36",
+      "style": "uniform",
+      "accessory": "cap",
+      "scale": 1.02
+    },
+    "cop2": {
+      "name": "Công an 2",
+      "skin": "#c99978",
+      "shirt": "#416a91",
+      "pants": "#31445f",
+      "hair": "#42313a",
+      "style": "uniform",
+      "accessory": "cap",
+      "scale": 1.04
+    }
+  },
+  "scenes": [
+    {
+      "id": "rule",
+      "set": "house",
+      "lighting": "day",
+      "narration": "Ở thị trấn này, mỗi cánh cửa có một chiếc đồng hồ, đếm chính xác số người đang ở trong nhà.",
+      "captions": [
+        "Ở thị trấn này,",
+        "mỗi cánh cửa có",
+        "một chiếc đồng hồ,",
+        "đếm chính xác",
+        "số người đang ở trong nhà."
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            2.1,
+            4.2,
+            10.6
+          ],
+          "lookAt": [
+            0.05,
+            1.75,
+            0.2
+          ],
+          "fov": 50
+        },
+        "to": {
+          "position": [
+            1.25,
+            3.7,
+            9.0
+          ],
+          "lookAt": [
+            -0.1,
+            1.8,
+            0.25
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.95,
+              0.17,
+              -0.2
+            ],
+            "yaw": 0
+          },
+          "pose": "idle",
+          "expression": "happy"
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              1.53,
+              0.17,
+              -0.55
+            ],
+            "yaw": 0
+          },
+          "pose": "wave",
+          "expression": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "open",
+          "changeAt": 0
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            -0.97,
+            2.9,
+            0.29
+          ],
+          "text": "2",
+          "color": "#367b69",
+          "changeAt": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.33
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "set": "house",
+      "lighting": "day",
+      "narration": "Nhà tôi chỉ có hai mẹ con. Nhưng sáng nay, đồng hồ trước cửa bỗng nhảy lên số ba!",
+      "captions": [
+        "Nhà tôi chỉ có",
+        "hai mẹ con.",
+        "Nhưng sáng nay,",
+        "đồng hồ trước cửa",
+        "bỗng nhảy lên số ba!"
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            0.3,
+            3.3,
+            9.5
+          ],
+          "lookAt": [
+            0.1,
+            1.85,
+            0.2
+          ],
+          "fov": 50
+        },
+        "to": {
+          "position": [
+            0.6,
+            3.1,
+            8.7
+          ],
+          "lookAt": [
+            0.1,
+            1.85,
+            0.2
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.96,
+              0.17,
+              -0.12
+            ],
+            "yaw": 0.1
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "poseAfter": "gasp",
+          "expressionAfter": "shocked",
+          "changeAt": 0.48
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              1.48,
+              0.17,
+              -0.5
+            ],
+            "yaw": 0.2
+          },
+          "pose": "idle",
+          "expression": "worried"
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "open",
+          "changeAt": 0
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            -0.97,
+            2.9,
+            0.29
+          ],
+          "text": "2",
+          "color": "#b34150",
+          "changeAt": 0.48,
+          "textAfter": "3"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.48
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "set": "bedroom",
+      "lighting": "day",
+      "narration": "Tôi mở tủ, soi dưới giường, lục cả phòng. Không có ai. Mẹ bảo chắc đồng hồ bị hỏng.",
+      "captions": [
+        "Tôi mở tủ,",
+        "soi dưới giường,",
+        "lục cả phòng.",
+        "Không có ai.",
+        "Mẹ bảo chắc",
+        "đồng hồ bị hỏng."
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            2.4,
+            3.2,
+            6.9
+          ],
+          "lookAt": [
+            0.1,
+            1.25,
+            -0.6
+          ],
+          "fov": 52
+        },
+        "to": {
+          "position": [
+            2.2,
+            2.7,
+            6.3
+          ],
+          "lookAt": [
+            0.2,
+            1.05,
+            -0.3
+          ],
+          "fov": 52
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.5,
+              0,
+              0.4
+            ],
+            "yaw": -1.1
+          },
+          "pose": "reach",
+          "expression": "worried",
+          "to": {
+            "position": [
+              0.7,
+              0,
+              0.1
+            ],
+            "yaw": -1.1
+          },
+          "poseAfter": "crouch",
+          "expressionAfter": "shocked",
+          "changeAt": 0.43
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              2.55,
+              0,
+              0.95
+            ],
+            "yaw": -0.3
+          },
+          "pose": "point",
+          "expression": "worried"
+        }
+      ],
+      "props": [
+        {
+          "id": "closet",
+          "kind": "closet",
+          "position": [
+            -1.85,
+            0,
+            -1.42
+          ],
+          "color": "#996e4c",
+          "action": "open",
+          "changeAt": 0.12
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "door",
+          "at": 0.2
+        }
+      ]
+    },
+    {
+      "id": "mom-leaves",
+      "set": "house",
+      "lighting": "day",
+      "narration": "Mẹ vừa đi làm, con số lập tức tụt xuống hai. Nó đâu có hỏng!",
+      "captions": [
+        "Mẹ vừa đi làm,",
+        "con số lập tức",
+        "tụt xuống hai.",
+        "Nó đâu có hỏng!"
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            1.0,
+            3.6,
+            8.8
+          ],
+          "lookAt": [
+            -0.85,
+            1.7,
+            0.9
+          ],
+          "fov": 51
+        },
+        "to": {
+          "position": [
+            1.45,
+            3.7,
+            9.3
+          ],
+          "lookAt": [
+            -0.6,
+            1.65,
+            1.5
+          ],
+          "fov": 51
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.9,
+              0.17,
+              0.15
+            ],
+            "yaw": 0
+          },
+          "pose": "point",
+          "expression": "shocked"
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              -1,
+              0.12,
+              0.8
+            ],
+            "yaw": 0.02
+          },
+          "pose": "walk",
+          "expression": "neutral",
+          "to": {
+            "position": [
+              -1.2,
+              0.1,
+              4.9
+            ],
+            "yaw": 0.02
+          },
+          "motionUntil": 0.75,
+          "poseAfter": "idle",
+          "changeAt": 0.77
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "open",
+          "changeAt": 0
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            -0.97,
+            2.9,
+            0.29
+          ],
+          "text": "3",
+          "color": "#b34150",
+          "changeAt": 0.35,
+          "textAfter": "2"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.35
+        }
+      ]
+    },
+    {
+      "id": "one-left",
+      "set": "house",
+      "lighting": "day",
+      "narration": "Tôi chạy ra khỏi nhà. Đồng hồ chỉ còn số một. Vậy ai đang ở bên trong?",
+      "captions": [
+        "Tôi chạy ra khỏi nhà.",
+        "Đồng hồ chỉ còn",
+        "số một.",
+        "Vậy ai đang",
+        "ở bên trong?"
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            2.8,
+            4.2,
+            10
+          ],
+          "lookAt": [
+            -0.6,
+            1.6,
+            1.4
+          ],
+          "fov": 50
+        },
+        "to": {
+          "position": [
+            1.8,
+            3.7,
+            9.0
+          ],
+          "lookAt": [
+            -0.7,
+            1.5,
+            1.7
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.95,
+              0.16,
+              0.1
+            ],
+            "yaw": 0.1
+          },
+          "pose": "run",
+          "expression": "shocked",
+          "to": {
+            "position": [
+              -0.7,
+              0.1,
+              3.7
+            ],
+            "yaw": 0.1
+          },
+          "motionUntil": 0.52,
+          "poseAfter": "gasp",
+          "expressionAfter": "shocked",
+          "changeAt": 0.53
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "close",
+          "changeAt": 0.52
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            -0.97,
+            2.9,
+            0.29
+          ],
+          "text": "2",
+          "color": "#b34150",
+          "changeAt": 0.5,
+          "textAfter": "1"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.17
+        },
+        {
+          "kind": "beep",
+          "at": 0.5
+        }
+      ]
+    },
+    {
+      "id": "police",
+      "set": "house",
+      "lighting": "sunset",
+      "narration": "Tôi gọi hai chú công an. Ba người vừa bước vào, đồng hồ nhảy từ một lên bốn.",
+      "captions": [
+        "Tôi gọi hai chú công an.",
+        "Ba người vừa bước vào,",
+        "đồng hồ nhảy",
+        "từ một lên bốn."
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            2.4,
+            4.6,
+            11.5
+          ],
+          "lookAt": [
+            -0.65,
+            1.65,
+            1.1
+          ],
+          "fov": 50
+        },
+        "to": {
+          "position": [
+            2.1,
+            4.2,
+            10.6
+          ],
+          "lookAt": [
+            -0.7,
+            1.75,
+            0.95
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.9,
+              0.1,
+              3.0
+            ],
+            "yaw": 3.141592653589793
+          },
+          "pose": "walk",
+          "expression": "worried",
+          "to": {
+            "position": [
+              -0.9,
+              0.17,
+              -1.3
+            ],
+            "yaw": 3.141592653589793
+          },
+          "motionUntil": 0.82
+        },
+        {
+          "id": "g1",
+          "character": "cop1",
+          "from": {
+            "position": [
+              -1.45,
+              0.1,
+              4.0
+            ],
+            "yaw": 3.141592653589793
+          },
+          "pose": "walk",
+          "expression": "neutral",
+          "to": {
+            "position": [
+              -1.21,
+              0.17,
+              -0.52
+            ],
+            "yaw": 3.141592653589793
+          },
+          "motionUntil": 0.87
+        },
+        {
+          "id": "g2",
+          "character": "cop2",
+          "from": {
+            "position": [
+              0.05,
+              0.1,
+              4.5
+            ],
+            "yaw": 3.141592653589793
+          },
+          "pose": "walk",
+          "expression": "neutral",
+          "to": {
+            "position": [
+              -0.58,
+              0.17,
+              -0.37
+            ],
+            "yaw": 3.141592653589793
+          },
+          "motionUntil": 0.87
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "open",
+          "changeAt": 0.46
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            -0.97,
+            2.9,
+            0.29
+          ],
+          "text": "1",
+          "color": "#b34150",
+          "changeAt": 0.82,
+          "textAfter": "4"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.25
+        },
+        {
+          "kind": "beep",
+          "at": 0.82
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "set": "bedroom",
+      "lighting": "suspense",
+      "narration": "Họ kiểm tra từng phòng. Đến tối, vẫn chẳng tìm được người thứ tư.",
+      "captions": [
+        "Họ kiểm tra từng phòng.",
+        "Đến tối,",
+        "vẫn chẳng tìm được",
+        "người thứ tư."
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            -2.0,
+            3.35,
+            6.5
+          ],
+          "lookAt": [
+            0.3,
+            1.45,
+            -0.5
+          ],
+          "fov": 51
+        },
+        "to": {
+          "position": [
+            -1.15,
+            3.0,
+            6.0
+          ],
+          "lookAt": [
+            0.5,
+            1.4,
+            -0.7
+          ],
+          "fov": 51
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              0.1,
+              0,
+              1.5
+            ],
+            "yaw": 0.2
+          },
+          "pose": "idle",
+          "expression": "worried"
+        },
+        {
+          "id": "g1",
+          "character": "cop1",
+          "from": {
+            "position": [
+              -1.9,
+              0,
+              0
+            ],
+            "yaw": -0.7
+          },
+          "pose": "reach",
+          "expression": "worried",
+          "held": "flashlight"
+        },
+        {
+          "id": "g2",
+          "character": "cop2",
+          "from": {
+            "position": [
+              1.7,
+              0,
+              0.7
+            ],
+            "yaw": 0.92
+          },
+          "pose": "crouch",
+          "expression": "worried",
+          "held": "flashlight"
+        }
+      ],
+      "props": [
+        {
+          "id": "closet",
+          "kind": "closet",
+          "position": [
+            -1.85,
+            0,
+            -1.42
+          ],
+          "color": "#996e4c",
+          "action": "open",
+          "changeAt": 0
+        }
+      ],
+      "sfx": []
+    },
+    {
+      "id": "window",
+      "set": "house",
+      "lighting": "night",
+      "narration": "Đêm ấy, tôi đứng ngoài cửa sổ. Một người đang ngồi trên giường tôi. Nó ngẩng mặt lên, giống hệt tôi!",
+      "captions": [
+        "Đêm ấy,",
+        "tôi đứng ngoài cửa sổ.",
+        "Một người đang ngồi",
+        "trên giường tôi.",
+        "Nó ngẩng mặt lên,",
+        "giống hệt tôi!"
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            0.1,
+            3.5,
+            6.7
+          ],
+          "lookAt": [
+            1.5,
+            1.85,
+            0.4
+          ],
+          "fov": 51
+        },
+        "to": {
+          "position": [
+            0.45,
+            3.15,
+            5.8
+          ],
+          "lookAt": [
+            1.45,
+            1.95,
+            0.3
+          ],
+          "fov": 51
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              2.52,
+              0.1,
+              2.0
+            ],
+            "yaw": 3.0
+          },
+          "pose": "gasp",
+          "expression": "shocked"
+        },
+        {
+          "id": "other",
+          "character": "nam",
+          "from": {
+            "position": [
+              1.2,
+              0.67,
+              -1.12
+            ],
+            "yaw": 0
+          },
+          "pose": "sit",
+          "expression": "neutral",
+          "poseAfter": "wave",
+          "expressionAfter": "smirk",
+          "changeAt": 0.55,
+          "visibleFrom": 0.22,
+          "to": {
+            "position": [
+              1.2,
+              0.17,
+              -0.57
+            ],
+            "yaw": 0
+          },
+          "motionFrom": 0.52,
+          "motionUntil": 0.86
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "none",
+          "changeAt": 0.2
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            -0.97,
+            2.9,
+            0.29
+          ],
+          "text": "1",
+          "color": "#b34150",
+          "changeAt": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.58
+        }
+      ]
+    },
+    {
+      "id": "mother-returns",
+      "set": "house",
+      "lighting": "night",
+      "narration": "Mẹ về nhà. Người trong phòng chạy ra ôm mẹ. Tôi hét lên, mẹ, con ở đây!",
+      "captions": [
+        "Mẹ về nhà.",
+        "Người trong phòng",
+        "chạy ra ôm mẹ.",
+        "Tôi hét lên,",
+        "mẹ, con ở đây!"
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            1.7,
+            3.4,
+            9.4
+          ],
+          "lookAt": [
+            -0.2,
+            1.7,
+            1.1
+          ],
+          "fov": 52
+        },
+        "to": {
+          "position": [
+            1.0,
+            3.1,
+            8.4
+          ],
+          "lookAt": [
+            -0.2,
+            1.7,
+            0.8
+          ],
+          "fov": 52
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              1.4,
+              0.1,
+              2.7
+            ],
+            "yaw": -0.8
+          },
+          "pose": "point",
+          "expression": "shocked"
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              -1.85,
+              0.1,
+              3.1
+            ],
+            "yaw": 3.141592653589793
+          },
+          "pose": "walk",
+          "expression": "happy",
+          "to": {
+            "position": [
+              -1.37,
+              0.16,
+              1.15
+            ],
+            "yaw": 0.3
+          },
+          "motionUntil": 0.47,
+          "poseAfter": "hug",
+          "changeAt": 0.48
+        },
+        {
+          "id": "other",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.95,
+              0.17,
+              -1.3
+            ],
+            "yaw": 0.12
+          },
+          "pose": "run",
+          "expression": "happy",
+          "to": {
+            "position": [
+              -0.52,
+              0.16,
+              1.02
+            ],
+            "yaw": -0.6
+          },
+          "motionUntil": 0.48,
+          "poseAfter": "hug",
+          "changeAt": 0.48
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "open",
+          "changeAt": 0.15
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            -0.97,
+            2.9,
+            0.29
+          ],
+          "text": "1",
+          "color": "#b34150",
+          "changeAt": 0.56,
+          "textAfter": "0"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "door",
+          "at": 0.18
+        },
+        {
+          "kind": "impact",
+          "at": 0.6
+        }
+      ]
+    },
+    {
+      "id": "twist",
+      "set": "house",
+      "lighting": "night",
+      "narration": "Mẹ nhìn tôi một lúc, rồi hỏi, cháu tìm ai? Con trai cô đang ở trong nhà mà.",
+      "captions": [
+        "Mẹ nhìn tôi một lúc,",
+        "rồi hỏi, cháu tìm ai?",
+        "Con trai cô",
+        "đang ở trong nhà mà."
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            0.65,
+            3.6,
+            10.2
+          ],
+          "lookAt": [
+            0.1,
+            1.6,
+            0.75
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.5,
+            3.25,
+            9.25
+          ],
+          "lookAt": [
+            0.1,
+            1.67,
+            0.75
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              0.05,
+              0.1,
+              2.55
+            ],
+            "yaw": -0.36
+          },
+          "pose": "gasp",
+          "expression": "shocked"
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              -1.15,
+              0.17,
+              -0.22
+            ],
+            "yaw": 0.55
+          },
+          "pose": "point",
+          "expression": "worried"
+        },
+        {
+          "id": "other",
+          "character": "nam",
+          "from": {
+            "position": [
+              1.43,
+              0.17,
+              -0.62
+            ],
+            "yaw": 0.08
+          },
+          "pose": "wave",
+          "expression": "smirk"
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "open",
+          "changeAt": 0
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            -0.97,
+            2.9,
+            0.29
+          ],
+          "text": "2",
+          "color": "#b34150",
+          "changeAt": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.79
+        }
+      ]
+    }
+  ]
+}

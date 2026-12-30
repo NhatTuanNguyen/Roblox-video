@@ -1,0 +1,115 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {parseArgs} from 'node:util';
+import {fileURLToPath} from 'node:url';
+import {createServer} from 'vite';
+import {parseEpisode,splitCaption} from '../src/schema.ts';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+process.env.PLAYWRIGHT_BROWSERS_PATH??=path.join(root,'.storyforge','browsers');
+const {chromium}=await import('playwright');
+const args=parseArgs({allowPositionals:true,options:{
+ assets:{type:'string',default:'assets/private'},out:{type:'string'},
+ preview:{type:'boolean',default:false},silent:{type:'boolean',default:false},
+ width:{type:'string',default:'720'},'output-width':{type:'string',default:'1080'},
+ seed:{type:'string',default:'9'},'full-quality':{type:'boolean',default:false},help:{type:'boolean'}
+}});
+if(args.values.help){console.log('npm run render -- episodes/nguoi-thua.json [--assets assets/private] [--preview|--silent] [--width 720] [--full-quality]');process.exit(0)}
+const epPath=path.resolve(args.positionals[0]??path.join(root,'episodes/nguoi-thua.json'));
+const ep=parseEpisode(JSON.parse(fs.readFileSync(epPath,'utf8')));
+const out=path.resolve(args.values.out??path.join(root,'output',ep.slug+(args.values.silent?'-silent':'')));fs.mkdirSync(out,{recursive:true});
+const width=Number(args.values.width),height=width*16/9,finalWidth=Number(args.values['output-width']),finalHeight=finalWidth*16/9;
+if(![360,540,576,720,1080].includes(width)||![360,540,720,1080].includes(finalWidth))throw new Error('Use a supported 9:16 width (360,540,576,720,1080)');
+const epFile=path.join(out,'episode.normalized.json');fs.writeFileSync(epFile,JSON.stringify(ep,null,2));
+function run(cmd,argv,opts={}){const r=spawnSync(cmd,argv,{cwd:root,stdio:'inherit',...opts});if(r.error||r.status!==0)throw new Error(`${cmd} failed: ${r.error?.message??r.status}`);return r}
+function estimate(){let frame=0;return ep.scenes.map(s=>{
+ const n=Math.ceil(Math.max(1.5,s.narration.trim().split(/\s+/).length/4.4)*ep.fps);
+ const st=frame/ep.fps;frame+=n;const en=frame/ep.fps;
+ return{sceneId:s.id,start:st,end:en,frames:n,voiceStart:st,voiceEnd:en-.05};
+})}
+function timeAss(t){const v=Math.round(t*100),h=Math.floor(v/360000),m=Math.floor((v%360000)/6000),s=Math.floor((v%6000)/100),c=v%100;return`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(c).padStart(2,'0')}`;}
+function silentAssets(timeline){
+ const duration=timeline.at(-1).end;
+ run('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-t',String(duration),path.join(out,'mix.wav')]);
+ const h='[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: Main,Noto Sans,69,&H00FFFFFF,&H00FFFFFF,&H00161521,&H90000000,-1,0,0,0,100,100,0,0,1,7,3,2,85,85,328,1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n';
+ const lines=timeline.flatMap((tl,i)=>{const cs=ep.scenes[i].captions??splitCaption(ep.scenes[i].narration);return cs.map((t,j)=>`Dialogue: 0,${timeAss(tl.start+(tl.end-tl.start)*j/cs.length)},${timeAss(tl.start+(tl.end-tl.start)*(j+1)/cs.length)},Main,,0,0,0,,${t.replace(/[{}\\]/g,'')}`)});
+ fs.writeFileSync(path.join(out,'captions.ass'),h+lines.join('\n')+'\n');
+ fs.writeFileSync(path.join(out,'timeline.json'),JSON.stringify(timeline,null,2));
+ // Prevent accidental reuse of a silent mix in a voice render.
+ fs.rmSync(path.join(out,'audio-key.txt'),{force:true});
+}
+let timeline;
+if(args.values.preview){timeline=estimate()}
+else if(args.values.silent){timeline=estimate();silentAssets(timeline)}
+else {
+ const assetDir=path.resolve(args.values.assets);
+ if(!fs.existsSync(path.join(assetDir,'boxy/voice.npz')))throw new Error('Import the authorized Boxy bundle first: python scripts/import-assets.py PATH_TO_ZIP');
+ const python=process.env.STORYFORGE_PYTHON??(process.platform==='win32'?'python':'python3');
+ run(python,[path.join(root,'scripts/voice.py'),epFile,'--assets',assetDir,'--out',out,'--seed',args.values.seed]);
+ timeline=JSON.parse(fs.readFileSync(path.join(out,'timeline.json'),'utf8'));
+}
+const duration=timeline.at(-1).end,totalFrames=timeline.reduce((a,s)=>a+s.frames,0);
+if(Math.abs(duration-ep.targetSeconds)>ep.targetSeconds*.18&&!args.values.preview)console.warn(`Actual narration duration ${duration.toFixed(1)}s differs from requested ${ep.targetSeconds}s; review the script rather than cutting speech.`);
+let server,browser;
+try{
+ server=await createServer({root,server:{host:'127.0.0.1',port:4173,strictPort:false,hmr:false,watch:null},logLevel:'error'});await server.listen();
+ const port=server.httpServer.address().port;
+ let localChromium=process.env.CHROMIUM_PATH,extra=[];
+ if(!localChromium&&!fs.existsSync(chromium.executablePath())&&process.platform==='linux'){
+  // The optional packaged Linux browser is a fallback for environments without a system Chromium.
+  const {default:packaged}=await import('@sparticuz/chromium');
+  localChromium=await packaged.executablePath();
+  extra=['--single-process','--no-zygote','--in-process-gpu'];
+ }
+ browser=await chromium.launch({headless:true,executablePath:localChromium,chromiumSandbox:false,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--mute-audio',...extra]});
+ const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});page.setDefaultTimeout(60000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(`http://127.0.0.1:${port}/?render=1`,{waitUntil:'networkidle'});
+ await page.waitForFunction(()=>window.storyforgeReady===true);
+ const initialized=await page.evaluate(({ep,timeline,width,height})=>window.storyforge.load(ep,timeline,width,height),{ep,timeline,width,height});
+ console.log('Renderer ready:',JSON.stringify(initialized));
+ if(args.values.preview){
+  const dir=path.join(out,'previews');fs.mkdirSync(dir,{recursive:true});
+  for(const [i,s] of timeline.entries())for(const frac of [.15,.58,.88]){
+   const b64=await page.evaluate(({t})=>window.storyforge.capture(t,.94),{t:s.start+(s.end-s.start)*frac});
+   fs.writeFileSync(path.join(dir,`${String(i+1).padStart(2,'0')}-${Math.round(frac*100)}-${s.sceneId}.jpg`),Buffer.from(b64,'base64'));
+  }
+  if(errors.length)throw new Error(errors.join('; '));console.log('Preview frames:',dir);
+ }else{
+  if(!fs.existsSync(path.join(out,'mix.wav')))throw new Error('Audio missing');
+  const file=path.join(out,ep.slug+'.mp4');
+  const rate=Math.max(850,Math.min(3600,Math.floor((17.4*1024*1024*8/duration)/1000-170)));
+  const quality=args.values['full-quality']?['-crf','18']:['-b:v',rate+'k','-maxrate',Math.ceil(rate*1.14)+'k','-bufsize',rate*2+'k'];
+  const filter=`scale=${finalWidth}:${finalHeight}:flags=lanczos:in_range=full:out_range=tv,subtitles=captions.ass,format=yuv420p`;
+  // Checkpoint independent frames. A browser restart or interrupted encode does not lose rendered shots.
+  const hash=createHash('sha256').update(JSON.stringify({ep,timeline,width,height})).update(fs.readFileSync(path.join(root,'package-lock.json')));
+  for(const f of fs.readdirSync(path.join(root,'src')).filter(x=>x.endsWith('.ts')).sort())hash.update(fs.readFileSync(path.join(root,'src',f)));
+  const frameDir=path.join(out,'frames',hash.digest('hex').slice(0,20));fs.mkdirSync(frameDir,{recursive:true});
+  let reused=0;
+  for(let i=0;i<totalFrames;i++){
+   const framePath=path.join(frameDir,String(i).padStart(6,'0')+'.jpg');
+   if(fs.existsSync(framePath)&&fs.statSync(framePath).size>100){reused++;continue}
+   const b64=await page.evaluate(({t})=>window.storyforge.capture(t,.93),{t:i/ep.fps});
+   if(errors.length)throw new Error(errors.join('; '));
+   const jpg=Buffer.from(b64,'base64');
+   if(jpg.length<100||jpg[0]!==0xff||jpg[1]!==0xd8)throw new Error('Invalid captured frame '+i);
+   fs.writeFileSync(framePath+'.tmp',jpg);fs.renameSync(framePath+'.tmp',framePath);
+   if(i%90===0)console.log(`Rendered ${i+1}/${totalFrames}`);
+  }
+  console.log(`Frames complete: ${totalFrames} (${reused} reused)`);
+  const temp=path.join(out,ep.slug+'.pending.mp4');
+  run('ffmpeg',['-hide_banner','-loglevel','error','-y','-framerate',String(ep.fps),'-i',path.join(frameDir,'%06d.jpg'),'-i','mix.wav','-vf',filter,'-c:v','libx264','-preset','veryfast',...quality,'-threads','5','-color_range','tv','-c:a','aac','-b:a','160k','-ar','48000','-ac','2','-t',String(duration),'-movflags','+faststart',temp],{cwd:out});
+  const probe=spawnSync('ffprobe',['-v','error','-show_entries','format=duration,size:stream=codec_name,width,height,r_frame_rate,nb_frames,channels,duration','-of','json',temp],{encoding:'utf8'});
+  if(probe.status!==0)throw new Error('ffprobe failed');
+  const report=JSON.parse(probe.stdout);const v=report.streams.find(s=>s.codec_name==='h264'),a=report.streams.find(s=>s.codec_name==='aac');
+  if(!v||!a||v.width!==finalWidth||v.height!==finalHeight||Number(v.nb_frames)!==totalFrames||Math.abs(Number(report.format.duration)-duration)>1/ep.fps+.06)throw new Error('Output validation failed: '+JSON.stringify(report));
+  run('ffmpeg',['-v','error','-i',temp,'-f','null','-']);
+  fs.renameSync(temp,file);
+  fs.writeFileSync(path.join(out,'verified.json'),JSON.stringify(report,null,2));
+  console.log('MP4 verified:',file,JSON.stringify(report));
+ }
+}finally{
+ await browser?.close();await server?.close();
+}
