@@ -1,0 +1,10 @@
+{
+  "title":"Second story render smoke test",
+  "slug":"second-story-smoke",
+  "language":"vi","music":"none","targetSeconds":10,"fps":24,
+  "characters":{"hero":{"name":"Linh","skin":"#e3bd8e","shirt":"#5a9a85","pants":"#334f75","hair":"#372e45","style":"coat","accessory":"scarf"}},
+  "scenes":[
+    {"id":"walk","set":"town","narration":"Linh đi qua con phố.","camera":{"from":{"position":[1.4,3.4,8],"lookAt":[0,1.3,0]}},"actors":[{"id":"linh","character":"hero","from":{"position":[0,0,0]},"to":{"position":[0,0,1]},"pose":"walk"}],"props":[{"id":"notice","kind":"sign","position":[0,3,-2],"text":"ĐƯỜNG PHỐ"}]},
+    {"id":"lever","set":"factory","lighting":"suspense","narration":"Cầu dao bất ngờ bật.","camera":{"from":{"position":[0.4,2.8,6.4],"lookAt":[0,1.4,0]}},"actors":[{"id":"linh","character":"hero","from":{"position":[-0.9,0,0.2]},"pose":"reach","expression":"shocked"}],"props":[{"id":"switch","kind":"lever","position":[0.7,0,-0.2],"action":"switch","changeAt":0.45}],"sfx":[{"kind":"beep","at":0.5}]}
+  ]
+}

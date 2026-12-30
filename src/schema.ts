@@ -1,0 +1,94 @@
+import { z } from "zod";
+export const Vec3=z.tuple([z.number().finite(),z.number().finite(),z.number().finite()]);
+export const Color=z.string().regex(/^#[0-9a-fA-F]{6}$/);
+export const CharacterSchema=z.object({
+  name:z.string().min(1).max(50),
+  skin:Color.default("#e5b88d"), shirt:Color.default("#f2b549"),
+  pants:Color.default("#344d77"), hair:Color.default("#2c2432"),
+  style:z.enum(["hoodie","shirt","uniform","coat"]).default("shirt"),
+  accessory:z.enum(["none","cap","scarf","glasses"]).default("none"),
+  scale:z.number().min(.5).max(1.6).default(1)
+}).strict();
+const Transform=z.object({
+  position:Vec3, yaw:z.number().finite().default(0), scale:z.number().min(.1).max(3).default(1)
+}).strict();
+export const Pose=z.enum(["idle","walk","run","point","gasp","wave","reach","hug","sneak","crouch","sit"]);
+export const Expression=z.enum(["neutral","happy","worried","shocked","angry","sad","smirk"]);
+const ActorSchema=z.object({
+  id:z.string().regex(/^[a-zA-Z0-9_-]+$/), character:z.string(),
+  from:Transform, to:Transform.optional(),
+  pose:Pose.default("idle"), expression:Expression.default("neutral"),
+  poseAfter:Pose.optional(), expressionAfter:Expression.optional(), changeAt:z.number().min(0).max(1).default(.5),
+  visibleFrom:z.number().min(0).max(1).default(0), visibleUntil:z.number().min(0).max(1).default(1),
+  motionFrom:z.number().min(0).max(1).default(0), motionUntil:z.number().min(0).max(1).default(1),
+  held:z.enum(["none","phone","note","flashlight"]).default("none")
+}).strict();
+const CameraKey=z.object({position:Vec3,lookAt:Vec3,fov:z.number().min(25).max(80).default(46)}).strict();
+export const PropSchema=z.object({
+  id:z.string().regex(/^[a-zA-Z0-9_-]+$/),
+  kind:z.enum(["sign","counter","door","bed","closet","window","bench","desk","lamp","mirror","phone","cage","lever","crate","note"]),
+  position:Vec3, yaw:z.number().finite().default(0), scale:z.number().min(.1).max(4).default(1),
+  color:Color.optional(),text:z.string().max(90).optional(),textAfter:z.string().max(90).optional(),
+  action:z.enum(["none","open","close","appear","pulse","switch"]).default("none"),
+  changeAt:z.number().min(0).max(1).default(.5)
+}).strict();
+export const SceneSchema=z.object({
+  id:z.string().regex(/^[a-zA-Z0-9_-]+$/),
+  set:z.enum(["town","house","bedroom","hallway","classroom","factory","forest","studio"]),
+  lighting:z.enum(["day","sunset","night","suspense"]).default("day"),
+  narration:z.string().min(1).max(400),
+  captions:z.array(z.string().min(1).max(80)).min(1).max(20).optional(),
+  camera:z.object({from:CameraKey,to:CameraKey.optional()}).strict(),
+  actors:z.array(ActorSchema).max(16),
+  props:z.array(PropSchema).max(40).default([]),
+  effect:z.enum(["none","blackout","flash"]).default("none"),
+  effectAt:z.number().min(0).max(1).default(.5),
+  sfx:z.array(z.object({kind:z.enum(["knock","beep","door","impact","whoosh","footstep","chime"]),at:z.number().min(0).max(1)}).strict()).max(12).default([])
+}).strict();
+export const EpisodeSchema=z.object({
+  title:z.string().min(1).max(100),
+  slug:z.string().regex(/^[a-z0-9][a-z0-9-]{0,60}$/),
+  language:z.literal("vi").default("vi"),
+  music:z.enum(["vui","dien-anh","ky-bi","vui-2","dien-anh-2","ky-bi-2","none"]).default("ky-bi"),
+  targetSeconds:z.number().min(10).max(180).default(45),
+  fps:z.union([z.literal(24),z.literal(30)]).default(30),
+  characters:z.record(z.string().regex(/^[a-zA-Z0-9_-]+$/),CharacterSchema),
+  scenes:z.array(SceneSchema).min(2).max(50)
+}).strict().superRefine((ep,ctx)=>{
+  const sceneIds=new Set<string>();
+  for(const [i,s] of ep.scenes.entries()){
+    if(sceneIds.has(s.id))ctx.addIssue({code:"custom",path:["scenes",i,"id"],message:"Duplicate scene id"});
+    sceneIds.add(s.id);
+    const ids=new Set<string>();
+    for(const [j,a] of s.actors.entries()){
+      if(ids.has(a.id))ctx.addIssue({code:"custom",path:["scenes",i,"actors",j,"id"],message:"Duplicate actor id"});
+      ids.add(a.id);
+      if(!Object.hasOwn(ep.characters,a.character))ctx.addIssue({code:"custom",path:["scenes",i,"actors",j,"character"],message:"Unknown character"});
+      if(a.visibleFrom>a.visibleUntil||a.motionFrom>=a.motionUntil)ctx.addIssue({code:"custom",path:["scenes",i,"actors",j],message:"Invalid timing interval"});
+    }
+    for(const [j,p] of s.props.entries()){
+      if(ids.has(p.id))ctx.addIssue({code:"custom",path:["scenes",i,"props",j,"id"],message:"Duplicate scene entity id"});
+      ids.add(p.id);
+      if(["sign","counter","note"].includes(p.kind)&&!p.text)ctx.addIssue({code:"custom",path:["scenes",i,"props",j,"text"],message:"Text required"});
+    }
+  }
+});
+export type Episode=z.infer<typeof EpisodeSchema>;
+export type SceneSpec=z.infer<typeof SceneSchema>;
+export type ActorSpec=z.infer<typeof ActorSchema>;
+export type PropSpec=z.infer<typeof PropSchema>;
+export type CharacterSpec=z.infer<typeof CharacterSchema>;
+export type PoseName=z.infer<typeof Pose>;
+export type Expr=z.infer<typeof Expression>;
+export type Vec=z.infer<typeof Vec3>;
+export type TimelineScene={sceneId:string,start:number,end:number,frames:number,voiceStart:number,voiceEnd:number};
+export function parseEpisode(data:unknown):Episode {return EpisodeSchema.parse(data);}
+export function splitCaption(text:string):string[]{
+ const words=text.trim().split(/\s+/);const chunks:string[]=[];
+ let line:string[]=[];
+ for(const w of words){
+  line.push(w);if(line.length>=5||(/[.!?,;…]$/.test(w)&&line.length>=3)){chunks.push(line.join(" "));line=[];}
+ }
+ if(line.length){if(line.length<2&&chunks.length&&chunks.at(-1)!.split(" ").length<6)chunks[chunks.length-1]+=" "+line.join(" ");else chunks.push(line.join(" "));}
+ return chunks;
+}

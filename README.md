@@ -1,3 +1,65 @@
 # StoryForge / Roblox-video
 
-A local-first workflow for creating original 3D block-character story videos. The first engine, episode and reusable skill will be introduced in a dedicated pull request.
+A reusable, local-first production engine for original vertical 3D block-character stories, inspired by the workflow taught by [Weekend Build](https://www.youtube.com/watch?v=ThZRZJluiHo).
+
+**Request a topic, get an MP4:** tell a coding agent to use the [StoryForge skill](.agents/skills/storyforge/SKILL.md), e.g.:
+
+> Dùng StoryForge làm video 45 giây về một thị trấn nơi đồng hồ đếm số người trong nhà. Giọng Boxy, nhạc kỳ bí.
+
+The agent writes the original story and episode JSON. The engine does the repeatable work: rig and set creation, deterministic GSAP-eased camera and actor animation in Three.js, local Vietnamese narration, measured shot timings, music ducking, effects, captions, frame export and FFmpeg validation. This project intentionally does **not** require a paid LLM or TTS API. AI story authoring happens in the agent, not a hardcoded CLI pretending to generate arbitrary plots.
+
+## Quick start for local development
+
+Requirements: Node.js 22+, Python 3.10+, FFmpeg and ffprobe on PATH. Git is useful for source management.
+
+```bash
+npm ci
+npm run setup-browser
+python -m venv .venv
+```
+
+Activate that virtual environment and install the voice dependencies:
+
+```bash
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
+python -m pip install -r requirements-voice.txt
+python scripts/import-assets.py /path/to/giong-va-nhac.zip
+```
+
+The provided bundle is **not** in this public repository. Import a copy that you are authorized to use. The importer copies only expected audio and preset files; it does not run the archive's scripts. The first local ZeroTTS generation downloads model weights (~1 GB). The supplied Boxy metadata controls speaking speed and EQ. No API key is required. If you use a different Python binary, set `STORYFORGE_PYTHON` to its path.
+
+The renderer uses Playwright-managed Chromium or an explicit `CHROMIUM_PATH`. On compatible Linux systems it can fall back to the optional packaged Chromium when the managed browser is missing. Windows/macOS use the Playwright download or your local Chrome.
+
+```bash
+npm run validate -- episodes/nguoi-thua.json
+npm run preview-frames -- episodes/nguoi-thua.json
+npm run render -- episodes/nguoi-thua.json --assets assets/private
+```
+
+Output: `output/nguoi-thua/nguoi-thua.mp4` (portrait 1080×1920; default frame render 720×1280 upscaled; 30 FPS configured in episode). Use `--width 1080 --full-quality` for native 1080p rendering and CRF 18, with longer render times and potentially larger files. Default settings target a chat-friendly file; verify the resulting size. `--preview` creates stills only. `--silent` is for testing without private audio, never a final narrated film.
+
+```bash
+npm run dev        # interactive visual-only demo
+npm test
+npm run build
+```
+
+The spoken production timeline is not estimated from reading speed: each complete sentence is synthesized and measured. Within-sentence caption groups are approximate, not forced word alignment. Running again with identical spoken content/asset fingerprints reuses the matching audio, and frame checkpoints resume an interrupted render when the visual inputs are unchanged.
+
+## Project layout
+
+| Path | Role |
+|------|------|
+| `.agents/skills/storyforge/` | Agent production workflow and guidance |
+| `src/schema.ts` | Episode schema and validation |
+| `src/models.ts` | Reusable beveled block rigs and animated props |
+| `src/sets.ts` | Eight reusable environments |
+| `src/engine.ts` | Deterministic camera/actor animation and renderer |
+| `scripts/voice.py` | Boxy speech, timestamps, local music ducking and captions |
+| `scripts/render.mjs` | Preview, render, mux, verify |
+| `episodes/` | Original authored story JSON |
+
+Initial scope: Vietnamese Boxy narration, eight visual sets, eleven poses, editable props, camera tracks and portrait video. A wholly new visual scenario may require adding reusable models/actions. Other narration languages require a suitable authorized speech provider.
+
+Audio assets, model caches, render outputs and credentials are excluded from Git. Use only audio you have permission to use; possessing the bundle does not establish redistribution or commercial rights. The video is rendered locally and never published automatically.
