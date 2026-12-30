@@ -110,10 +110,14 @@ def main():
  asr=SpeechRecognizer(max(1,min(6,int(os.getenv('STORYFORGE_ASR_THREADS','2')))))
  fps=ep['fps'];timeline=[];clips=[];cap=[];pos=0
  segments=out/'voice-segments';segments.mkdir(exist_ok=True);qa=[]
- def sample_key(text,seed_offset):
-  h=hashlib.sha256(key.encode());h.update(text.encode());h.update(str(seed_offset).encode());return h.hexdigest()
+ # A revision to one scene must not invalidate already verified takes in unrelated scenes.
+ speech_hash=hashlib.sha256()
+ for f in [Path(__file__),Path(__file__).with_name('speech_qa.py'),voice_dir/'meta.json',voice_dir/'voice.npz']:speech_hash.update(f.read_bytes())
+ speech_hash.update(str(a.seed).encode());speech_base=speech_hash.hexdigest()
+ def sample_key(text,seed_offset,i,j):
+  h=hashlib.sha256(speech_base.encode());h.update(text.encode());h.update(f'{i}:{j}:{seed_offset}'.encode());return h.hexdigest()
  def generate(text,i,j,seed_offset):
-  stem=f'{i:02}-{j:02}';cached=segments/(stem+'-verified.json');processed=segments/(stem+'.wav');sk=sample_key(text,seed_offset)
+  stem=f'{i:02}-{j:02}';cached=segments/(stem+'-verified.json');processed=segments/(stem+'.wav');sk=sample_key(text,seed_offset,i,j)
   if cached.is_file() and processed.is_file():
    saved=json.loads(cached.read_text());data,sr=sf.read(processed,dtype='float32')
    if saved.get('key')==sk and sr==SR and saved.get('verified') and len(data)==saved.get('samples'):

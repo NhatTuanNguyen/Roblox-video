@@ -695,7 +695,7 @@
       "id": "replay",
       "set": "bedroom",
       "lighting": "day",
-      "narration": "Sáng hôm sau, cậu kiểm tra camera. Đoạn ghi hình tại tầng 0 khiến cậu chết lặng.",
+      "narration": "Sáng hôm sau, cậu mở camera để xem lại. Hình ảnh ở tầng không làm cậu chết lặng.",
       "camera": {
         "from": {
           "position": [
