@@ -49,6 +49,8 @@ else {
  const python=process.env.STORYFORGE_PYTHON??(process.platform==='win32'?'python':'python3');
  run(python,[path.join(root,'scripts/voice.py'),epFile,'--assets',assetDir,'--out',out,'--seed',args.values.seed]);
  timeline=JSON.parse(fs.readFileSync(path.join(out,'timeline.json'),'utf8'));
+ // Narration must end before the camera cut, not exactly on it.
+ if(timeline.some(t=>t.end-t.voiceEnd<.459))throw new Error('Voice timing lacks the required 460 ms scene hold');
 }
 const duration=timeline.at(-1).end,totalFrames=timeline.reduce((a,s)=>a+s.frames,0);
 if(Math.abs(duration-ep.targetSeconds)>ep.targetSeconds*.18&&!args.values.preview)console.warn(`Actual narration duration ${duration.toFixed(1)}s differs from requested ${ep.targetSeconds}s; review the script rather than cutting speech.`);

@@ -45,7 +45,7 @@ npm test
 npm run build
 ```
 
-The spoken production timeline is not estimated from reading speed: each complete sentence is synthesized and measured. Within-sentence caption groups are approximate, not forced word alignment. Running again with identical spoken content/asset fingerprints reuses the matching audio, and frame checkpoints resume an interrupted render when the visual inputs are unchanged.
+The spoken production timeline is not estimated from reading speed: each complete sentence is synthesized and measured. The renderer keeps extra codec frames through each utterance’s release, preserves quiet endings, and holds 460–580 ms after the spoken audio before cutting (850 ms on the last scene). Within-sentence caption groups are approximate, not forced word alignment. Running again with identical spoken content/asset fingerprints reuses the matching audio, and frame checkpoints resume an interrupted render when the visual inputs are unchanged.
 
 ## Project layout
 

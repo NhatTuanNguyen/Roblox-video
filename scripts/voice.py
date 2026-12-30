@@ -13,9 +13,19 @@ def trim(a,sr):
  a=np.asarray(a,dtype=np.float32).squeeze()
  if not len(a) or not np.all(np.isfinite(a)) or np.max(np.abs(a))<1e-5:raise ValueError('Voice produced silence')
  energy=signal.convolve(a*a,np.ones(max(8,int(sr*.012)),np.float32)/max(8,int(sr*.012)),mode='same',method='fft')
- idx=np.flatnonzero(energy>max(np.max(energy)*.0002,1e-8))
+ # Quiet final consonants/vowels must survive trimming. Keep a conservative release.
+ idx=np.flatnonzero(energy>max(np.max(energy)*.000025,1e-9))
  if not len(idx):raise ValueError('No speech in audio')
- return a[max(0,idx[0]-int(sr*.035)):min(len(a),idx[-1]+int(sr*.075))]
+ return a[max(0,idx[0]-int(sr*.060)):min(len(a),idx[-1]+int(sr*.220))]
+def speech_tail_ratio(a,sr):
+ a=np.asarray(a,dtype=np.float32).squeeze()
+ # Avoid judging total silence as a complete utterance. Compare end energy to peak short-window RMS.
+ win=max(8,int(sr*.035));power=signal.convolve(a*a,np.ones(win,np.float32)/win,mode='same',method='fft')
+ return float(np.mean(a[-win:]**2)/max(float(power.max()),1e-9))
+def scene_pause(narration,last=False):
+ # The cut must never occur immediately at the final audible phoneme.
+ return .85 if last else (.58 if narration.rstrip("”\"' ").endswith(("!","?","…")) else .46)
+
 def chunks(text):
  words=text.strip().split();out=[];p=[]
  for w in words:
@@ -88,12 +98,13 @@ def main():
  if track and not track.is_file():raise SystemExit('Music is missing: '+str(track))
  # Verified local asset fingerprints guard against stale audio when the script changes.
  key=audio_key(ep,assets,a.seed)
- if all((out/f).is_file() for f in ['mix.wav','voice.wav','timeline.json','captions.ass','audio-key.txt']) and (out/'audio-key.txt').read_text()==key:
+ if all((out/f).is_file() for f in ['mix.wav','voice.wav','timeline.json','captions.ass','audio-key.txt','speech-quality.json']) and (out/'audio-key.txt').read_text()==key:
   print('Reusing matched narration and mix',flush=True);return
  tts=ZeroTTS.from_pretrained('zeroweight-ai/ZeroTTS',intra_op_num_threads=max(1,min(8,int(os.getenv('STORYFORGE_TTS_THREADS','4'))))); v=load_voice_dir(str(voice_dir));native=int(tts.sample_rate)
  fps=ep['fps'];timeline=[];clips=[];cap=[];pos=0
- inter=.14
+ inter=.23
  segments=out/'voice-segments';segments.mkdir(exist_ok=True)
+ qa=[]
  # Synthesize complete spoken sentences with the supplied preset; derive caption and cut timing from audio.
  for i,s in enumerate(ep['scenes']):
   scene_start=pos;pos+=round(.045*SR);voice_start=pos/SR
@@ -102,7 +113,12 @@ def main():
    for attempt in range(3):
     try:
      np.random.seed(a.seed+i*100+j*13+attempt*5)
-     wav=trim(tts.synthesize(txt,voice=v,cfg_scale=cfg),native)
+     # ZeroTTS defaults to only one codec frame after EOA (80 ms). Retain a full release.
+     extra=math.ceil(float(tts.frame_rate)*(.48+attempt*.16))
+     generated=tts.synthesize(txt,voice=v,cfg_scale=cfg,eoa_extra_frames=extra)
+     tail_ratio=speech_tail_ratio(generated,native)
+     if tail_ratio>.018 and attempt<2:raise ValueError('Synthesis still energetic at endpoint; regenerate with more tail')
+     wav=trim(generated,native)
      if len(wav)<native*.15:raise ValueError('Speech too short')
      break
     except Exception:
@@ -115,14 +131,18 @@ def main():
    ff(['-i',raw,'-af',filters,'-ar',SR,'-ac',1,processed])
    data,sr=sf.read(processed,dtype='float32')
    if sr!=SR or len(data)==0:raise ValueError('Bad processed speech')
+   # Apply only a tiny click-prevention fade, after preserving the model's natural release.
+   fade=min(len(data)//2,round(SR*.012));data[:fade]*=np.linspace(0,1,fade,dtype=np.float32);data[-fade:]*=np.linspace(1,0,fade,dtype=np.float32)
    start=pos/SR;clips.append((pos,data));pos+=len(data);end=pos/SR
+   qa.append(dict(sceneId=s['id'],sentence=j,text=txt,voiceStart=start,voiceEnd=end,eoaExtraFrames=extra,rawTailEnergyRatio=tail_ratio))
    groups=chunks(txt);weights=[sum(1+min(len(x),6)*.13 for x in g.split()) for g in groups];total=sum(weights);cum=0
    for g,w in zip(groups,weights):
     st=start+(end-start)*cum/total;cum+=w;en=start+(end-start)*cum/total;cap.append((st,en,g))
    if j+1<len(sentences):pos+=round(inter*SR)
-  voice_end=pos/SR;pos+=round((.20 if i<len(ep['scenes'])-1 else .50)*SR)
+  voice_end=pos/SR;hold=scene_pause(s['narration'],i==len(ep['scenes'])-1);pos+=round(hold*SR)
   frame_end=math.ceil(pos*fps/SR);pos=round(frame_end*SR/fps)
-  timeline.append(dict(sceneId=s['id'],start=scene_start/SR,end=frame_end/fps,frames=frame_end-round(scene_start*fps/SR),voiceStart=voice_start,voiceEnd=voice_end))
+  timeline.append(dict(sceneId=s['id'],start=scene_start/SR,end=frame_end/fps,frames=frame_end-round(scene_start*fps/SR),voiceStart=voice_start,voiceEnd=voice_end,postVoiceHold=frame_end/fps-voice_end))
+  if timeline[-1]['postVoiceHold']+1e-5<hold:raise ValueError('Scene ends too close to speech')
   print(f"Voice {i+1}/{len(ep['scenes'])}: {s['id']} ({timeline[-1]['end']-timeline[-1]['start']:.2f}s)",flush=True)
  length=timeline[-1]['end'];voice=np.zeros(pos,dtype=np.float32)
  for st,x in clips:voice[st:st+len(x)]+=x
@@ -135,6 +155,7 @@ def main():
   ff(['-i',out/'voice.wav','-stream_loop','-1','-i',track,'-i',out/'sfx.wav','-filter_complex',fl,'-map','[a]','-ar',SR,'-ac',2,'-t',f'{length:.6f}',out/'mix.wav'])
  else:
   ff(['-i',out/'voice.wav','-i',out/'sfx.wav','-filter_complex','[0:a]aformat=channel_layouts=stereo[v];[v][1:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5[a]','-map','[a]','-ar',SR,'-ac',2,'-t',f'{length:.6f}',out/'mix.wav'])
+ (out/'speech-quality.json').write_text(json.dumps(qa,ensure_ascii=False,indent=2),encoding='utf-8')
  (out/'audio-key.txt').write_text(key)
  print(f'Audio and timeline ready: {length:.2f}s; requested target {ep["targetSeconds"]}s',flush=True)
 if __name__=='__main__':main()
