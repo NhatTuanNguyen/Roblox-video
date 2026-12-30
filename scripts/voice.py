@@ -6,7 +6,7 @@ import soundfile as sf
 from scipy import signal
 from zerotts import ZeroTTS
 from zerotts.voices import load_voice_dir
-from speech_qa import SpeechRecognizer,assess,spoken_form,normalized,sentence_groups,Word
+from speech_qa import SpeechRecognizer,assess,spoken_form,normalized,sentence_groups,strip_detached_tail,Word
 
 SR=48000
 def ff(args):subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y',*map(str,args)],check=True)
@@ -116,7 +116,7 @@ def main():
   raw=segments/(stem+'-raw.wav');last_error=''
   for attempt in range(7):
    np.random.seed(a.seed+i*100+j*13+seed_offset+attempt*5)
-   extra=[4,4,5,3,5,4,6][attempt]
+   extra=[2,2,3,1,3,2,4][attempt]
    generated=tts.synthesize(spoken_form(text),voice=v,cfg_scale=cfg,eoa_extra_frames=extra)
    ratio=speech_tail_ratio(generated,native)
    if ratio>.018: last_error=f'active endpoint {ratio:.4f}';continue
@@ -131,16 +131,18 @@ def main():
    if not r['ok']:
     last_error=f"coverage={r['coverage']:.2f}, endings={r['failedEndings']}, extra={r['extraTail'][:5]}";print(f'Retake {stem} #{attempt+1}: {last_error}',flush=True);continue
    # The ASR word endpoint is only an estimate. Preserve an actual quiet release, never chop audible speech.
+   final_word=float(r['lastWordEnd']);data,detached=strip_detached_tail(data,SR,final_word)
+   if detached:print(f'Removed isolated post-word fragment {stem}: {detached}',flush=True)
    win=max(8,round(SR*.020));power=signal.convolve(data*data,np.ones(win,np.float32)/win,mode='same',method='fft');active=np.flatnonzero(power>max(float(power.max())*.00008,1e-9))
    if not len(active):last_error='silence';continue
    final_word=float(r['lastWordEnd']);active_end=(int(active[-1])+1)/SR
-   if active_end>final_word+.40: last_error='unrecognized speech or noise after the intended ending';print(f'Retake {stem} #{attempt+1}: {last_error}',flush=True);continue
+   if active_end>final_word+.23: last_error='unrecognized speech or noise after the intended ending';print(f'Retake {stem} #{attempt+1}: {last_error}',flush=True);continue
    actual_end=max(final_word,active_end)
    keep=min(len(data),math.ceil((actual_end+.14)*SR))
    if keep<=0 or actual_end>len(data)/SR+.04:last_error='ASR endpoint outside audio';continue
    data=data[:keep].copy();fade=min(len(data)//2,round(SR*.010));data[:fade]*=np.linspace(0,1,fade,dtype=np.float32);data[-fade:]*=np.linspace(1,0,fade,dtype=np.float32)
    sf.write(processed,data,SR)
-   report={'key':sk,'verified':True,'text':text,'rawTailEnergyRatio':ratio,'eoaExtraFrames':extra,'seedOffset':seed_offset+attempt*5,'coverage':r['coverage'],'transcript':r['transcript'],'lastWordEnd':final_word,'speechEnd':actual_end,'samples':len(data),'words':[dict(token=x.token,start=x.start,end=x.end) for x in w]}
+   report={'key':sk,'verified':True,'text':text,'rawTailEnergyRatio':ratio,'eoaExtraFrames':extra,'seedOffset':seed_offset+attempt*5,'coverage':r['coverage'],'transcript':r['transcript'],'lastWordEnd':final_word,'speechEnd':actual_end,'detachedTailRemoved':detached,'samples':len(data),'words':[dict(token=x.token,start=x.start,end=x.end) for x in w]}
    cached.write_text(json.dumps(report,ensure_ascii=False,indent=2));return data,report,w
   raise ValueError(f"Could not verify utterance {stem}: {last_error}; text={text}")
  def actual_captions(text,start,report,words):
@@ -171,7 +173,7 @@ def main():
   for j,(utterance,data,report,words) in enumerate(candidates):
    start=pos/SR;clips.append((pos,data));word_end=start+report['speechEnd'];clip_end=pos+len(data)
    actual_captions(utterance,start,report,words)
-   qa.append(dict(sceneId=s['id'],sentence=j,text=utterance,voiceStart=start,voiceEnd=word_end,clipEnd=clip_end/SR,**{k:report[k] for k in ('verified','coverage','transcript','rawTailEnergyRatio','eoaExtraFrames','seedOffset')}))
+   qa.append(dict(sceneId=s['id'],sentence=j,text=utterance,voiceStart=start,voiceEnd=word_end,clipEnd=clip_end/SR,**{k:report[k] for k in ('verified','coverage','transcript','rawTailEnergyRatio','eoaExtraFrames','seedOffset','detachedTailRemoved')}))
    # Short controlled pause from the last audible sound, not additive tail + gap.
    pos=max(clip_end,math.ceil((word_end+.16)*SR)) if j+1<len(candidates) else clip_end
   voice_end=word_end;hold=scene_pause(text,i==len(ep['scenes'])-1);pos=max(pos,math.ceil((voice_end+hold)*SR))

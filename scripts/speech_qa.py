@@ -81,3 +81,31 @@ class SpeechRecognizer:
     for i,t in enumerate(ts):
      words.append(Word(t,float(w.start)+(float(w.end)-float(w.start))*i/len(ts),float(w.start)+(float(w.end)-float(w.start))*(i+1)/len(ts)))
   return words
+
+def strip_detached_tail(data,sr,last_word_end):
+ """Remove only a detached post-sentence fragment after verified speech.
+
+ ZeroTTS can emit a new active burst after a near-digital-silence gap when
+ decoder tail frames continue. A normal continuous final phoneme is never cut.
+ """
+ import numpy as np, math
+ a=np.asarray(data,dtype=np.float32);w=max(1,round(sr*.01));n=len(a)//w
+ if n<2:return a,None
+ blocks=a[:n*w].reshape(n,w);rms=np.sqrt(np.mean(blocks*blocks,axis=1));peak=float(rms.max())
+ if peak<1e-6:return a,None
+ # Real observed defect: 80–200+ ms at ~digital silence before the spurious syllable.
+ quiet=max(peak*.001,1e-6);audible=max(peak*.006,2e-6)
+ i=max(0,math.floor((last_word_end-.015)*sr/w));min_run=math.ceil(.075*sr/w)
+ while i<n:
+  if rms[i]>quiet:i+=1;continue
+  begin=i
+  while i<n and rms[i]<=quiet:i+=1
+  if i-begin<min_run or i>=n:continue
+  later=rms[i:]
+  # Only cut when a significant detached pulse exists after the genuine near-silence.
+  significant=int(np.count_nonzero(later>audible))>=2 and float(later.max())>audible*1.8
+  gap_start=begin*w/sr
+  if significant and gap_start>=last_word_end-.025:
+   cutoff=min(len(a),max(round(last_word_end*sr),begin*w+min(i-begin,8)*w))
+   return a[:cutoff].copy(),{'gapStart':gap_start,'gapMs':round((i-begin)*w/sr*1000,1),'fragmentStart':i*w/sr,'removedSeconds':(len(a)-cutoff)/sr,'cutoff':cutoff/sr}
+ return a,None
