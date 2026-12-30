@@ -37,6 +37,7 @@ export const SceneSchema=z.object({
   set:z.enum(["town","house","bedroom","hallway","classroom","factory","forest","studio","station","train"]),
   lighting:z.enum(["day","sunset","night","suspense"]).default("day"),
   narration:z.string().min(1).max(400),
+  voiceSeedOffsets:z.array(z.number().int().min(0).max(10000)).max(30).optional(),
   captions:z.array(z.string().min(1).max(80)).min(1).max(20).optional(),
   camera:z.object({from:CameraKey,to:CameraKey.optional()}).strict(),
   actors:z.array(ActorSchema).max(16),

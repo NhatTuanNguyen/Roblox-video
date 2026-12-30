@@ -80,7 +80,7 @@ def effects(ep,timeline,length):
    a[:200]*=np.linspace(0,1,200);ev(t,a,.13 if kind=='footstep' else 0)
  return arr
 def audio_signature(ep):
- return {'fps':ep['fps'],'language':ep['language'],'music':ep['music'],'scenes':[{'id':s['id'],'narration':s['narration'],'sfx':s.get('sfx',[])} for s in ep['scenes']]}
+ return {'fps':ep['fps'],'language':ep['language'],'music':ep['music'],'scenes':[{'id':s['id'],'narration':s['narration'],'voiceSeedOffsets':s.get('voiceSeedOffsets',[]),'sfx':s.get('sfx',[])} for s in ep['scenes']]}
 def audio_key(ep,assets,seed):
  h=hashlib.sha256(json.dumps(audio_signature(ep),sort_keys=True,ensure_ascii=False).encode())
  track=None if ep['music']=='none' else assets/'music'/f"{ep['music']}.mp3"
@@ -110,19 +110,21 @@ def main():
   scene_start=pos;pos+=round(.045*SR);voice_start=pos/SR
   sentences=[x.strip() for x in re.split(r'(?<=[.!?…])\s+',s['narration']) if x.strip()]
   for j,txt in enumerate(sentences):
-   for attempt in range(3):
+   offsets=s.get('voiceSeedOffsets',[])
+   seed_offset=offsets[j] if j<len(offsets) else 0
+   for attempt in range(6):
     try:
-     np.random.seed(a.seed+i*100+j*13+attempt*5)
+     np.random.seed(a.seed+i*100+j*13+seed_offset+attempt*5)
      # ZeroTTS defaults to only one codec frame after EOA (80 ms). Retain a full release.
-     extra=math.ceil(float(tts.frame_rate)*(.48+attempt*.16))
+     extra=math.ceil(float(tts.frame_rate)*(.48+(attempt%3)*.16))
      generated=tts.synthesize(txt,voice=v,cfg_scale=cfg,eoa_extra_frames=extra)
      tail_ratio=speech_tail_ratio(generated,native)
-     if tail_ratio>.018 and attempt<2:raise ValueError('Synthesis still energetic at endpoint; regenerate with more tail')
+     if tail_ratio>.018:raise ValueError(f'Synthesis still energetic at endpoint ({tail_ratio:.4f}); regenerate utterance')
      wav=trim(generated,native)
      if len(wav)<native*.15:raise ValueError('Speech too short')
      break
     except Exception:
-     if attempt==2:raise
+     if attempt==5:raise
    raw=segments/f'{i:02}-{j:02}-raw.wav';processed=segments/f'{i:02}-{j:02}.wav'
    sf.write(raw,wav/max(abs(wav).max(),.001)*.62,native)
    filters=f'highpass=f=80,atempo={tempo}'
@@ -134,7 +136,7 @@ def main():
    # Apply only a tiny click-prevention fade, after preserving the model's natural release.
    fade=min(len(data)//2,round(SR*.012));data[:fade]*=np.linspace(0,1,fade,dtype=np.float32);data[-fade:]*=np.linspace(1,0,fade,dtype=np.float32)
    start=pos/SR;clips.append((pos,data));pos+=len(data);end=pos/SR
-   qa.append(dict(sceneId=s['id'],sentence=j,text=txt,voiceStart=start,voiceEnd=end,eoaExtraFrames=extra,rawTailEnergyRatio=tail_ratio))
+   qa.append(dict(sceneId=s['id'],sentence=j,text=txt,voiceStart=start,voiceEnd=end,eoaExtraFrames=extra,seedOffset=seed_offset,rawTailEnergyRatio=tail_ratio))
    groups=chunks(txt);weights=[sum(1+min(len(x),6)*.13 for x in g.split()) for g in groups];total=sum(weights);cum=0
    for g,w in zip(groups,weights):
     st=start+(end-start)*cum/total;cum+=w;en=start+(end-start)*cum/total;cap.append((st,en,g))

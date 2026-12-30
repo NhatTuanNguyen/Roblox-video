@@ -256,6 +256,10 @@
           "kind": "beep",
           "at": 0.48
         }
+      ],
+      "voiceSeedOffsets": [
+        0,
+        5
       ]
     },
     {
@@ -828,7 +832,11 @@
           "changeAt": 0
         }
       ],
-      "sfx": []
+      "sfx": [],
+      "voiceSeedOffsets": [
+        25,
+        0
+      ]
     },
     {
       "id": "window",
