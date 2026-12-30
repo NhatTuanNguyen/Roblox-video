@@ -129,8 +129,35 @@ function forest(g:THREE.Object3D){
  box(g,[3.8,.07,28],[0,.02,0],'#a78f70',.04);
  for(let i=0;i<24;i++){const x=(i%2?1:-1)*(4.2+(i%4)*1.7),z=-15+i*1.35;tree(g,x,z,.95+(i%3)*.2)}
 }
+function station(g:THREE.Object3D){
+ floor(g,23,24,'#7e8795',1.0);
+ box(g,[23,.07,2.3],[0,.04,-3.25],'#cbb276',.025);
+ box(g,[23,.04,.13],[0,.10,-2.15],'#e6c85d',.005);
+ // A recognizable railcar sits just behind the platform.
+ box(g,[21,3.1,2.9],[0,1.75,-6.0],'#315968',.14);
+ box(g,[21.2,.38,3.1],[0,3.42,-6.0],'#adc3c9',.15);
+ box(g,[20.8,.16,.05],[0,1.0,-4.5],'#d2a35e',.03);
+ for(const x of [-8,-5.4,-2.7,2.7,5.4,8]){window(g,x,2.1,-4.49,1.8,1.0,'#81c1d6');}
+ box(g,[1.75,2.62,.12],[0,1.51,-4.42],'#253849',.08);
+ for(const x of [-.43,.43])window(g,x,2.02,-4.34,.56,.8,'#547f9a');
+ for(const x of [-8,0,8])box(g,[.10,.14,.14],[x,3.15,-4.36],'#f5d99c',.03,0,'#efbc76');
+ for(const z of [-7.0,-4.0]){box(g,[23,.08,.09],[0,.025,z],'#354047',.03);}
+ for(const x of [-7.0,7.0])box(g,[.22,5,.22],[x,2.5,-1.9],'#485a6f',.04);
+ box(g,[19,.22,4.7],[0,4.95,-1.9],'#54677a',.025);
+}
+function train(g:THREE.Object3D){
+ floor(g,7,20,'#657c90',1.0);
+ for(const side of [-1,1]){
+  box(g,[.25,1.6,20],[side*3.45,.8,0],'#bac5c7',.025);
+  box(g,[.25,.52,20],[side*3.45,3.72,0],'#bac5c7',.025);
+  for(const z of [-7,-3,1,5,9])box(g,[.25,2.22,.27],[side*3.45,2.42,z],'#c1cdce',.025);
+  for(const z of [-8.5,-4.5,-.5,3.5,7.5])box(g,[.06,2.05,3.48],[side*3.48,2.42,z],'#294965',.035,0,'#315670');
+ }
+ box(g,[7,4,.25],[0,2,-9.9],'#8496a6',.025);
+ for(const z of [-7,-3,1,5])box(g,[1.1,.11,.60],[0,3.82,z],'#e9f0db',.03,0,'#f5dea4');
+}
 export function buildSet(name:SceneSpec['set'],lighting:SceneSpec['lighting']){
  const g=new THREE.Group();
- switch(name){case 'town':outdoors(g);break;case 'house':homeExterior(g,lighting==='night'||lighting==='suspense');break;case 'bedroom':bedroom(g);break;case 'hallway':corridor(g);break;case 'classroom':classroom(g);break;case 'factory':factory(g);break;case 'forest':forest(g);break;case 'studio':floor(g,20,20,'#9faebf',1);break}
+ switch(name){case 'town':outdoors(g);break;case 'house':homeExterior(g,lighting==='night'||lighting==='suspense');break;case 'bedroom':bedroom(g);break;case 'hallway':corridor(g);break;case 'classroom':classroom(g);break;case 'factory':factory(g);break;case 'forest':forest(g);break;case 'station':station(g);break;case 'train':train(g);break;case 'studio':floor(g,20,20,'#9faebf',1);break}
  return g;
 }

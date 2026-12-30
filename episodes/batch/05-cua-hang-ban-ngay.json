@@ -1,0 +1,877 @@
+{
+  "title": "CỬA HÀNG BÁN THÊM MỘT NGÀY",
+  "slug": "cua-hang-ban-ngay",
+  "music": "ky-bi",
+  "language": "vi",
+  "targetSeconds": 42,
+  "fps": 24,
+  "characters": {
+    "long": {
+      "name": "Long",
+      "shirt": "#e6a846",
+      "pants": "#304963",
+      "hair": "#392f35",
+      "skin": "#e4b18a",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 0.9
+    },
+    "mom": {
+      "name": "Mẹ",
+      "shirt": "#a6526d",
+      "pants": "#4e5368",
+      "hair": "#392f35",
+      "skin": "#e4b18a",
+      "style": "coat",
+      "accessory": "glasses",
+      "scale": 0.94
+    },
+    "keeper": {
+      "name": "Ông chủ",
+      "shirt": "#404b66",
+      "pants": "#252c46",
+      "hair": "#b2a18a",
+      "skin": "#c49a76",
+      "style": "coat",
+      "accessory": "glasses",
+      "scale": 1.01
+    },
+    "family": {
+      "name": "Người thân",
+      "shirt": "#63a38b",
+      "pants": "#4b5a69",
+      "hair": "#392f35",
+      "skin": "#e4b18a",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.92
+    }
+  },
+  "scenes": [
+    {
+      "id": "rule",
+      "set": "town",
+      "lighting": "suspense",
+      "narration": "Một cửa hàng bí ẩn bán thêm một ngày sống với giá một ký ức. Trên bảng giá không hề có con số bằng tiền.",
+      "camera": {
+        "from": {
+          "position": [
+            1.1,
+            3.8,
+            10.3
+          ],
+          "lookAt": [
+            0,
+            2.05,
+            -0.4
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.4,
+            3.2,
+            8.8
+          ],
+          "lookAt": [
+            0,
+            2,
+            -0.4
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "l",
+          "character": "long",
+          "pose": "walk",
+          "expression": "worried",
+          "from": {
+            "position": [
+              -1.25,
+              0,
+              1.4
+            ],
+            "yaw": 0.45
+          },
+          "to": {
+            "position": [
+              -0.85,
+              0,
+              0.45
+            ],
+            "yaw": 0.45
+          },
+          "motionUntil": 0.8
+        },
+        {
+          "id": "k",
+          "character": "keeper",
+          "pose": "idle",
+          "expression": "smirk",
+          "from": {
+            "position": [
+              0.65,
+              0,
+              -0.95
+            ],
+            "yaw": -0.18
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "price",
+          "kind": "sign",
+          "position": [
+            0,
+            3.18,
+            -1.15
+          ],
+          "scale": 1.33,
+          "color": "#643b62",
+          "text": "THÊM 1 NGÀY\n= 1 KÝ ỨC"
+        },
+        {
+          "id": "countertable",
+          "kind": "desk",
+          "position": [
+            0,
+            0,
+            0.0
+          ],
+          "scale": 1.65,
+          "color": "#946449"
+        },
+        {
+          "id": "days",
+          "kind": "counter",
+          "position": [
+            0.65,
+            2.55,
+            -0.92
+          ],
+          "color": "#377774",
+          "text": "+ 1"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.26
+        }
+      ]
+    },
+    {
+      "id": "first-purchase",
+      "set": "studio",
+      "lighting": "suspense",
+      "narration": "Long mua liên tục để có thêm thời gian bên người thân. Cậu nghĩ rằng những ký ức nhỏ chẳng có gì đáng tiếc.",
+      "camera": {
+        "from": {
+          "position": [
+            1.2,
+            3.1,
+            8.5
+          ],
+          "lookAt": [
+            0,
+            1.6,
+            -0.1
+          ],
+          "fov": 52
+        },
+        "to": {
+          "position": [
+            0.55,
+            2.8,
+            7.7
+          ],
+          "lookAt": [
+            0,
+            1.6,
+            -0.1
+          ],
+          "fov": 52
+        }
+      },
+      "actors": [
+        {
+          "id": "l",
+          "character": "long",
+          "pose": "reach",
+          "expression": "happy",
+          "from": {
+            "position": [
+              -1.15,
+              0,
+              0.5
+            ],
+            "yaw": 0.85
+          },
+          "held": "note",
+          "poseAfter": "idle",
+          "changeAt": 0.75
+        },
+        {
+          "id": "k",
+          "character": "keeper",
+          "pose": "reach",
+          "expression": "smirk",
+          "from": {
+            "position": [
+              1.05,
+              0,
+              -0.5
+            ],
+            "yaw": -0.65
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "countertable",
+          "kind": "desk",
+          "position": [
+            0,
+            0,
+            0.0
+          ],
+          "scale": 1.65,
+          "color": "#946449"
+        },
+        {
+          "id": "count",
+          "kind": "counter",
+          "position": [
+            0,
+            2.91,
+            -0.8
+          ],
+          "color": "#4c6e71",
+          "text": "1 NGÀY",
+          "textAfter": "10 NGÀY",
+          "changeAt": 0.55
+        },
+        {
+          "id": "stock",
+          "kind": "crate",
+          "position": [
+            1.65,
+            0,
+            -1.75
+          ],
+          "color": "#9f7b51"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.55
+        }
+      ]
+    },
+    {
+      "id": "together",
+      "set": "house",
+      "lighting": "sunset",
+      "narration": "Mỗi lần mua, cậu lại quên một chuyện nhỏ. Hôm thì quên một món ăn, hôm thì quên một ngày vui. Nhưng Long vẫn tiếp tục mua.",
+      "camera": {
+        "from": {
+          "position": [
+            1.18,
+            3.8,
+            9.9
+          ],
+          "lookAt": [
+            -0.1,
+            1.7,
+            1.25
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.65,
+            3.2,
+            8.7
+          ],
+          "lookAt": [
+            -0.1,
+            1.7,
+            1.25
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "l",
+          "character": "long",
+          "pose": "hug",
+          "expression": "happy",
+          "from": {
+            "position": [
+              -0.92,
+              0.1,
+              1.5
+            ],
+            "yaw": 1.05
+          },
+          "poseAfter": "gasp",
+          "expressionAfter": "worried",
+          "changeAt": 0.56
+        },
+        {
+          "id": "m",
+          "character": "mom",
+          "pose": "hug",
+          "expression": "happy",
+          "from": {
+            "position": [
+              0.82,
+              0.1,
+              1.75
+            ],
+            "yaw": -0.78
+          },
+          "expressionAfter": "worried",
+          "changeAt": 0.56
+        }
+      ],
+      "props": [
+        {
+          "id": "memory",
+          "kind": "counter",
+          "position": [
+            0.0,
+            3.08,
+            1.05
+          ],
+          "color": "#864455",
+          "text": "KÝ ỨC",
+          "textAfter": "- 1",
+          "changeAt": 0.57
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.57
+        }
+      ]
+    },
+    {
+      "id": "hundred",
+      "set": "bedroom",
+      "lighting": "night",
+      "narration": "Đến ngày thứ 100, Long không còn nhớ tên mẹ mình. Cậu nhìn bà, biết đó là người rất quan trọng, nhưng không thể nhớ nổi tên.",
+      "camera": {
+        "from": {
+          "position": [
+            0.35,
+            3.05,
+            7.5
+          ],
+          "lookAt": [
+            0,
+            1.6,
+            0.1
+          ],
+          "fov": 53
+        },
+        "to": {
+          "position": [
+            0.15,
+            2.65,
+            6.5
+          ],
+          "lookAt": [
+            0,
+            1.6,
+            0.1
+          ],
+          "fov": 53
+        }
+      },
+      "actors": [
+        {
+          "id": "l",
+          "character": "long",
+          "pose": "idle",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              -0.86,
+              0,
+              0.62
+            ],
+            "yaw": 0.15
+          },
+          "poseAfter": "gasp",
+          "expressionAfter": "shocked",
+          "changeAt": 0.4
+        },
+        {
+          "id": "m",
+          "character": "mom",
+          "pose": "wave",
+          "expression": "happy",
+          "from": {
+            "position": [
+              1,
+              0,
+              -0.25
+            ],
+            "yaw": -0.24
+          },
+          "poseAfter": "idle",
+          "expressionAfter": "sad",
+          "changeAt": 0.52
+        }
+      ],
+      "props": [
+        {
+          "id": "calendar",
+          "kind": "counter",
+          "position": [
+            -0.62,
+            2.95,
+            -0.85
+          ],
+          "color": "#884e55",
+          "text": "NGÀY 100"
+        },
+        {
+          "id": "name",
+          "kind": "note",
+          "position": [
+            1.05,
+            2.95,
+            0.02
+          ],
+          "color": "#70596c",
+          "text": "MẸ",
+          "textAfter": "???",
+          "changeAt": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.4
+        }
+      ]
+    },
+    {
+      "id": "rush",
+      "set": "town",
+      "lighting": "night",
+      "narration": "Cậu chạy tới cửa hàng để đòi lại ký ức. Long muốn hủy tất cả những ngày mình đã mua.",
+      "camera": {
+        "from": {
+          "position": [
+            1.6,
+            3.4,
+            10.0
+          ],
+          "lookAt": [
+            -0.4,
+            1.65,
+            0.4
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            1.35,
+            3.15,
+            8.9
+          ],
+          "lookAt": [
+            -0.15,
+            1.65,
+            -0.25
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "l",
+          "character": "long",
+          "pose": "run",
+          "expression": "worried",
+          "from": {
+            "position": [
+              0,
+              0,
+              3.4
+            ],
+            "yaw": 3.05
+          },
+          "to": {
+            "position": [
+              -0.85,
+              0,
+              0.1
+            ],
+            "yaw": 3.05
+          },
+          "motionUntil": 0.77,
+          "poseAfter": "point",
+          "expressionAfter": "angry",
+          "changeAt": 0.79
+        },
+        {
+          "id": "k",
+          "character": "keeper",
+          "pose": "idle",
+          "expression": "smirk",
+          "from": {
+            "position": [
+              0.75,
+              0,
+              -0.82
+            ],
+            "yaw": -0.4
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "price",
+          "kind": "sign",
+          "position": [
+            0,
+            3.18,
+            -1.15
+          ],
+          "scale": 1.33,
+          "color": "#643b62",
+          "text": "THÊM 1 NGÀY\n= 1 KÝ ỨC"
+        },
+        {
+          "id": "countertable",
+          "kind": "desk",
+          "position": [
+            0,
+            0,
+            0.0
+          ],
+          "scale": 1.65,
+          "color": "#946449"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.2
+        },
+        {
+          "kind": "footstep",
+          "at": 0.5
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "set": "studio",
+      "lighting": "suspense",
+      "narration": "Ông chủ đưa ra một cuốn sổ: “Cậu đã mua tổng cộng 100 ngày cho mẹ, không phải cho mình.” Long sửng sốt, rồi thấy một giao dịch khác ở cuối sổ.",
+      "camera": {
+        "from": {
+          "position": [
+            0.65,
+            3.45,
+            8.9
+          ],
+          "lookAt": [
+            0,
+            1.9,
+            -0.1
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.1,
+            3,
+            8
+          ],
+          "lookAt": [
+            0,
+            1.95,
+            -0.1
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "l",
+          "character": "long",
+          "pose": "gasp",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              -1.28,
+              0,
+              0.55
+            ],
+            "yaw": 0.45
+          }
+        },
+        {
+          "id": "k",
+          "character": "keeper",
+          "pose": "reach",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              1.13,
+              0,
+              -0.63
+            ],
+            "yaw": -0.36
+          },
+          "held": "note"
+        }
+      ],
+      "props": [
+        {
+          "id": "countertable",
+          "kind": "desk",
+          "position": [
+            0,
+            0,
+            0.0
+          ],
+          "scale": 1.65,
+          "color": "#946449"
+        },
+        {
+          "id": "book",
+          "kind": "sign",
+          "position": [
+            0,
+            1.75,
+            0.65
+          ],
+          "scale": 0.98,
+          "color": "#755044",
+          "text": "SỔ GIAO DỊCH",
+          "textAfter": "MẸ: + 100 NGÀY",
+          "changeAt": 0.47
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.47
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "set": "studio",
+      "lighting": "suspense",
+      "narration": "Long mở trang cuối. Chữ ký là của mẹ cậu. Bà cũng đã đến đây, nhưng chưa bao giờ kể cho Long biết.",
+      "camera": {
+        "from": {
+          "position": [
+            0.1,
+            3.0,
+            7.1
+          ],
+          "lookAt": [
+            0,
+            1.78,
+            0.1
+          ],
+          "fov": 50
+        },
+        "to": {
+          "position": [
+            0.12,
+            2.82,
+            6.4
+          ],
+          "lookAt": [
+            0,
+            1.83,
+            0.1
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "l",
+          "character": "long",
+          "pose": "reach",
+          "expression": "worried",
+          "from": {
+            "position": [
+              -0.67,
+              0,
+              -0.5
+            ],
+            "yaw": 0.24
+          },
+          "poseAfter": "gasp",
+          "expressionAfter": "shocked",
+          "changeAt": 0.52
+        },
+        {
+          "id": "k",
+          "character": "keeper",
+          "pose": "idle",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              1.2,
+              0,
+              -1.0
+            ],
+            "yaw": -0.23
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "book",
+          "kind": "sign",
+          "position": [
+            0,
+            1.6099999999999999,
+            1.35
+          ],
+          "scale": 1.0416,
+          "color": "#735849",
+          "text": "NGƯỜI KÝ: —",
+          "textAfter": "NGƯỜI KÝ: MẸ",
+          "changeAt": 0.52
+        },
+        {
+          "id": "table",
+          "kind": "desk",
+          "position": [
+            0,
+            0,
+            0.7
+          ],
+          "scale": 1.4,
+          "color": "#906540"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.52
+        }
+      ]
+    },
+    {
+      "id": "sacrifice",
+      "set": "studio",
+      "lighting": "suspense",
+      "narration": "Bà đã đổi toàn bộ ký ức về con trai để cậu được sống tiếp. Long hiểu vì sao mỗi khi nhìn cậu, mẹ luôn mỉm cười như với một người xa lạ.",
+      "camera": {
+        "from": {
+          "position": [
+            0.75,
+            3.35,
+            8.6
+          ],
+          "lookAt": [
+            0,
+            1.9,
+            -0.2
+          ],
+          "fov": 50
+        },
+        "to": {
+          "position": [
+            0.3,
+            2.95,
+            7.8
+          ],
+          "lookAt": [
+            0,
+            1.95,
+            -0.2
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "m",
+          "character": "mom",
+          "pose": "reach",
+          "expression": "sad",
+          "from": {
+            "position": [
+              -1.16,
+              0,
+              0.32
+            ],
+            "yaw": 0.65
+          },
+          "held": "note",
+          "poseAfter": "idle",
+          "changeAt": 0.58
+        },
+        {
+          "id": "k",
+          "character": "keeper",
+          "pose": "reach",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              1.02,
+              0,
+              -0.65
+            ],
+            "yaw": -0.65
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "countertable",
+          "kind": "desk",
+          "position": [
+            0,
+            0,
+            0.0
+          ],
+          "scale": 1.65,
+          "color": "#946449"
+        },
+        {
+          "id": "exchange",
+          "kind": "sign",
+          "position": [
+            0,
+            2.8,
+            -1.2
+          ],
+          "scale": 1.3,
+          "color": "#694860",
+          "text": "KÝ ỨC VỀ CON",
+          "textAfter": "LONG: + NGÀY SỐNG",
+          "changeAt": 0.57
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.56
+        }
+      ]
+    }
+  ]
+}

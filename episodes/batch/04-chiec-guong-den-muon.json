@@ -1,0 +1,995 @@
+{
+  "title": "CHIẾC GƯƠNG ĐẾN MUỘN",
+  "slug": "04-chiec-guong-den-muon",
+  "language": "vi",
+  "music": "ky-bi",
+  "targetSeconds": 42,
+  "fps": 24,
+  "characters": {
+    "huy": {
+      "name": "Huy",
+      "shirt": "#487dce",
+      "pants": "#26384e",
+      "hair": "#292631",
+      "skin": "#edbd90",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 0.86
+    },
+    "citizen": {
+      "name": "Người dân",
+      "shirt": "#c6a066",
+      "pants": "#536078",
+      "hair": "#413140",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.85
+    },
+    "shadow": {
+      "name": "Kẻ đứng sau",
+      "shirt": "#151928",
+      "pants": "#1c2031",
+      "hair": "#121620",
+      "skin": "#3f4055",
+      "style": "coat",
+      "accessory": "none",
+      "scale": 1.19
+    }
+  },
+  "scenes": [
+    {
+      "id": "townrule",
+      "set": "town",
+      "lighting": "day",
+      "narration": "Mọi chiếc gương trong thị trấn đều phản chiếu chậm ba giây. Bạn giơ tay lên, rồi đếm một, hai, ba. Hình trong gương mới cử động.",
+      "camera": {
+        "from": {
+          "position": [
+            1.3,
+            3.5,
+            7.2
+          ],
+          "lookAt": [
+            0.2,
+            1.8,
+            -0.5
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.8,
+            3.0,
+            6.5
+          ],
+          "lookAt": [
+            0.2,
+            1.8,
+            -0.5
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "person",
+          "character": "citizen",
+          "pose": "wave",
+          "expression": "happy",
+          "poseAfter": "idle",
+          "changeAt": 0.48,
+          "from": {
+            "position": [
+              -1.45,
+              0,
+              0.6
+            ],
+            "yaw": 2.15
+          }
+        },
+        {
+          "id": "reflection",
+          "character": "citizen",
+          "pose": "idle",
+          "expression": "happy",
+          "poseAfter": "wave",
+          "changeAt": 0.51,
+          "from": {
+            "position": [
+              0.55,
+              0,
+              -1.46
+            ],
+            "yaw": 0.0
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "window",
+          "position": [
+            0.5,
+            0,
+            -0.95
+          ],
+          "scale": 1.85
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            0.5,
+            3.02,
+            -0.8
+          ],
+          "text": "–3 GIÂY",
+          "color": "#4b677d",
+          "scale": 0.92
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.51
+        }
+      ]
+    },
+    {
+      "id": "habit",
+      "set": "town",
+      "lighting": "day",
+      "narration": "Người dân đã quen với điều đó. Chẳng ai thắc mắc vì sao mình luôn nhìn thấy bản thân của ba giây trước.",
+      "camera": {
+        "from": {
+          "position": [
+            2.0,
+            2.7,
+            6.0
+          ],
+          "lookAt": [
+            0.0,
+            1.55,
+            -0.4
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            1.6,
+            2.6,
+            5.5
+          ],
+          "lookAt": [
+            0.0,
+            1.45,
+            -0.4
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "person",
+          "character": "citizen",
+          "pose": "idle",
+          "expression": "happy",
+          "from": {
+            "position": [
+              -1.35,
+              0,
+              0.55
+            ],
+            "yaw": 2.05
+          }
+        },
+        {
+          "id": "reflection",
+          "character": "citizen",
+          "pose": "wave",
+          "expression": "happy",
+          "poseAfter": "idle",
+          "changeAt": 0.47,
+          "from": {
+            "position": [
+              0.5,
+              0,
+              -1.4
+            ],
+            "yaw": 0
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "window",
+          "position": [
+            0.5,
+            0,
+            -0.95
+          ],
+          "scale": 1.85
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            0.5,
+            3.02,
+            -0.8
+          ],
+          "text": "–3 GIÂY",
+          "color": "#4b677d",
+          "scale": 0.92
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.48
+        }
+      ]
+    },
+    {
+      "id": "ahead",
+      "set": "bedroom",
+      "lighting": "day",
+      "narration": "Riêng chiếc gương trong phòng của Huy lại phản chiếu trước ba giây. Huy chưa kịp nhúc nhích thì hình trong gương đã đưa tay lên.",
+      "camera": {
+        "from": {
+          "position": [
+            0.95,
+            2.8,
+            6.5
+          ],
+          "lookAt": [
+            -0.25,
+            1.9,
+            -0.5
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.5,
+            2.7,
+            5.9
+          ],
+          "lookAt": [
+            -0.25,
+            1.75,
+            -0.5
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "idle",
+          "expression": "neutral",
+          "poseAfter": "wave",
+          "changeAt": 0.7,
+          "from": {
+            "position": [
+              -1.4,
+              0,
+              0.55
+            ],
+            "yaw": 2.0
+          }
+        },
+        {
+          "id": "reflection",
+          "character": "huy",
+          "pose": "wave",
+          "expression": "happy",
+          "poseAfter": "idle",
+          "changeAt": 0.69,
+          "from": {
+            "position": [
+              0.35,
+              0,
+              -1.5
+            ],
+            "yaw": 0
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "window",
+          "position": [
+            0.35,
+            0,
+            -1.0
+          ],
+          "scale": 1.85
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            0.35,
+            3.0,
+            -0.8
+          ],
+          "text": "+3 GIÂY",
+          "color": "#965660",
+          "scale": 0.95
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.7
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "set": "bedroom",
+      "lighting": "day",
+      "narration": "Nhờ nó, Huy tránh được chiếc đèn rơi. Cậu nhìn thấy bản thân cúi xuống trong gương và lập tức làm theo.",
+      "camera": {
+        "from": {
+          "position": [
+            1.3,
+            3.2,
+            6.9
+          ],
+          "lookAt": [
+            -0.65,
+            1.6,
+            -0.1
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            1.2,
+            2.9,
+            6.3
+          ],
+          "lookAt": [
+            -0.9,
+            1.45,
+            0.25
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "idle",
+          "expression": "worried",
+          "motionFrom": 0.28,
+          "motionUntil": 0.65,
+          "poseAfter": "run",
+          "changeAt": 0.29,
+          "from": {
+            "position": [
+              -0.7,
+              0,
+              0.45
+            ],
+            "yaw": 0
+          },
+          "to": {
+            "position": [
+              -2.25,
+              0,
+              1.1
+            ],
+            "yaw": -1.1
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "lamp",
+          "kind": "lamp",
+          "position": [
+            -0.4,
+            0,
+            0.15
+          ],
+          "scale": 0.95
+        },
+        {
+          "id": "mirrorFrame",
+          "kind": "window",
+          "position": [
+            0.65,
+            0,
+            -1.18
+          ],
+          "scale": 1.85
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.34
+        },
+        {
+          "kind": "impact",
+          "at": 0.68
+        }
+      ],
+      "effect": "flash",
+      "effectAt": 0.68
+    },
+    {
+      "id": "door",
+      "set": "hallway",
+      "lighting": "day",
+      "narration": "Cậu cũng tránh được cánh cửa đóng bất ngờ. Từ đó, Huy tin tuyệt đối vào chiếc gương.",
+      "camera": {
+        "from": {
+          "position": [
+            0.85,
+            2.9,
+            5.3
+          ],
+          "lookAt": [
+            0.0,
+            1.5,
+            -1.0
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.6,
+            2.7,
+            4.75
+          ],
+          "lookAt": [
+            -0.1,
+            1.4,
+            -0.7
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "run",
+          "expression": "worried",
+          "motionUntil": 0.48,
+          "poseAfter": "gasp",
+          "changeAt": 0.5,
+          "from": {
+            "position": [
+              0,
+              0,
+              -0.1
+            ],
+            "yaw": -0.4
+          },
+          "to": {
+            "position": [
+              -1.05,
+              0,
+              1.45
+            ],
+            "yaw": -0.45
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            0.45,
+            0,
+            -1.2
+          ],
+          "color": "#718497",
+          "action": "close",
+          "changeAt": 0.55
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "door",
+          "at": 0.58
+        },
+        {
+          "kind": "impact",
+          "at": 0.7
+        }
+      ]
+    },
+    {
+      "id": "reflection-runs",
+      "set": "bedroom",
+      "lighting": "night",
+      "narration": "Tối hôm ấy, hình phản chiếu của Huy hoảng sợ, chạy khỏi phòng. Huy đứng nhìn và chờ xem chuyện gì sắp xảy ra.",
+      "camera": {
+        "from": {
+          "position": [
+            0.8,
+            2.8,
+            5.8
+          ],
+          "lookAt": [
+            -0.2,
+            1.7,
+            -0.62
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.65,
+            2.65,
+            5.1
+          ],
+          "lookAt": [
+            -0.2,
+            1.65,
+            -0.62
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "idle",
+          "expression": "worried",
+          "from": {
+            "position": [
+              -1.42,
+              0,
+              0.5
+            ],
+            "yaw": 2.05
+          }
+        },
+        {
+          "id": "reflection",
+          "character": "huy",
+          "pose": "gasp",
+          "expression": "shocked",
+          "poseAfter": "run",
+          "changeAt": 0.26,
+          "motionFrom": 0.26,
+          "motionUntil": 0.82,
+          "visibleUntil": 0.78,
+          "from": {
+            "position": [
+              0.35,
+              0,
+              -1.48
+            ],
+            "yaw": 0
+          },
+          "to": {
+            "position": [
+              1.8,
+              0,
+              -1.52
+            ],
+            "yaw": 1.55
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "window",
+          "position": [
+            0.35,
+            0,
+            -1.0
+          ],
+          "scale": 1.85
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            0.35,
+            3.0,
+            -0.8
+          ],
+          "text": "+3 GIÂY",
+          "color": "#965660",
+          "scale": 0.95
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.42
+        },
+        {
+          "kind": "whoosh",
+          "at": 0.73
+        }
+      ]
+    },
+    {
+      "id": "three-seconds",
+      "set": "bedroom",
+      "lighting": "night",
+      "narration": "Ba giây trôi qua, Huy vẫn đứng yên. Cậu tưởng chiếc gương bị hỏng. Cậu tiến lại gần hơn.",
+      "camera": {
+        "from": {
+          "position": [
+            0.65,
+            2.75,
+            5.9
+          ],
+          "lookAt": [
+            -0.22,
+            1.75,
+            -0.6
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.35,
+            2.6,
+            5.2
+          ],
+          "lookAt": [
+            -0.1,
+            1.65,
+            -0.6
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "idle",
+          "expression": "worried",
+          "poseAfter": "reach",
+          "changeAt": 0.67,
+          "from": {
+            "position": [
+              -1.48,
+              0,
+              0.55
+            ],
+            "yaw": 1.97
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "window",
+          "position": [
+            0.35,
+            0,
+            -1.0
+          ],
+          "scale": 1.85
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            0.35,
+            3.0,
+            -0.8
+          ],
+          "text": "3 GIÂY",
+          "textAfter": "0 GIÂY",
+          "color": "#8a5261",
+          "scale": 0.95,
+          "changeAt": 0.58
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.58
+        }
+      ]
+    },
+    {
+      "id": "reflection-returns",
+      "set": "bedroom",
+      "lighting": "suspense",
+      "narration": "Rồi hình phản chiếu quay lại, gõ vào mặt kính: “Chạy đi!” Huy chưa bao giờ thấy nó hoảng loạn đến vậy.",
+      "camera": {
+        "from": {
+          "position": [
+            0.75,
+            2.6,
+            5.4
+          ],
+          "lookAt": [
+            -0.1,
+            1.65,
+            -0.68
+          ],
+          "fov": 47
+        },
+        "to": {
+          "position": [
+            0.4,
+            2.6,
+            4.9
+          ],
+          "lookAt": [
+            -0.05,
+            1.65,
+            -0.68
+          ],
+          "fov": 47
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "gasp",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              -1.39,
+              0,
+              0.65
+            ],
+            "yaw": 2.1
+          }
+        },
+        {
+          "id": "reflection",
+          "character": "huy",
+          "pose": "run",
+          "expression": "shocked",
+          "motionUntil": 0.42,
+          "poseAfter": "reach",
+          "changeAt": 0.43,
+          "from": {
+            "position": [
+              1.43,
+              0,
+              -1.55
+            ],
+            "yaw": -1.5
+          },
+          "to": {
+            "position": [
+              0.35,
+              0,
+              -1.49
+            ],
+            "yaw": 0
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "window",
+          "position": [
+            0.35,
+            0,
+            -1.0
+          ],
+          "scale": 1.85
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            0.35,
+            3.0,
+            -0.8
+          ],
+          "text": "CHẠY ĐI!",
+          "color": "#a44455",
+          "scale": 0.95,
+          "action": "pulse"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.22
+        },
+        {
+          "kind": "knock",
+          "at": 0.57
+        },
+        {
+          "kind": "knock",
+          "at": 0.74
+        }
+      ]
+    },
+    {
+      "id": "reflection-warning",
+      "set": "bedroom",
+      "lighting": "suspense",
+      "narration": "“Lần này tao không nhìn thấy tương lai nữa.” Mặt người trong gương tái mét.",
+      "camera": {
+        "from": {
+          "position": [
+            0.5,
+            2.65,
+            4.8
+          ],
+          "lookAt": [
+            0.3,
+            1.65,
+            -1.0
+          ],
+          "fov": 40
+        },
+        "to": {
+          "position": [
+            0.35,
+            2.55,
+            4.25
+          ],
+          "lookAt": [
+            0.35,
+            1.65,
+            -1.0
+          ],
+          "fov": 40
+        }
+      },
+      "actors": [
+        {
+          "id": "reflection",
+          "character": "huy",
+          "pose": "point",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              0.35,
+              0,
+              -1.45
+            ],
+            "yaw": 0
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "window",
+          "position": [
+            0.35,
+            0,
+            -1.0
+          ],
+          "scale": 1.85
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            0.35,
+            3.0,
+            -0.8
+          ],
+          "text": "0 GIÂY",
+          "color": "#a44455",
+          "scale": 0.95
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.78
+        }
+      ]
+    },
+    {
+      "id": "behind",
+      "set": "bedroom",
+      "lighting": "suspense",
+      "narration": "“Tao đang nhìn thấy thứ đứng sau mày.”",
+      "camera": {
+        "from": {
+          "position": [
+            -1.0,
+            2.85,
+            5.8
+          ],
+          "lookAt": [
+            -0.45,
+            1.8,
+            -0.7
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            -0.55,
+            2.55,
+            5.0
+          ],
+          "lookAt": [
+            -0.2,
+            1.8,
+            -0.7
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "gasp",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              -0.72,
+              0,
+              0.85
+            ],
+            "yaw": 0.15
+          }
+        },
+        {
+          "id": "shadow",
+          "character": "shadow",
+          "pose": "idle",
+          "expression": "smirk",
+          "visibleFrom": 0.43,
+          "poseAfter": "reach",
+          "changeAt": 0.78,
+          "from": {
+            "position": [
+              0.4,
+              0,
+              -1.18
+            ],
+            "yaw": 0.15
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "mirror",
+          "kind": "mirror",
+          "position": [
+            -2.7,
+            0,
+            -1.4
+          ],
+          "yaw": 0.35,
+          "scale": 1.12,
+          "color": "#475e73"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.45
+        },
+        {
+          "kind": "whoosh",
+          "at": 0.9
+        }
+      ]
+    }
+  ]
+}

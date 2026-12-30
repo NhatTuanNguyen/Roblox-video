@@ -54,7 +54,7 @@ const duration=timeline.at(-1).end,totalFrames=timeline.reduce((a,s)=>a+s.frames
 if(Math.abs(duration-ep.targetSeconds)>ep.targetSeconds*.18&&!args.values.preview)console.warn(`Actual narration duration ${duration.toFixed(1)}s differs from requested ${ep.targetSeconds}s; review the script rather than cutting speech.`);
 let server,browser;
 try{
- server=await createServer({root,server:{host:'127.0.0.1',port:4173,strictPort:false,hmr:false,watch:null},logLevel:'error'});await server.listen();
+ server=await createServer({root,cacheDir:path.join(root,'.storyforge','vite',ep.slug),server:{host:'127.0.0.1',port:4173,strictPort:false,hmr:false,watch:null},logLevel:'error'});await server.listen();
  const port=server.httpServer.address().port;
  let localChromium=process.env.CHROMIUM_PATH,extra=[];
  if(!localChromium&&!fs.existsSync(chromium.executablePath())&&process.platform==='linux'){

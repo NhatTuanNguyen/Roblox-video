@@ -1,0 +1,872 @@
+{
+  "title": "LỚP HỌC CÓ 31 HỌC SINH",
+  "slug": "03-lop-hoc-31",
+  "language": "vi",
+  "music": "ky-bi-2",
+  "targetSeconds": 42,
+  "fps": 24,
+  "characters": {
+    "an": {
+      "name": "An",
+      "shirt": "#f0b93e",
+      "pants": "#28436b",
+      "hair": "#25252e",
+      "skin": "#edbd90",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 0.79
+    },
+    "teacher": {
+      "name": "Cô giáo",
+      "shirt": "#8b5078",
+      "pants": "#34465b",
+      "hair": "#463547",
+      "skin": "#edbd90",
+      "style": "coat",
+      "accessory": "glasses",
+      "scale": 0.99
+    },
+    "ban1": {
+      "name": "Bạn Minh",
+      "shirt": "#8fa9d6",
+      "pants": "#37475e",
+      "hair": "#25252e",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.77
+    },
+    "ban2": {
+      "name": "Bạn Thảo",
+      "shirt": "#dca4a4",
+      "pants": "#48536d",
+      "hair": "#725041",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.78
+    },
+    "ban3": {
+      "name": "Bạn Lâm",
+      "shirt": "#89b79a",
+      "pants": "#34475f",
+      "hair": "#25252e",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.8
+    },
+    "ban4": {
+      "name": "Bạn Trúc",
+      "shirt": "#c7a3da",
+      "pants": "#465674",
+      "hair": "#25252e",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.77
+    },
+    "ban5": {
+      "name": "Bạn Hải",
+      "shirt": "#afbd8b",
+      "pants": "#344a5e",
+      "hair": "#25252e",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.78
+    },
+    "ban6": {
+      "name": "Bạn Giang",
+      "shirt": "#d4b19b",
+      "pants": "#32495e",
+      "hair": "#25252e",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.78
+    }
+  },
+  "scenes": [
+    {
+      "id": "rollcall",
+      "set": "classroom",
+      "lighting": "day",
+      "narration": "Lớp của An chỉ có 30 học sinh, nhưng mỗi ngày cô giáo đều điểm danh 31 người. Lúc đọc tới tên cuối cùng, cô luôn dừng lại rất lâu.",
+      "camera": {
+        "from": {
+          "position": [
+            1.5,
+            3.8,
+            7.4
+          ],
+          "lookAt": [
+            0,
+            1.9,
+            -2.0
+          ],
+          "fov": 54
+        },
+        "to": {
+          "position": [
+            0.8,
+            3.4,
+            6.6
+          ],
+          "lookAt": [
+            0,
+            2.0,
+            -2.7
+          ],
+          "fov": 54
+        }
+      },
+      "actors": [
+        {
+          "id": "teacher",
+          "character": "teacher",
+          "pose": "point",
+          "expression": "neutral",
+          "held": "note",
+          "from": {
+            "position": [
+              0,
+              0,
+              -4.3
+            ],
+            "yaw": 0
+          }
+        },
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              0,
+              0.45,
+              4.25
+            ],
+            "yaw": 3.14
+          }
+        },
+        {
+          "id": "b1",
+          "character": "ban1",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              -3,
+              0.45,
+              -1.52
+            ],
+            "yaw": 3.14
+          }
+        },
+        {
+          "id": "b2",
+          "character": "ban2",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              0,
+              0.45,
+              -1.52
+            ],
+            "yaw": 3.14
+          }
+        },
+        {
+          "id": "b3",
+          "character": "ban3",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              3,
+              0.45,
+              -1.52
+            ],
+            "yaw": 3.14
+          }
+        },
+        {
+          "id": "b4",
+          "character": "ban4",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              -3,
+              0.45,
+              1.55
+            ],
+            "yaw": 3.14
+          }
+        },
+        {
+          "id": "b5",
+          "character": "ban5",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              0,
+              0.45,
+              1.55
+            ],
+            "yaw": 3.14
+          }
+        },
+        {
+          "id": "b6",
+          "character": "ban6",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              3,
+              0.45,
+              1.55
+            ],
+            "yaw": 3.14
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "roll",
+          "kind": "sign",
+          "position": [
+            0,
+            2.58,
+            -5.05
+          ],
+          "text": "SĨ SỐ: 30",
+          "textAfter": "ĐIỂM DANH: 31",
+          "color": "#425d63",
+          "scale": 1.15,
+          "changeAt": 0.62
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.66
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "set": "classroom",
+      "lighting": "day",
+      "narration": "Ai hỏi về người cuối cùng sẽ bị cả lớp nhìn chằm chằm. Không ai cười, không ai trả lời. Chỉ có An thấy chuyện này kỳ lạ.",
+      "camera": {
+        "from": {
+          "position": [
+            1.6,
+            2.6,
+            -3.7
+          ],
+          "lookAt": [
+            0.0,
+            1.7,
+            0.9
+          ],
+          "fov": 50
+        },
+        "to": {
+          "position": [
+            1.0,
+            2.45,
+            -2.9
+          ],
+          "lookAt": [
+            0.1,
+            1.8,
+            1.1
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "point",
+          "expression": "worried",
+          "from": {
+            "position": [
+              0,
+              0,
+              -0.7
+            ],
+            "yaw": 0
+          }
+        },
+        {
+          "id": "b1",
+          "character": "ban1",
+          "pose": "idle",
+          "expression": "neutral",
+          "poseAfter": "point",
+          "changeAt": 0.48,
+          "from": {
+            "position": [
+              -1.3,
+              0,
+              -0.2
+            ],
+            "yaw": 2.95
+          }
+        },
+        {
+          "id": "b2",
+          "character": "ban2",
+          "pose": "idle",
+          "expression": "neutral",
+          "poseAfter": "point",
+          "changeAt": 0.48,
+          "from": {
+            "position": [
+              1.35,
+              0,
+              0.05
+            ],
+            "yaw": 3.3
+          }
+        },
+        {
+          "id": "b3",
+          "character": "ban3",
+          "pose": "idle",
+          "expression": "angry",
+          "from": {
+            "position": [
+              -1.05,
+              0,
+              2.0
+            ],
+            "yaw": 3.04
+          }
+        },
+        {
+          "id": "b4",
+          "character": "ban4",
+          "pose": "idle",
+          "expression": "angry",
+          "from": {
+            "position": [
+              1.1,
+              0,
+              2.1
+            ],
+            "yaw": 3.2
+          }
+        }
+      ],
+      "props": [],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.48
+        }
+      ]
+    },
+    {
+      "id": "steal",
+      "set": "classroom",
+      "lighting": "sunset",
+      "narration": "Một hôm, An lén lấy sổ điểm danh. Cậu quyết định tự tìm xem người cuối cùng là ai.",
+      "camera": {
+        "from": {
+          "position": [
+            1.8,
+            3,
+            1.8
+          ],
+          "lookAt": [
+            1.4,
+            1.3,
+            -4.0
+          ],
+          "fov": 44
+        },
+        "to": {
+          "position": [
+            1.55,
+            2.7,
+            0.7
+          ],
+          "lookAt": [
+            1.45,
+            1.35,
+            -3.9
+          ],
+          "fov": 44
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "sneak",
+          "expression": "worried",
+          "motionUntil": 0.65,
+          "poseAfter": "reach",
+          "changeAt": 0.65,
+          "held": "note",
+          "from": {
+            "position": [
+              1.45,
+              0,
+              -1.2
+            ],
+            "yaw": 3.14
+          },
+          "to": {
+            "position": [
+              1.48,
+              0,
+              -3.53
+            ],
+            "yaw": 3.14
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "teacherDesk",
+          "kind": "desk",
+          "position": [
+            1.48,
+            0,
+            -4.3
+          ],
+          "color": "#88694e"
+        },
+        {
+          "id": "register",
+          "kind": "note",
+          "position": [
+            1.48,
+            1.28,
+            -4.02
+          ],
+          "text": "SỔ ĐIỂM DANH",
+          "color": "#705844",
+          "scale": 0.53
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.3
+        },
+        {
+          "kind": "chime",
+          "at": 0.67
+        }
+      ]
+    },
+    {
+      "id": "redacted",
+      "set": "classroom",
+      "lighting": "sunset",
+      "narration": "Tên thứ 31 đã bị gạch đen. Những dòng tên khác đều rất rõ ràng.",
+      "camera": {
+        "from": {
+          "position": [
+            1.2,
+            2.0,
+            1.75
+          ],
+          "lookAt": [
+            0.1,
+            1.4,
+            -0.52
+          ],
+          "fov": 34
+        },
+        "to": {
+          "position": [
+            0.75,
+            1.92,
+            1.15
+          ],
+          "lookAt": [
+            0.1,
+            1.4,
+            -0.52
+          ],
+          "fov": 34
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "reach",
+          "expression": "worried",
+          "held": "note",
+          "from": {
+            "position": [
+              -0.9,
+              0,
+              -0.85
+            ],
+            "yaw": 0.35
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "register",
+          "kind": "note",
+          "position": [
+            0.2,
+            0.95,
+            -0.35
+          ],
+          "text": "31. ███████",
+          "color": "#34313b",
+          "scale": 1.28
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.55
+        }
+      ]
+    },
+    {
+      "id": "name-reveal",
+      "set": "classroom",
+      "lighting": "suspense",
+      "narration": "Cậu dùng đèn điện thoại soi qua trang giấy và nhận ra đó là tên mình. An tưởng cô đã ghi nhầm, nhưng tên cậu không có ở bất kỳ dòng nào khác.",
+      "camera": {
+        "from": {
+          "position": [
+            0.85,
+            2.1,
+            2.1
+          ],
+          "lookAt": [
+            0.25,
+            1.5,
+            -0.48
+          ],
+          "fov": 40
+        },
+        "to": {
+          "position": [
+            0.55,
+            2.0,
+            1.5
+          ],
+          "lookAt": [
+            0.25,
+            1.5,
+            -0.52
+          ],
+          "fov": 40
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "reach",
+          "expression": "worried",
+          "poseAfter": "gasp",
+          "expressionAfter": "shocked",
+          "changeAt": 0.56,
+          "held": "flashlight",
+          "from": {
+            "position": [
+              -0.98,
+              0,
+              -0.85
+            ],
+            "yaw": 0.52
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "register",
+          "kind": "note",
+          "position": [
+            0.2,
+            0.98,
+            -0.32
+          ],
+          "text": "31. ███████",
+          "textAfter": "31. AN",
+          "color": "#5b4058",
+          "scale": 1.28,
+          "changeAt": 0.56
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.55
+        },
+        {
+          "kind": "impact",
+          "at": 0.73
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "set": "studio",
+      "lighting": "suspense",
+      "narration": "Khi An ngẩng lên, bàn ghế xung quanh đều biến mất. Cả lớp vừa nãy không còn một bóng người.",
+      "camera": {
+        "from": {
+          "position": [
+            2.0,
+            4.3,
+            7.2
+          ],
+          "lookAt": [
+            0,
+            1.35,
+            0
+          ],
+          "fov": 56
+        },
+        "to": {
+          "position": [
+            0.7,
+            3.0,
+            5.8
+          ],
+          "lookAt": [
+            0,
+            1.4,
+            0
+          ],
+          "fov": 56
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "gasp",
+          "expression": "shocked",
+          "held": "note",
+          "from": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "yaw": 0
+          }
+        }
+      ],
+      "props": [],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.15
+        }
+      ],
+      "effect": "flash",
+      "effectAt": 0.16
+    },
+    {
+      "id": "teacher-returns",
+      "set": "studio",
+      "lighting": "suspense",
+      "narration": "Cô giáo bước tới, mỉm cười. Bà nhìn An như đã đợi khoảnh khắc này từ rất lâu.",
+      "camera": {
+        "from": {
+          "position": [
+            1.9,
+            3.2,
+            5.8
+          ],
+          "lookAt": [
+            0.1,
+            1.45,
+            -0.9
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            1.3,
+            2.8,
+            5.0
+          ],
+          "lookAt": [
+            0.3,
+            1.55,
+            -0.8
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "gasp",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              -0.95,
+              0,
+              0.1
+            ],
+            "yaw": 0.9
+          }
+        },
+        {
+          "id": "teacher",
+          "character": "teacher",
+          "pose": "walk",
+          "expression": "smirk",
+          "motionUntil": 0.75,
+          "poseAfter": "idle",
+          "changeAt": 0.76,
+          "from": {
+            "position": [
+              1.1,
+              0,
+              -3.5
+            ],
+            "yaw": 0
+          },
+          "to": {
+            "position": [
+              0.9,
+              0,
+              -0.45
+            ],
+            "yaw": -0.25
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "emptyboard",
+          "kind": "sign",
+          "position": [
+            0,
+            2.72,
+            -4
+          ],
+          "text": "LỚP HỌC 31",
+          "color": "#395c59",
+          "scale": 1.05
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.45
+        }
+      ]
+    },
+    {
+      "id": "graduated",
+      "set": "studio",
+      "lighting": "suspense",
+      "narration": "“Cuối cùng em cũng nhớ ra. Lớp này đã tốt nghiệp từ 20 năm trước.” An nhìn xuống cuốn sổ. Cậu là cái tên duy nhất vẫn chưa được đánh dấu tốt nghiệp.",
+      "camera": {
+        "from": {
+          "position": [
+            0.9,
+            3.0,
+            6.8
+          ],
+          "lookAt": [
+            0,
+            1.82,
+            -1.0
+          ],
+          "fov": 46
+        },
+        "to": {
+          "position": [
+            0.55,
+            2.7,
+            5.9
+          ],
+          "lookAt": [
+            0.05,
+            1.85,
+            -1.05
+          ],
+          "fov": 46
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "gasp",
+          "expression": "shocked",
+          "poseAfter": "idle",
+          "expressionAfter": "sad",
+          "changeAt": 0.58,
+          "from": {
+            "position": [
+              -0.92,
+              0,
+              -0.25
+            ],
+            "yaw": 0.55
+          }
+        },
+        {
+          "id": "teacher",
+          "character": "teacher",
+          "pose": "point",
+          "expression": "smirk",
+          "from": {
+            "position": [
+              0.98,
+              0,
+              -0.72
+            ],
+            "yaw": -0.15
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "graduation",
+          "kind": "sign",
+          "position": [
+            0,
+            2.72,
+            -2.35
+          ],
+          "text": "KỶ YẾU",
+          "textAfter": "20 NĂM TRƯỚC",
+          "color": "#6c4051",
+          "scale": 1.08,
+          "action": "pulse",
+          "changeAt": 0.56
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.62
+        }
+      ]
+    }
+  ]
+}

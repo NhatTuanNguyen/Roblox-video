@@ -54,12 +54,12 @@ The spoken production timeline is not estimated from reading speed: each complet
 | `.agents/skills/storyforge/` | Agent production workflow and guidance |
 | `src/schema.ts` | Episode schema and validation |
 | `src/models.ts` | Reusable beveled block rigs and animated props |
-| `src/sets.ts` | Eight reusable environments |
+| `src/sets.ts` | Ten reusable environments |
 | `src/engine.ts` | Deterministic camera/actor animation and renderer |
 | `scripts/voice.py` | Boxy speech, timestamps, local music ducking and captions |
 | `scripts/render.mjs` | Preview, render, mux, verify |
-| `episodes/` | Original authored story JSON |
+| `episodes/` | Original authored story JSON, including a ten-episode mystery series |
 
-Initial scope: Vietnamese Boxy narration, eight visual sets, eleven poses, editable props, camera tracks and portrait video. A wholly new visual scenario may require adding reusable models/actions. Other narration languages require a suitable authorized speech provider.
+Initial scope: Vietnamese Boxy narration, ten visual sets, eleven poses, editable props, camera tracks and portrait video. A wholly new visual scenario may require adding reusable models/actions. Other narration languages require a suitable authorized speech provider.
 
 Audio assets, model caches, render outputs and credentials are excluded from Git. Use only audio you have permission to use; possessing the bundle does not establish redistribution or commercial rights. The video is rendered locally and never published automatically.

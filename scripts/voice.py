@@ -90,7 +90,7 @@ def main():
  key=audio_key(ep,assets,a.seed)
  if all((out/f).is_file() for f in ['mix.wav','voice.wav','timeline.json','captions.ass','audio-key.txt']) and (out/'audio-key.txt').read_text()==key:
   print('Reusing matched narration and mix',flush=True);return
- tts=ZeroTTS.from_pretrained('zeroweight-ai/ZeroTTS');v=load_voice_dir(str(voice_dir));native=int(tts.sample_rate)
+ tts=ZeroTTS.from_pretrained('zeroweight-ai/ZeroTTS',intra_op_num_threads=max(1,min(8,int(os.getenv('STORYFORGE_TTS_THREADS','4'))))); v=load_voice_dir(str(voice_dir));native=int(tts.sample_rate)
  fps=ep['fps'];timeline=[];clips=[];cap=[];pos=0
  inter=.14
  segments=out/'voice-segments';segments.mkdir(exist_ok=True)

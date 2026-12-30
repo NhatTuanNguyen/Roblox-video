@@ -1,0 +1,1003 @@
+{
+  "title": "THÀNH PHỐ KHÔNG ĐƯỢC NGỦ",
+  "slug": "thanh-pho-khong-ngu",
+  "music": "ky-bi-2",
+  "language": "vi",
+  "targetSeconds": 42,
+  "fps": 24,
+  "characters": {
+    "bao": {
+      "name": "Bảo",
+      "shirt": "#eda843",
+      "pants": "#234761",
+      "hair": "#392f35",
+      "skin": "#e4b18a",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 0.88
+    },
+    "staff": {
+      "name": "Nhân viên",
+      "shirt": "#38576e",
+      "pants": "#222e44",
+      "hair": "#392f35",
+      "skin": "#e4b18a",
+      "style": "uniform",
+      "accessory": "cap",
+      "scale": 1.04
+    },
+    "a": {
+      "name": "Người qua đường",
+      "shirt": "#ad5767",
+      "pants": "#4e5d6b",
+      "hair": "#392f35",
+      "skin": "#e4b18a",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.88
+    },
+    "b": {
+      "name": "Người qua đường",
+      "shirt": "#80a96a",
+      "pants": "#354c57",
+      "hair": "#392f35",
+      "skin": "#e4b18a",
+      "style": "shirt",
+      "accessory": "glasses",
+      "scale": 0.92
+    },
+    "mom": {
+      "name": "Mẹ",
+      "shirt": "#bd7485",
+      "pants": "#635468",
+      "hair": "#523641",
+      "skin": "#e4b18a",
+      "style": "coat",
+      "accessory": "none",
+      "scale": 0.9
+    },
+    "dad": {
+      "name": "Bố",
+      "shirt": "#5d86a7",
+      "pants": "#355369",
+      "hair": "#392f35",
+      "skin": "#e4b18a",
+      "style": "shirt",
+      "accessory": "glasses",
+      "scale": 0.98
+    }
+  },
+  "scenes": [
+    {
+      "id": "midnight-rule",
+      "set": "town",
+      "lighting": "sunset",
+      "narration": "Ở thành phố này, mỗi đêm đúng 12 giờ, tất cả mọi người phải nhắm mắt đúng một phút. Quy tắc ấy được nhắc đi nhắc lại khắp thành phố.",
+      "camera": {
+        "from": {
+          "position": [
+            0.9,
+            4.0,
+            10.7
+          ],
+          "lookAt": [
+            0,
+            2.1,
+            -0.6
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.35,
+            3.5,
+            9.3
+          ],
+          "lookAt": [
+            0,
+            2.04,
+            -0.3
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "b",
+          "character": "bao",
+          "pose": "point",
+          "expression": "worried",
+          "from": {
+            "position": [
+              0,
+              0,
+              0.95
+            ],
+            "yaw": 0.15
+          }
+        },
+        {
+          "id": "p1",
+          "character": "a",
+          "pose": "idle",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              -1.6,
+              0,
+              -1.1
+            ],
+            "yaw": 0.18
+          }
+        },
+        {
+          "id": "p2",
+          "character": "b",
+          "pose": "idle",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              1.6,
+              0,
+              -1.0
+            ],
+            "yaw": -0.2
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "rule",
+          "kind": "sign",
+          "position": [
+            0,
+            3.35,
+            -1.5
+          ],
+          "scale": 1.4,
+          "color": "#76506d",
+          "text": "12:00 ĐÊM\nNHẮM MẮT 1 PHÚT"
+        },
+        {
+          "id": "clock",
+          "kind": "counter",
+          "position": [
+            0,
+            2.71,
+            -0.9
+          ],
+          "scale": 0.8,
+          "color": "#374f65",
+          "text": "11:59",
+          "textAfter": "12:00",
+          "changeAt": 0.67
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.67
+        }
+      ]
+    },
+    {
+      "id": "watch",
+      "set": "bedroom",
+      "lighting": "night",
+      "narration": "Bảo tò mò nên quyết định thức nhìn. Cậu muốn biết điều gì khiến mọi người sợ đến mức luôn tuân theo.",
+      "camera": {
+        "from": {
+          "position": [
+            1.3,
+            3.2,
+            7.3
+          ],
+          "lookAt": [
+            -0.3,
+            1.6,
+            0.25
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.65,
+            2.7,
+            6.3
+          ],
+          "lookAt": [
+            -0.3,
+            1.62,
+            0.25
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "b",
+          "character": "bao",
+          "pose": "sneak",
+          "expression": "worried",
+          "from": {
+            "position": [
+              -0.8,
+              0,
+              0.75
+            ],
+            "yaw": 0.18
+          },
+          "held": "phone",
+          "poseAfter": "idle",
+          "expressionAfter": "neutral",
+          "changeAt": 0.56
+        }
+      ],
+      "props": [
+        {
+          "id": "clock",
+          "kind": "counter",
+          "position": [
+            0.4,
+            1.55,
+            0.12
+          ],
+          "color": "#405369",
+          "text": "11:59",
+          "textAfter": "12:00",
+          "changeAt": 0.54
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.54
+        }
+      ]
+    },
+    {
+      "id": "street-blackout",
+      "set": "town",
+      "lighting": "night",
+      "narration": "Đèn đường tắt. Những người đang đi bộ lập tức đứng bất động. Cả thành phố yên lặng như thể thời gian đã dừng lại.",
+      "camera": {
+        "from": {
+          "position": [
+            1.5,
+            3.6,
+            10.7
+          ],
+          "lookAt": [
+            0,
+            1.7,
+            -0.2
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.8,
+            3.3,
+            9.7
+          ],
+          "lookAt": [
+            0,
+            1.68,
+            -0.2
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "p1",
+          "character": "a",
+          "pose": "walk",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              -1.48,
+              0,
+              -0.6
+            ],
+            "yaw": 0.3
+          },
+          "to": {
+            "position": [
+              -1.27,
+              0,
+              0.12
+            ],
+            "yaw": 0.3
+          },
+          "motionUntil": 0.33,
+          "poseAfter": "idle",
+          "changeAt": 0.33
+        },
+        {
+          "id": "p2",
+          "character": "b",
+          "pose": "walk",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              1.4,
+              0,
+              -0.7
+            ],
+            "yaw": -0.22
+          },
+          "to": {
+            "position": [
+              1.18,
+              0,
+              0.12
+            ],
+            "yaw": -0.22
+          },
+          "motionUntil": 0.33,
+          "poseAfter": "idle",
+          "changeAt": 0.33
+        },
+        {
+          "id": "b",
+          "character": "bao",
+          "pose": "sneak",
+          "expression": "worried",
+          "from": {
+            "position": [
+              0,
+              0,
+              2.3
+            ],
+            "yaw": 2.9
+          },
+          "poseAfter": "idle",
+          "changeAt": 0.34
+        }
+      ],
+      "props": [
+        {
+          "id": "lamp1",
+          "kind": "lamp",
+          "position": [
+            -2.45,
+            0,
+            -0.8
+          ]
+        },
+        {
+          "id": "lamp2",
+          "kind": "lamp",
+          "position": [
+            2.4,
+            0,
+            -0.8
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.34
+        }
+      ],
+      "effect": "blackout",
+      "effectAt": 0.33
+    },
+    {
+      "id": "staff-arrives",
+      "set": "town",
+      "lighting": "night",
+      "narration": "Một nhân viên mặc đồng phục xuất hiện. Trên tay hắn là một danh sách dài, ghi tên từng người.",
+      "camera": {
+        "from": {
+          "position": [
+            0.45,
+            3.35,
+            8.9
+          ],
+          "lookAt": [
+            0,
+            1.6,
+            -0.5
+          ],
+          "fov": 47
+        },
+        "to": {
+          "position": [
+            0.55,
+            3.0,
+            8.1
+          ],
+          "lookAt": [
+            0,
+            1.55,
+            -0.2
+          ],
+          "fov": 47
+        }
+      },
+      "actors": [
+        {
+          "id": "p1",
+          "character": "a",
+          "pose": "idle",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              -1.2,
+              0,
+              -0.4
+            ],
+            "yaw": 0.1
+          }
+        },
+        {
+          "id": "staff",
+          "character": "staff",
+          "pose": "walk",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              1.05,
+              0,
+              -3.7
+            ],
+            "yaw": -0.15
+          },
+          "to": {
+            "position": [
+              1.05,
+              0,
+              -0.1
+            ],
+            "yaw": -0.15
+          },
+          "visibleFrom": 0.1,
+          "motionUntil": 0.74,
+          "poseAfter": "idle",
+          "changeAt": 0.75,
+          "held": "note"
+        }
+      ],
+      "props": [],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.33
+        },
+        {
+          "kind": "footstep",
+          "at": 0.59
+        }
+      ]
+    },
+    {
+      "id": "replacement",
+      "set": "town",
+      "lighting": "suspense",
+      "narration": "Hắn thay từng người bằng một bản sao giống hệt. Bảo thấy rõ có hai người giống nhau đứng cạnh nhau, rồi một người biến mất.",
+      "camera": {
+        "from": {
+          "position": [
+            1.15,
+            3.35,
+            8.9
+          ],
+          "lookAt": [
+            0,
+            1.64,
+            -0.1
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.55,
+            3.0,
+            8.0
+          ],
+          "lookAt": [
+            0,
+            1.62,
+            -0.1
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "staff",
+          "character": "staff",
+          "pose": "point",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              1.34,
+              0,
+              -0.48
+            ],
+            "yaw": -0.78
+          },
+          "poseAfter": "reach",
+          "changeAt": 0.43
+        },
+        {
+          "id": "original",
+          "character": "a",
+          "pose": "idle",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              -1.04,
+              0,
+              0.15
+            ],
+            "yaw": 0.05
+          },
+          "visibleUntil": 0.41
+        },
+        {
+          "id": "copy",
+          "character": "a",
+          "pose": "idle",
+          "expression": "smirk",
+          "from": {
+            "position": [
+              -1.04,
+              0,
+              0.15
+            ],
+            "yaw": 0.05
+          },
+          "to": {
+            "position": [
+              -1.04,
+              0,
+              1.45
+            ],
+            "yaw": 0.05
+          },
+          "visibleFrom": 0.42,
+          "poseAfter": "walk",
+          "changeAt": 0.68,
+          "motionFrom": 0.68
+        }
+      ],
+      "props": [
+        {
+          "id": "gate",
+          "kind": "cage",
+          "position": [
+            -1.04,
+            0,
+            0.15
+          ],
+          "scale": 0.93
+        },
+        {
+          "id": "replace",
+          "kind": "counter",
+          "position": [
+            -1.02,
+            2.85,
+            -0.14
+          ],
+          "scale": 0.92,
+          "color": "#6a4b72",
+          "text": "BẢN GỐC",
+          "textAfter": "BẢN SAO",
+          "changeAt": 0.42
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.42
+        },
+        {
+          "kind": "beep",
+          "at": 0.44
+        }
+      ],
+      "effect": "flash",
+      "effectAt": 0.42
+    },
+    {
+      "id": "check-list",
+      "set": "town",
+      "lighting": "suspense",
+      "narration": "Khi đến lượt Bảo, nhân viên kiểm tra danh sách rồi bỏ đi. Cậu tưởng mình đã may mắn thoát được.",
+      "camera": {
+        "from": {
+          "position": [
+            0.3,
+            3.25,
+            8.7
+          ],
+          "lookAt": [
+            0,
+            1.7,
+            0.0
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.35,
+            2.8,
+            7.8
+          ],
+          "lookAt": [
+            0,
+            1.65,
+            0.0
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "b",
+          "character": "bao",
+          "pose": "gasp",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              -1.05,
+              0,
+              0.5
+            ],
+            "yaw": 0.5
+          }
+        },
+        {
+          "id": "staff",
+          "character": "staff",
+          "pose": "reach",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              1.0,
+              0,
+              -0.4
+            ],
+            "yaw": -0.5
+          },
+          "to": {
+            "position": [
+              1.35,
+              0,
+              -2.1
+            ],
+            "yaw": 2.9
+          },
+          "held": "note",
+          "poseAfter": "walk",
+          "changeAt": 0.64,
+          "motionFrom": 0.64
+        }
+      ],
+      "props": [
+        {
+          "id": "list",
+          "kind": "sign",
+          "position": [
+            0,
+            2.96,
+            -0.85
+          ],
+          "scale": 0.95,
+          "color": "#4c5b72",
+          "text": "DANH SÁCH",
+          "textAfter": "BẢO: ✓",
+          "changeAt": 0.48
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.48
+        }
+      ]
+    },
+    {
+      "id": "already-replaced",
+      "set": "town",
+      "lighting": "night",
+      "narration": "“Cái này hôm qua thay rồi.” Câu nói khiến Bảo đứng chết lặng.",
+      "camera": {
+        "from": {
+          "position": [
+            0.38,
+            2.9,
+            6.35
+          ],
+          "lookAt": [
+            0,
+            1.62,
+            0.55
+          ],
+          "fov": 47
+        },
+        "to": {
+          "position": [
+            0.18,
+            2.7,
+            5.9
+          ],
+          "lookAt": [
+            0,
+            1.62,
+            0.55
+          ],
+          "fov": 47
+        }
+      },
+      "actors": [
+        {
+          "id": "b",
+          "character": "bao",
+          "pose": "gasp",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              0,
+              0,
+              0.35
+            ],
+            "yaw": 0
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "list",
+          "kind": "sign",
+          "position": [
+            0,
+            2.95,
+            -0.3
+          ],
+          "scale": 1.15,
+          "color": "#823f59",
+          "text": "ĐÃ THAY\nHÔM QUA"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.25
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "set": "house",
+      "lighting": "night",
+      "narration": "Bảo chạy về nhà, nhìn ảnh gia đình. Cậu hy vọng sẽ thấy một bằng chứng rằng mình vẫn là chính mình.",
+      "camera": {
+        "from": {
+          "position": [
+            0.75,
+            3.9,
+            10.4
+          ],
+          "lookAt": [
+            -0.7,
+            1.7,
+            1.4
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.6,
+            3.5,
+            8.9
+          ],
+          "lookAt": [
+            -0.9,
+            1.72,
+            0.7
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "b",
+          "character": "bao",
+          "pose": "run",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              -0.8,
+              0.11,
+              4.1
+            ],
+            "yaw": 3.14
+          },
+          "to": {
+            "position": [
+              -0.94,
+              0.17,
+              -0.6
+            ],
+            "yaw": 3.14
+          },
+          "motionUntil": 0.88
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "open",
+          "changeAt": 0.46
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.22
+        },
+        {
+          "kind": "door",
+          "at": 0.48
+        }
+      ]
+    },
+    {
+      "id": "family-photo",
+      "set": "studio",
+      "lighting": "suspense",
+      "narration": "Trong tất cả các bức ảnh, khuôn mặt cậu đều bị thay bằng một khoảng trống. Không ai nhớ khuôn mặt thật của Bảo nữa.",
+      "camera": {
+        "from": {
+          "position": [
+            0.35,
+            3.25,
+            9.55
+          ],
+          "lookAt": [
+            0,
+            1.98,
+            -0.25
+          ],
+          "fov": 50
+        },
+        "to": {
+          "position": [
+            0.12,
+            2.95,
+            8.35
+          ],
+          "lookAt": [
+            0,
+            1.99,
+            -0.25
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "m",
+          "character": "mom",
+          "pose": "idle",
+          "expression": "happy",
+          "from": {
+            "position": [
+              -1.08,
+              0,
+              -0.75
+            ],
+            "yaw": 0.1
+          }
+        },
+        {
+          "id": "d",
+          "character": "dad",
+          "pose": "idle",
+          "expression": "happy",
+          "from": {
+            "position": [
+              1.08,
+              0,
+              -0.75
+            ],
+            "yaw": -0.1
+          }
+        },
+        {
+          "id": "picture-b",
+          "character": "bao",
+          "pose": "idle",
+          "expression": "happy",
+          "from": {
+            "position": [
+              0,
+              0,
+              -0.75
+            ],
+            "yaw": 0
+          },
+          "visibleUntil": 0.37
+        },
+        {
+          "id": "real-b",
+          "character": "bao",
+          "pose": "idle",
+          "expression": "worried",
+          "from": {
+            "position": [
+              -1.34,
+              0,
+              2.5
+            ],
+            "yaw": 2.95
+          },
+          "poseAfter": "gasp",
+          "expressionAfter": "shocked",
+          "changeAt": 0.38
+        }
+      ],
+      "props": [
+        {
+          "id": "photo-title",
+          "kind": "sign",
+          "position": [
+            0,
+            3.2,
+            -1.65
+          ],
+          "scale": 1.2,
+          "color": "#4e5972",
+          "text": "ẢNH GIA ĐÌNH"
+        },
+        {
+          "id": "empty",
+          "kind": "note",
+          "position": [
+            0,
+            1.26,
+            -0.88
+          ],
+          "scale": 1.44,
+          "color": "#232f42",
+          "text": "—",
+          "action": "appear",
+          "changeAt": 0.38
+        },
+        {
+          "id": "frame",
+          "kind": "window",
+          "position": [
+            0,
+            0.02,
+            -0.5
+          ],
+          "scale": 1.78
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.38
+        },
+        {
+          "kind": "impact",
+          "at": 0.7
+        }
+      ]
+    }
+  ]
+}

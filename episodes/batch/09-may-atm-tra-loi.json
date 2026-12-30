@@ -1,0 +1,1314 @@
+{
+  "title": "MÁY ATM TRẢ LỜI CÂU HỎI",
+  "slug": "may-atm-tra-loi-cau-hoi",
+  "language": "vi",
+  "music": "ky-bi",
+  "targetSeconds": 42,
+  "fps": 24,
+  "characters": {
+    "khanh": {
+      "name": "Khánh",
+      "skin": "#e4b98e",
+      "shirt": "#d38a52",
+      "pants": "#344d63",
+      "hair": "#322e35",
+      "scale": 0.9,
+      "style": "hoodie",
+      "accessory": "none"
+    },
+    "tung": {
+      "name": "Tùng",
+      "skin": "#e4b98e",
+      "shirt": "#687e6c",
+      "pants": "#303f4a",
+      "hair": "#3a2928",
+      "scale": 0.9,
+      "style": "coat",
+      "accessory": "cap"
+    }
+  },
+  "scenes": [
+    {
+      "id": "rule",
+      "narration": "Một chiếc ATM bỏ hoang không rút được tiền, nhưng trả lời chính xác mọi câu hỏi. Không ai biết tại sao nó vẫn hoạt động giữa nơi vắng người.",
+      "set": "factory",
+      "lighting": "suspense",
+      "camera": {
+        "from": {
+          "position": [
+            1.1,
+            3.2,
+            8.5
+          ],
+          "lookAt": [
+            -0.35,
+            1.6,
+            0.2
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.85,
+            2.8,
+            6.9
+          ],
+          "lookAt": [
+            -0.22,
+            1.52,
+            0.25
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "khanh",
+          "character": "khanh",
+          "from": {
+            "position": [
+              1.1,
+              0,
+              2.1
+            ],
+            "yaw": -2.4
+          },
+          "pose": "walk",
+          "expression": "worried",
+          "to": {
+            "position": [
+              0.9,
+              0,
+              0.7
+            ],
+            "yaw": -1.0
+          },
+          "motionUntil": 0.75,
+          "poseAfter": "idle",
+          "changeAt": 0.76
+        }
+      ],
+      "props": [
+        {
+          "id": "cabinet-base",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            0,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "cabinet-top",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            1.18,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "brand",
+          "kind": "sign",
+          "position": [
+            -0.75,
+            2.39,
+            0.3
+          ],
+          "scale": 0.56,
+          "color": "#243d55",
+          "text": "ATM"
+        },
+        {
+          "id": "display",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            1.58,
+            0.5
+          ],
+          "scale": 0.91,
+          "color": "#165c78",
+          "text": "HỎI TÔI"
+        },
+        {
+          "id": "slot",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            0.95,
+            0.49
+          ],
+          "scale": 0.48,
+          "color": "#293846",
+          "text": "BIÊN LAI"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.32
+        },
+        {
+          "kind": "beep",
+          "at": 0.8
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "narration": "Khánh hỏi ngày mai có mưa không. Cậu muốn bắt đầu bằng một câu hỏi thật đơn giản.",
+      "set": "factory",
+      "lighting": "suspense",
+      "camera": {
+        "from": {
+          "position": [
+            0.55,
+            2.68,
+            6.5
+          ],
+          "lookAt": [
+            -0.32,
+            1.65,
+            0.28
+          ],
+          "fov": 47
+        }
+      },
+      "actors": [
+        {
+          "id": "khanh",
+          "character": "khanh",
+          "from": {
+            "position": [
+              0.95,
+              0,
+              0.64
+            ],
+            "yaw": -1.15
+          },
+          "pose": "point",
+          "expression": "neutral",
+          "poseAfter": "reach",
+          "changeAt": 0.58
+        }
+      ],
+      "props": [
+        {
+          "id": "cabinet-base",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            0,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "cabinet-top",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            1.18,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "brand",
+          "kind": "sign",
+          "position": [
+            -0.75,
+            2.39,
+            0.3
+          ],
+          "scale": 0.56,
+          "color": "#243d55",
+          "text": "ATM"
+        },
+        {
+          "id": "display",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            1.58,
+            0.5
+          ],
+          "scale": 0.91,
+          "color": "#165c78",
+          "text": "CHỜ CÂU HỎI",
+          "textAfter": "MAI CÓ MƯA?",
+          "action": "switch",
+          "changeAt": 0.5
+        },
+        {
+          "id": "slot",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            0.95,
+            0.49
+          ],
+          "scale": 0.48,
+          "color": "#293846",
+          "text": "BIÊN LAI"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.5
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "narration": "Máy in ra câu trả lời đúng. Ngay hôm sau, mọi chuyện xảy ra y như tờ giấy viết.",
+      "set": "factory",
+      "lighting": "suspense",
+      "camera": {
+        "from": {
+          "position": [
+            0.23,
+            2.05,
+            4.9
+          ],
+          "lookAt": [
+            -0.62,
+            1.68,
+            0.45
+          ],
+          "fov": 43
+        },
+        "to": {
+          "position": [
+            0.12,
+            1.9,
+            4.35
+          ],
+          "lookAt": [
+            -0.6,
+            1.46,
+            0.43
+          ],
+          "fov": 40
+        }
+      },
+      "actors": [
+        {
+          "id": "khanh",
+          "character": "khanh",
+          "from": {
+            "position": [
+              0.88,
+              0,
+              0.62
+            ],
+            "yaw": -1.1
+          },
+          "pose": "reach",
+          "expression": "happy",
+          "held": "note"
+        }
+      ],
+      "props": [
+        {
+          "id": "cabinet-base",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            0,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "cabinet-top",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            1.18,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "brand",
+          "kind": "sign",
+          "position": [
+            -0.75,
+            2.39,
+            0.3
+          ],
+          "scale": 0.56,
+          "color": "#243d55",
+          "text": "ATM"
+        },
+        {
+          "id": "display",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            1.58,
+            0.5
+          ],
+          "scale": 0.91,
+          "color": "#165c78",
+          "text": "ĐANG IN...",
+          "textAfter": "XONG",
+          "action": "switch",
+          "changeAt": 0.35
+        },
+        {
+          "id": "slot",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            0.95,
+            0.49
+          ],
+          "scale": 0.48,
+          "color": "#293846",
+          "text": "BIÊN LAI"
+        },
+        {
+          "id": "receipt",
+          "kind": "note",
+          "position": [
+            -0.75,
+            1.11,
+            0.68
+          ],
+          "scale": 0.85,
+          "color": "#d8b68c",
+          "text": "CÓ MƯA",
+          "action": "appear",
+          "changeAt": 0.35
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.34
+        }
+      ]
+    },
+    {
+      "id": "theft",
+      "narration": "Cậu hỏi ai lấy trộm xe mình. Khánh nhìn chiếc máy, đợi xem nó có biết chuyện riêng tư của cậu không.",
+      "set": "factory",
+      "lighting": "suspense",
+      "camera": {
+        "from": {
+          "position": [
+            1.3,
+            2.55,
+            6.65
+          ],
+          "lookAt": [
+            -0.2,
+            1.56,
+            0.27
+          ],
+          "fov": 47
+        }
+      },
+      "actors": [
+        {
+          "id": "khanh",
+          "character": "khanh",
+          "from": {
+            "position": [
+              0.95,
+              0,
+              0.72
+            ],
+            "yaw": -1.2
+          },
+          "pose": "point",
+          "expression": "angry"
+        }
+      ],
+      "props": [
+        {
+          "id": "cabinet-base",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            0,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "cabinet-top",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            1.18,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "brand",
+          "kind": "sign",
+          "position": [
+            -0.75,
+            2.39,
+            0.3
+          ],
+          "scale": 0.56,
+          "color": "#243d55",
+          "text": "ATM"
+        },
+        {
+          "id": "display",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            1.58,
+            0.5
+          ],
+          "scale": 0.91,
+          "color": "#165c78",
+          "text": "AI LẤY XE?",
+          "textAfter": "ĐANG IN",
+          "action": "switch",
+          "changeAt": 0.62
+        },
+        {
+          "id": "slot",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            0.95,
+            0.49
+          ],
+          "scale": 0.48,
+          "color": "#293846",
+          "text": "BIÊN LAI"
+        },
+        {
+          "id": "receipt",
+          "kind": "note",
+          "position": [
+            -0.75,
+            1.11,
+            0.68
+          ],
+          "scale": 0.85,
+          "color": "#d8b68c",
+          "text": "TÙNG",
+          "action": "appear",
+          "changeAt": 0.76
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.62
+        },
+        {
+          "kind": "chime",
+          "at": 0.76
+        }
+      ]
+    },
+    {
+      "id": "suspect",
+      "narration": "Máy chỉ đúng kẻ trộm. Từ lúc ấy, Khánh không còn nghi ngờ gì nữa.",
+      "set": "town",
+      "lighting": "night",
+      "camera": {
+        "from": {
+          "position": [
+            1.2,
+            3.25,
+            8.3
+          ],
+          "lookAt": [
+            0,
+            1.25,
+            1.3
+          ],
+          "fov": 51
+        },
+        "to": {
+          "position": [
+            1.6,
+            3,
+            9.15
+          ],
+          "lookAt": [
+            0.3,
+            1.2,
+            2.2
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "suspect",
+          "character": "tung",
+          "from": {
+            "position": [
+              -0.8,
+              0.08,
+              -0.4
+            ],
+            "yaw": 0.3
+          },
+          "pose": "run",
+          "expression": "worried",
+          "to": {
+            "position": [
+              0.6,
+              0.08,
+              2.8
+            ],
+            "yaw": 0.5
+          },
+          "motionUntil": 0.95
+        },
+        {
+          "id": "observer",
+          "character": "khanh",
+          "from": {
+            "position": [
+              0.92,
+              0.08,
+              3.0
+            ],
+            "yaw": -0.8
+          },
+          "pose": "point",
+          "expression": "shocked",
+          "held": "note"
+        }
+      ],
+      "props": [
+        {
+          "id": "name",
+          "kind": "sign",
+          "position": [
+            0,
+            3,
+            -0.6
+          ],
+          "scale": 0.9,
+          "color": "#345f70",
+          "text": "TÙNG"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.45
+        }
+      ]
+    },
+    {
+      "id": "final-question",
+      "narration": "Cuối cùng, Khánh hỏi: “Ai đang theo dõi mình?” Cậu nghe thấy tiếng máy chạy lâu hơn những lần trước.",
+      "set": "factory",
+      "lighting": "night",
+      "camera": {
+        "from": {
+          "position": [
+            1.4,
+            3.1,
+            7.6
+          ],
+          "lookAt": [
+            -0.25,
+            1.5,
+            0.32
+          ],
+          "fov": 47
+        },
+        "to": {
+          "position": [
+            0.85,
+            2.75,
+            6.3
+          ],
+          "lookAt": [
+            -0.2,
+            1.52,
+            0.28
+          ],
+          "fov": 47
+        }
+      },
+      "actors": [
+        {
+          "id": "khanh",
+          "character": "khanh",
+          "from": {
+            "position": [
+              0.98,
+              0,
+              0.5
+            ],
+            "yaw": -1.08
+          },
+          "pose": "point",
+          "expression": "worried",
+          "expressionAfter": "shocked",
+          "changeAt": 0.75
+        }
+      ],
+      "props": [
+        {
+          "id": "cabinet-base",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            0,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "cabinet-top",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            1.18,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "brand",
+          "kind": "sign",
+          "position": [
+            -0.75,
+            2.39,
+            0.3
+          ],
+          "scale": 0.56,
+          "color": "#243d55",
+          "text": "ATM"
+        },
+        {
+          "id": "display",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            1.58,
+            0.5
+          ],
+          "scale": 0.91,
+          "color": "#165c78",
+          "text": "AI ĐANG\nTHEO DÕI?",
+          "textAfter": "...",
+          "action": "switch",
+          "changeAt": 0.72
+        },
+        {
+          "id": "slot",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            0.95,
+            0.49
+          ],
+          "scale": 0.48,
+          "color": "#293846",
+          "text": "BIÊN LAI"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.32
+        },
+        {
+          "kind": "beep",
+          "at": 0.73
+        }
+      ]
+    },
+    {
+      "id": "warning",
+      "narration": "Máy in một tờ giấy ghi: “Đừng quay lại.” Khánh lạnh sống lưng. Cậu nhìn xuống tờ giấy, không dám nhúc nhích.",
+      "set": "factory",
+      "lighting": "night",
+      "camera": {
+        "from": {
+          "position": [
+            0.15,
+            2.4,
+            4.9
+          ],
+          "lookAt": [
+            -0.64,
+            1.59,
+            0.47
+          ],
+          "fov": 43
+        },
+        "to": {
+          "position": [
+            0.1,
+            2.2,
+            4.6
+          ],
+          "lookAt": [
+            -0.55,
+            1.55,
+            0.45
+          ],
+          "fov": 42
+        }
+      },
+      "actors": [
+        {
+          "id": "khanh",
+          "character": "khanh",
+          "from": {
+            "position": [
+              0.94,
+              0,
+              0.55
+            ],
+            "yaw": -1.06
+          },
+          "pose": "reach",
+          "expression": "shocked",
+          "held": "note"
+        }
+      ],
+      "props": [
+        {
+          "id": "cabinet-base",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            0,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "cabinet-top",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            1.18,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "brand",
+          "kind": "sign",
+          "position": [
+            -0.75,
+            2.39,
+            0.3
+          ],
+          "scale": 0.56,
+          "color": "#243d55",
+          "text": "ATM"
+        },
+        {
+          "id": "display",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            1.58,
+            0.5
+          ],
+          "scale": 0.91,
+          "color": "#165c78",
+          "text": "CẢNH BÁO"
+        },
+        {
+          "id": "slot",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            0.95,
+            0.49
+          ],
+          "scale": 0.48,
+          "color": "#293846",
+          "text": "BIÊN LAI"
+        },
+        {
+          "id": "receipt",
+          "kind": "note",
+          "position": [
+            -0.75,
+            1.11,
+            0.68
+          ],
+          "scale": 0.85,
+          "color": "#d8b68c",
+          "text": "ĐỪNG\nQUAY LẠI",
+          "action": "appear",
+          "changeAt": 0.21
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.21
+        },
+        {
+          "kind": "impact",
+          "at": 0.77
+        }
+      ]
+    },
+    {
+      "id": "backstep",
+      "narration": "Khánh lùi một bước. Máy lập tức in thêm: “Đừng lùi.” Lần này Khánh chưa hề nhập câu hỏi mới.",
+      "set": "factory",
+      "lighting": "night",
+      "camera": {
+        "from": {
+          "position": [
+            1.2,
+            3.0,
+            7.2
+          ],
+          "lookAt": [
+            -0.03,
+            1.35,
+            1.0
+          ],
+          "fov": 51
+        },
+        "to": {
+          "position": [
+            1.45,
+            3.1,
+            7.8
+          ],
+          "lookAt": [
+            0.03,
+            1.4,
+            1.25
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "khanh",
+          "character": "khanh",
+          "from": {
+            "position": [
+              0.9,
+              0,
+              0.76
+            ],
+            "yaw": -1.1
+          },
+          "pose": "walk",
+          "expression": "shocked",
+          "to": {
+            "position": [
+              1.15,
+              0,
+              2.2
+            ],
+            "yaw": -0.5
+          },
+          "motionUntil": 0.42,
+          "poseAfter": "gasp",
+          "changeAt": 0.43
+        }
+      ],
+      "props": [
+        {
+          "id": "cabinet-base",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            0,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "cabinet-top",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            1.18,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "brand",
+          "kind": "sign",
+          "position": [
+            -0.75,
+            2.39,
+            0.3
+          ],
+          "scale": 0.56,
+          "color": "#243d55",
+          "text": "ATM"
+        },
+        {
+          "id": "display",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            1.58,
+            0.5
+          ],
+          "scale": 0.91,
+          "color": "#165c78",
+          "text": "CẢNH BÁO"
+        },
+        {
+          "id": "slot",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            0.95,
+            0.49
+          ],
+          "scale": 0.48,
+          "color": "#293846",
+          "text": "BIÊN LAI"
+        },
+        {
+          "id": "receipt",
+          "kind": "note",
+          "position": [
+            -0.75,
+            1.11,
+            0.68
+          ],
+          "scale": 0.85,
+          "color": "#d8b68c",
+          "text": "ĐỪNG LÙI",
+          "action": "appear",
+          "changeAt": 0.43
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.2
+        },
+        {
+          "kind": "beep",
+          "at": 0.43
+        }
+      ]
+    },
+    {
+      "id": "frozen",
+      "narration": "Cậu đứng im, run rẩy. Chiếc máy lại kêu lên, dù cậu không chạm vào nó.",
+      "set": "factory",
+      "lighting": "night",
+      "camera": {
+        "from": {
+          "position": [
+            0.92,
+            2.35,
+            4.6
+          ],
+          "lookAt": [
+            1.05,
+            1.69,
+            1.95
+          ],
+          "fov": 38
+        },
+        "to": {
+          "position": [
+            0.82,
+            2.23,
+            4.15
+          ],
+          "lookAt": [
+            1.02,
+            1.74,
+            1.95
+          ],
+          "fov": 35
+        }
+      },
+      "actors": [
+        {
+          "id": "khanh",
+          "character": "khanh",
+          "from": {
+            "position": [
+              1.05,
+              0,
+              1.92
+            ],
+            "yaw": -0.32
+          },
+          "pose": "gasp",
+          "expression": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "id": "cabinet-base",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            0,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "cabinet-top",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            1.18,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "brand",
+          "kind": "sign",
+          "position": [
+            -0.75,
+            2.39,
+            0.3
+          ],
+          "scale": 0.56,
+          "color": "#243d55",
+          "text": "ATM"
+        },
+        {
+          "id": "display",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            1.58,
+            0.5
+          ],
+          "scale": 0.91,
+          "color": "#165c78",
+          "text": "KHÔNG ĐƯỢC\nCỬ ĐỘNG"
+        },
+        {
+          "id": "slot",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            0.95,
+            0.49
+          ],
+          "scale": 0.48,
+          "color": "#293846",
+          "text": "BIÊN LAI"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "knock",
+          "at": 0.81
+        }
+      ]
+    },
+    {
+      "id": "trapped",
+      "narration": "Tờ giấy cuối cùng trượt ra: “Tốt lắm. Bây giờ đến lượt cậu đứng trong máy trả lời câu hỏi.”",
+      "set": "factory",
+      "lighting": "night",
+      "camera": {
+        "from": {
+          "position": [
+            1.2,
+            3.05,
+            7.7
+          ],
+          "lookAt": [
+            -0.4,
+            1.55,
+            0.4
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.2,
+            2.55,
+            5.7
+          ],
+          "lookAt": [
+            -0.6,
+            1.6,
+            0.45
+          ],
+          "fov": 44
+        }
+      },
+      "actors": [
+        {
+          "id": "khanh",
+          "character": "khanh",
+          "from": {
+            "position": [
+              1.03,
+              0,
+              1.14
+            ],
+            "yaw": -0.7
+          },
+          "pose": "gasp",
+          "expression": "shocked",
+          "to": {
+            "position": [
+              -0.65,
+              0,
+              0.4
+            ],
+            "yaw": -0.08
+          },
+          "motionFrom": 0.42,
+          "motionUntil": 0.66,
+          "visibleUntil": 0.67
+        },
+        {
+          "id": "inside",
+          "character": "khanh",
+          "from": {
+            "position": [
+              -0.75,
+              1.1,
+              0.64
+            ],
+            "yaw": 0,
+            "scale": 0.37
+          },
+          "pose": "gasp",
+          "expression": "shocked",
+          "visibleFrom": 0.72
+        }
+      ],
+      "props": [
+        {
+          "id": "cabinet-base",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            0,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "cabinet-top",
+          "kind": "crate",
+          "position": [
+            -0.75,
+            1.18,
+            -0.25
+          ],
+          "scale": 1.45,
+          "color": "#3c5165"
+        },
+        {
+          "id": "brand",
+          "kind": "sign",
+          "position": [
+            -0.75,
+            2.39,
+            0.3
+          ],
+          "scale": 0.56,
+          "color": "#243d55",
+          "text": "ATM"
+        },
+        {
+          "id": "display",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            1.58,
+            0.5
+          ],
+          "scale": 0.91,
+          "color": "#165c78",
+          "text": "ĐẾN LƯỢT CẬU",
+          "textAfter": "KHÁNH",
+          "action": "switch",
+          "changeAt": 0.69
+        },
+        {
+          "id": "slot",
+          "kind": "counter",
+          "position": [
+            -0.75,
+            0.95,
+            0.49
+          ],
+          "scale": 0.48,
+          "color": "#293846",
+          "text": "BIÊN LAI"
+        },
+        {
+          "id": "receipt",
+          "kind": "note",
+          "position": [
+            -0.75,
+            1.11,
+            0.68
+          ],
+          "scale": 0.85,
+          "color": "#d8b68c",
+          "text": "TRẢ LỜI\nCÂU HỎI",
+          "action": "appear",
+          "changeAt": 0.2
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.18
+        },
+        {
+          "kind": "whoosh",
+          "at": 0.64
+        },
+        {
+          "kind": "impact",
+          "at": 0.72
+        }
+      ],
+      "effect": "blackout",
+      "effectAt": 0.66
+    }
+  ]
+}

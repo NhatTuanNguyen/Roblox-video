@@ -125,6 +125,20 @@ export function createProp(s:PropSpec):BuiltProp{
  case 'sign':case 'counter':case 'note':{
   const w=s.kind==='counter'?1.45:s.kind==='note'?1.1:2.8,h=s.kind==='counter'?.77:s.kind==='note'?.75:.92;
   box(root,[w,h,.13],[0,h/2,0],co,.045);panel=textPanel(root,s.text??'',w*.97,h*.91,co);panel.position.set(0,h/2,.071);break;}
+ case 'elevator':{
+  const h=2.75,w=1.48;
+  // Brushed-metal trim and two panels; doors slide sideways instead of hinging.
+  for(const x of [-w/2-.12,w/2+.12])box(root,[.25,h+.12,.28],[x,h/2,0],'#8a9aa8',.025);
+  box(root,[w+.49,.16,.30],[0,h+.03,0],'#aab8c3',.025);
+  const slides=group(root,[0,0,.16]);
+  for(const side of [-1,1]){
+   const leaf=group(slides,[side*w/4,0,0]);
+   box(leaf,[w/2-.025,h,.13],[0,h/2,0],s.color??'#9caebb',.025);
+   box(leaf,[.025,h-.09,.016],[-side*(w/4-.05),h/2,.075],'#c3d0da',.004);
+  }
+  // Door pockets make the opening read as a real lift.
+  for(const side of [-1,1])box(root,[.72,h,.31],[side*(w/2+.46),h/2,.06],'#536171',.035);
+  moving=slides;break}
  case 'door':case 'closet':{
   const w=s.kind==='closet'?1.5:1.25, h=s.kind==='closet'?2.5:2.75;
   for(const x of [-w/2-.055,w/2+.055])box(root,[.11,h+.10,.22],[x,h/2,0],'#694e40',.025);
@@ -158,6 +172,7 @@ export function updateProp(p:BuiltProp,progress:number,t:number){
  p.root.visible=s.action!=='appear'||progress>=s.changeAt;
  if(p.moving){
   if(s.kind==='lever')p.moving.rotation.x=s.action==='switch'?q*1.2:0;
+  else if(s.kind==='elevator'){const amount=s.action==='open'?q:s.action==='close'?1-q:0;for(const [i,leaf] of p.moving.children.entries()){const side=i===0?-1:1;leaf.position.x=side*(1.48/4+amount*.72)}}
   else p.moving.rotation.y=s.action==='open'?q*-1.56:s.action==='close'?(1-q)*-1.56:0;
  }
  if(p.panel){

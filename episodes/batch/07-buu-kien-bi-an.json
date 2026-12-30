@@ -1,0 +1,1036 @@
+{
+  "title": "BƯU KIỆN KHÔNG CÓ NGƯỜI GỬI",
+  "slug": "buu-kien-khong-co-nguoi-gui",
+  "language": "vi",
+  "music": "ky-bi",
+  "targetSeconds": 42,
+  "fps": 24,
+  "characters": {
+    "vy": {
+      "name": "Vy",
+      "skin": "#e9bb91",
+      "shirt": "#cd8bcb",
+      "pants": "#45567c",
+      "hair": "#3f334c",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 0.88
+    },
+    "mom": {
+      "name": "Mẹ",
+      "skin": "#e9bb91",
+      "shirt": "#c1696b",
+      "pants": "#52617b",
+      "hair": "#533c3e",
+      "style": "coat",
+      "accessory": "glasses",
+      "scale": 1
+    },
+    "dad": {
+      "name": "Bố",
+      "skin": "#e9bb91",
+      "shirt": "#6b9b87",
+      "pants": "#43576b",
+      "hair": "#302e39",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 1.04
+    }
+  },
+  "scenes": [
+    {
+      "id": "daily-parcel",
+      "set": "house",
+      "lighting": "day",
+      "narration": "Mỗi sáng, Vy nhận được một bưu kiện chứa đồ vật mà cô sẽ đánh mất trong ngày. Không có địa chỉ người gửi, cũng chẳng có ai đến nhận lại.",
+      "camera": {
+        "from": {
+          "position": [
+            0.15,
+            3.65,
+            8.6
+          ],
+          "lookAt": [
+            -0.95,
+            1.48,
+            1.1
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.02,
+            3.3,
+            8.0
+          ],
+          "lookAt": [
+            -1.04,
+            1.45,
+            1.25
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "vy",
+          "character": "vy",
+          "from": {
+            "position": [
+              -1.42,
+              0.17,
+              0.5
+            ],
+            "yaw": 0.3,
+            "scale": 1
+          },
+          "pose": "walk",
+          "expression": "neutral",
+          "to": {
+            "position": [
+              -1.72,
+              0.13,
+              1.24
+            ],
+            "yaw": 0.7,
+            "scale": 1
+          },
+          "motionUntil": 0.42,
+          "poseAfter": "reach",
+          "expressionAfter": "shocked",
+          "changeAt": 0.46
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "open",
+          "changeAt": 0
+        },
+        {
+          "id": "parcel",
+          "kind": "crate",
+          "position": [
+            -0.38,
+            0.1,
+            1.67
+          ],
+          "color": "#be976a",
+          "scale": 0.94
+        },
+        {
+          "id": "sender",
+          "kind": "note",
+          "position": [
+            -0.38,
+            0.9,
+            1.68
+          ],
+          "text": "KHÔNG CÓ\nNGƯỜI GỬI",
+          "color": "#745942",
+          "scale": 0.74
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "knock",
+          "at": 0.12
+        },
+        {
+          "kind": "chime",
+          "at": 0.55
+        }
+      ]
+    },
+    {
+      "id": "keys",
+      "set": "bedroom",
+      "lighting": "day",
+      "narration": "Hôm đầu là chìa khóa. Vy cầm chiếc chìa khóa thật và chiếc trong hộp, nhận ra chúng giống nhau đến từng chi tiết.",
+      "camera": {
+        "from": {
+          "position": [
+            0.1,
+            3.2,
+            6.0
+          ],
+          "lookAt": [
+            -0.35,
+            1.28,
+            0.35
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.02,
+            2.9,
+            5.6
+          ],
+          "lookAt": [
+            -0.35,
+            1.28,
+            0.35
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "vy",
+          "character": "vy",
+          "from": {
+            "position": [
+              -1.0,
+              0,
+              0.2
+            ],
+            "yaw": 0.3,
+            "scale": 1
+          },
+          "pose": "reach",
+          "expression": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "parcel",
+          "kind": "crate",
+          "position": [
+            0.38,
+            0,
+            0.62
+          ],
+          "color": "#be976a",
+          "scale": 0.94
+        },
+        {
+          "id": "item",
+          "kind": "note",
+          "position": [
+            0.38,
+            0.83,
+            0.74
+          ],
+          "text": "CHÌA KHÓA",
+          "color": "#497c89",
+          "scale": 0.72,
+          "action": "appear",
+          "changeAt": 0.28
+        },
+        {
+          "id": "key-shape",
+          "kind": "lever",
+          "position": [
+            0.38,
+            0.77,
+            0.53
+          ],
+          "scale": 0.24,
+          "yaw": 0.15,
+          "color": "#debc65"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "id": "wallet",
+      "set": "bedroom",
+      "lighting": "day",
+      "narration": "Hôm sau là chiếc ví. Cô thấy trò này rất thú vị. Vy nghĩ rằng nhờ những bưu kiện, mình sẽ không còn mất đồ nữa.",
+      "camera": {
+        "from": {
+          "position": [
+            0.1,
+            3.2,
+            6.1
+          ],
+          "lookAt": [
+            -0.15,
+            1.32,
+            0.4
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.08,
+            2.9,
+            5.7
+          ],
+          "lookAt": [
+            -0.15,
+            1.32,
+            0.4
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "vy",
+          "character": "vy",
+          "from": {
+            "position": [
+              -0.76,
+              0,
+              0.52
+            ],
+            "yaw": 0.45,
+            "scale": 1
+          },
+          "pose": "reach",
+          "expression": "happy",
+          "poseAfter": "wave",
+          "changeAt": 0.52
+        }
+      ],
+      "props": [
+        {
+          "id": "parcel",
+          "kind": "crate",
+          "position": [
+            0.46,
+            0,
+            0.42
+          ],
+          "color": "#be976a",
+          "scale": 0.94
+        },
+        {
+          "id": "wallet",
+          "kind": "crate",
+          "position": [
+            0.46,
+            0.8,
+            0.45
+          ],
+          "scale": 0.32,
+          "color": "#714936"
+        },
+        {
+          "id": "wallet-label",
+          "kind": "note",
+          "position": [
+            0.46,
+            1.08,
+            0.63
+          ],
+          "text": "CHIẾC VÍ",
+          "color": "#6f4f62",
+          "scale": 0.69,
+          "action": "appear",
+          "changeAt": 0.19
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.24
+        }
+      ]
+    },
+    {
+      "id": "seventh-photo",
+      "set": "bedroom",
+      "lighting": "suspense",
+      "narration": "Đến ngày thứ bảy, bưu kiện chứa một tấm ảnh gia đình. Lần này Vy thấy hơi lo lắng.",
+      "camera": {
+        "from": {
+          "position": [
+            0.15,
+            3.35,
+            6.8
+          ],
+          "lookAt": [
+            -0.02,
+            1.42,
+            0.4
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.12,
+            3.1,
+            6.2
+          ],
+          "lookAt": [
+            -0.02,
+            1.42,
+            0.4
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "vy",
+          "character": "vy",
+          "from": {
+            "position": [
+              -0.72,
+              0,
+              0.3
+            ],
+            "yaw": 0.32,
+            "scale": 1
+          },
+          "pose": "reach",
+          "expression": "worried",
+          "held": "note",
+          "poseAfter": "gasp",
+          "expressionAfter": "shocked",
+          "changeAt": 0.47
+        }
+      ],
+      "props": [
+        {
+          "id": "parcel",
+          "kind": "crate",
+          "position": [
+            0.6,
+            0,
+            0.62
+          ],
+          "color": "#be976a",
+          "scale": 0.94
+        },
+        {
+          "id": "seventh",
+          "kind": "counter",
+          "position": [
+            0.61,
+            0.82,
+            0.7
+          ],
+          "text": "NGÀY 7",
+          "color": "#a15a56",
+          "scale": 0.87
+        },
+        {
+          "id": "photo",
+          "kind": "note",
+          "position": [
+            0.62,
+            1.54,
+            0.64
+          ],
+          "text": "ẢNH GIA ĐÌNH",
+          "color": "#74667c",
+          "scale": 1,
+          "action": "appear",
+          "changeAt": 0.43
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.44
+        }
+      ]
+    },
+    {
+      "id": "family-photo",
+      "set": "studio",
+      "lighting": "day",
+      "narration": "Vy cất ảnh thật kỹ nhưng cả ngày không hề mất nó. Cô kiểm tra liên tục, tấm ảnh vẫn ở nguyên chỗ.",
+      "camera": {
+        "from": {
+          "position": [
+            0,
+            3.9,
+            9.7
+          ],
+          "lookAt": [
+            0,
+            1.48,
+            0.1
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0,
+            3.4,
+            9.1
+          ],
+          "lookAt": [
+            0,
+            1.48,
+            0.1
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "father",
+          "character": "dad",
+          "from": {
+            "position": [
+              -1.24,
+              0,
+              0
+            ],
+            "yaw": 0.12,
+            "scale": 1
+          },
+          "pose": "wave",
+          "expression": "happy"
+        },
+        {
+          "id": "daughter",
+          "character": "vy",
+          "from": {
+            "position": [
+              0,
+              0,
+              0.15
+            ],
+            "yaw": 0,
+            "scale": 1
+          },
+          "pose": "wave",
+          "expression": "happy"
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              1.24,
+              0,
+              0
+            ],
+            "yaw": -0.12,
+            "scale": 1
+          },
+          "pose": "wave",
+          "expression": "happy"
+        }
+      ],
+      "props": [
+        {
+          "id": "bench",
+          "kind": "bench",
+          "position": [
+            0,
+            0,
+            -1.0
+          ],
+          "color": "#818ca5",
+          "scale": 1.3
+        },
+        {
+          "id": "portrait",
+          "kind": "sign",
+          "position": [
+            0,
+            0.2,
+            1.5
+          ],
+          "text": "ẢNH GIA ĐÌNH",
+          "color": "#685c76",
+          "scale": 0.6
+        },
+        {
+          "id": "lamp",
+          "kind": "lamp",
+          "position": [
+            -2.4,
+            0,
+            -0.8
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.16
+        }
+      ],
+      "effect": "flash",
+      "effectAt": 0.08
+    },
+    {
+      "id": "home-again",
+      "set": "house",
+      "lighting": "night",
+      "narration": "Tối đến, cô về nhà. Vy hí hửng nghĩ mình đã phá được quy luật của chiếc hộp.",
+      "camera": {
+        "from": {
+          "position": [
+            0.7,
+            3.6,
+            10.0
+          ],
+          "lookAt": [
+            -0.42,
+            1.55,
+            1.4
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.5,
+            3.3,
+            9.3
+          ],
+          "lookAt": [
+            -0.42,
+            1.55,
+            1.4
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "vy",
+          "character": "vy",
+          "from": {
+            "position": [
+              -0.85,
+              0.1,
+              3.8
+            ],
+            "yaw": 3.14,
+            "scale": 1
+          },
+          "pose": "walk",
+          "expression": "happy",
+          "to": {
+            "position": [
+              -0.98,
+              0.13,
+              1.15
+            ],
+            "yaw": 3.14,
+            "scale": 1
+          },
+          "motionUntil": 0.8
+        },
+        {
+          "id": "mom",
+          "character": "mom",
+          "from": {
+            "position": [
+              -1.28,
+              0.17,
+              -0.26
+            ],
+            "yaw": 0.03,
+            "scale": 1
+          },
+          "pose": "idle",
+          "expression": "neutral"
+        },
+        {
+          "id": "dad",
+          "character": "dad",
+          "from": {
+            "position": [
+              0.57,
+              0.1,
+              1.6
+            ],
+            "yaw": -0.45,
+            "scale": 1
+          },
+          "pose": "idle",
+          "expression": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "open",
+          "changeAt": 0
+        },
+        {
+          "id": "parcel",
+          "kind": "crate",
+          "position": [
+            0.2,
+            0.1,
+            2.0
+          ],
+          "color": "#be976a",
+          "scale": 0.94
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.35
+        },
+        {
+          "kind": "door",
+          "at": 0.65
+        }
+      ]
+    },
+    {
+      "id": "stranger",
+      "set": "house",
+      "lighting": "night",
+      "narration": "Bố mẹ nhìn cô xa lạ, hỏi cô là ai. Dù Vy cố giải thích, họ vẫn không nhận ra cô.",
+      "camera": {
+        "from": {
+          "position": [
+            0.35,
+            3.8,
+            9.4
+          ],
+          "lookAt": [
+            -0.02,
+            1.62,
+            1.1
+          ],
+          "fov": 50
+        },
+        "to": {
+          "position": [
+            0.25,
+            3.45,
+            8.8
+          ],
+          "lookAt": [
+            -0.02,
+            1.62,
+            1.1
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "vy",
+          "character": "vy",
+          "from": {
+            "position": [
+              -0.03,
+              0.1,
+              2.5
+            ],
+            "yaw": -1.6,
+            "scale": 1
+          },
+          "pose": "reach",
+          "expression": "worried",
+          "poseAfter": "gasp",
+          "expressionAfter": "shocked",
+          "changeAt": 0.51
+        },
+        {
+          "id": "mom",
+          "character": "mom",
+          "from": {
+            "position": [
+              -1.32,
+              0.17,
+              -0.1
+            ],
+            "yaw": 0.4,
+            "scale": 1
+          },
+          "pose": "point",
+          "expression": "worried"
+        },
+        {
+          "id": "dad",
+          "character": "dad",
+          "from": {
+            "position": [
+              1.15,
+              0.1,
+              1.2
+            ],
+            "yaw": -0.8,
+            "scale": 1
+          },
+          "pose": "idle",
+          "expression": "worried",
+          "poseAfter": "point",
+          "expressionAfter": "angry",
+          "changeAt": 0.6
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "open",
+          "changeAt": 0
+        },
+        {
+          "id": "parcel",
+          "kind": "crate",
+          "position": [
+            -0.22,
+            0.1,
+            1.62
+          ],
+          "color": "#be976a",
+          "scale": 0.94
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.53
+        }
+      ]
+    },
+    {
+      "id": "open-again",
+      "set": "house",
+      "lighting": "night",
+      "narration": "Vy mở bưu kiện lần nữa. Mặt sau tấm ảnh có dòng chữ. Bấy giờ cô mới hiểu mình đã đọc sai quy tắc.",
+      "camera": {
+        "from": {
+          "position": [
+            0.12,
+            3.25,
+            7.2
+          ],
+          "lookAt": [
+            -0.38,
+            1.22,
+            2.4
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.05,
+            3.0,
+            6.9
+          ],
+          "lookAt": [
+            -0.38,
+            1.22,
+            2.4
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "vy",
+          "character": "vy",
+          "from": {
+            "position": [
+              -1.02,
+              0.1,
+              2.4
+            ],
+            "yaw": 0.52,
+            "scale": 1
+          },
+          "pose": "crouch",
+          "expression": "worried",
+          "held": "note",
+          "poseAfter": "reach",
+          "expressionAfter": "shocked",
+          "changeAt": 0.53
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "open",
+          "changeAt": 0
+        },
+        {
+          "id": "parcel",
+          "kind": "crate",
+          "position": [
+            0.03,
+            0.1,
+            2.42
+          ],
+          "color": "#be976a",
+          "scale": 0.94
+        },
+        {
+          "id": "back",
+          "kind": "note",
+          "position": [
+            0.12,
+            1.01,
+            2.44
+          ],
+          "text": "MẶT SAU\nTẤM ẢNH",
+          "color": "#7b596c",
+          "scale": 1,
+          "action": "appear",
+          "changeAt": 0.52
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.5
+        }
+      ]
+    },
+    {
+      "id": "lost-family",
+      "set": "house",
+      "lighting": "night",
+      "narration": "Hôm nay thứ cô đánh mất không phải bức ảnh. Là vị trí của cô trong gia đình.",
+      "camera": {
+        "from": {
+          "position": [
+            0.0,
+            3.7,
+            10.6
+          ],
+          "lookAt": [
+            0.05,
+            1.6,
+            1.6
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.0,
+            3.4,
+            10.0
+          ],
+          "lookAt": [
+            0.05,
+            1.6,
+            1.6
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "vy",
+          "character": "vy",
+          "from": {
+            "position": [
+              -0.84,
+              0.1,
+              3.3
+            ],
+            "yaw": 0.2,
+            "scale": 1
+          },
+          "pose": "idle",
+          "expression": "sad",
+          "held": "note"
+        },
+        {
+          "id": "mom",
+          "character": "mom",
+          "from": {
+            "position": [
+              -0.98,
+              0.17,
+              -0.25
+            ],
+            "yaw": 0.3,
+            "scale": 1
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "visibleUntil": 0.78
+        },
+        {
+          "id": "dad",
+          "character": "dad",
+          "from": {
+            "position": [
+              1.47,
+              0.17,
+              -0.58
+            ],
+            "yaw": 0,
+            "scale": 1
+          },
+          "pose": "idle",
+          "expression": "neutral"
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "close",
+          "changeAt": 0.72
+        },
+        {
+          "id": "final",
+          "kind": "sign",
+          "position": [
+            0.63,
+            0.13,
+            2.36
+          ],
+          "text": "KHÔNG PHẢI ẢNH\nMÀ LÀ GIA ĐÌNH",
+          "color": "#a04b59",
+          "scale": 0.65,
+          "action": "appear",
+          "changeAt": 0.49
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.49
+        },
+        {
+          "kind": "door",
+          "at": 0.73
+        }
+      ],
+      "effect": "blackout",
+      "effectAt": 0.95
+    }
+  ]
+}

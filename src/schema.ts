@@ -26,7 +26,7 @@ const ActorSchema=z.object({
 const CameraKey=z.object({position:Vec3,lookAt:Vec3,fov:z.number().min(25).max(80).default(46)}).strict();
 export const PropSchema=z.object({
   id:z.string().regex(/^[a-zA-Z0-9_-]+$/),
-  kind:z.enum(["sign","counter","door","bed","closet","window","bench","desk","lamp","mirror","phone","cage","lever","crate","note"]),
+  kind:z.enum(["sign","counter","door","elevator","bed","closet","window","bench","desk","lamp","mirror","phone","cage","lever","crate","note"]),
   position:Vec3, yaw:z.number().finite().default(0), scale:z.number().min(.1).max(4).default(1),
   color:Color.optional(),text:z.string().max(90).optional(),textAfter:z.string().max(90).optional(),
   action:z.enum(["none","open","close","appear","pulse","switch"]).default("none"),
@@ -34,7 +34,7 @@ export const PropSchema=z.object({
 }).strict();
 export const SceneSchema=z.object({
   id:z.string().regex(/^[a-zA-Z0-9_-]+$/),
-  set:z.enum(["town","house","bedroom","hallway","classroom","factory","forest","studio"]),
+  set:z.enum(["town","house","bedroom","hallway","classroom","factory","forest","studio","station","train"]),
   lighting:z.enum(["day","sunset","night","suspense"]).default("day"),
   narration:z.string().min(1).max(400),
   captions:z.array(z.string().min(1).max(80)).min(1).max(20).optional(),
