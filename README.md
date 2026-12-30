@@ -37,7 +37,7 @@ npm run preview-frames -- episodes/nguoi-thua.json
 npm run render -- episodes/nguoi-thua.json --assets assets/private
 ```
 
-Output: `output/nguoi-thua/nguoi-thua.mp4` (portrait 1080×1920; default frame render 720×1280 upscaled; 30 FPS configured in episode). Use `--width 1080 --full-quality` for native 1080p rendering and CRF 18, with longer render times and potentially larger files. Default settings target a chat-friendly file; verify the resulting size. `--preview` creates stills only. `--silent` is for testing without private audio, never a final narrated film.
+Output: `output/nguoi-thua/nguoi-thua.mp4` is the 1080×1920 local master. `output/nguoi-thua/nguoi-thua-smooth.mp4` is the default delivery file: 720×1280 at 24 FPS, constrained-baseline H.264 with a keyframe every second, and an independently encoded AAC LC track copied unchanged at mux time. This compatibility format was confirmed to play smoothly by the user. Re-export an existing verified master without re-rendering the visuals: `npm run export:delivery -- output/nguoi-thua/nguoi-thua.mp4`. Use `--width 1080 --full-quality` for native 1080p rendering and CRF 18, with longer render times and potentially larger files. Default settings target a chat-friendly file; verify the resulting size. `--preview` creates stills only. `--silent` is for testing without private audio, never a final narrated film.
 
 ```bash
 npm run dev        # interactive visual-only demo

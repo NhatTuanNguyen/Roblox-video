@@ -480,7 +480,7 @@
       "id": "vanished",
       "set": "house",
       "lighting": "night",
-      "narration": "Người đó biến mất. Căn nhà yên lặng đến mức Minh nghe rõ từng nhịp thở.",
+      "narration": "Người đó biến mất. Minh nhìn cánh cửa một lúc rất lâu.",
       "camera": {
         "from": {
           "position": [

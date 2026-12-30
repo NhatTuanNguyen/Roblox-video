@@ -113,6 +113,8 @@ try{
   fs.renameSync(temp,file);
   fs.writeFileSync(path.join(out,'verified.json'),JSON.stringify(report,null,2));
   console.log('MP4 verified:',file,JSON.stringify(report));
+  // The user-approved compatibility export is the default delivery file. Preserve the master locally.
+  run(process.execPath,[path.join(root,'scripts/export-delivery.mjs'),file,'--audio',path.join(out,'mix.wav')]);
  }
 }finally{
  await browser?.close();await server?.close();

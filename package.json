@@ -14,7 +14,8 @@
     "validate": "node --experimental-strip-types scripts/validate.mjs",
     "render": "node --experimental-strip-types scripts/render.mjs",
     "preview-frames": "node --experimental-strip-types scripts/render.mjs --preview",
-    "setup-browser": "node scripts/setup-browser.mjs"
+    "setup-browser": "node scripts/setup-browser.mjs",
+    "export:delivery": "node scripts/export-delivery.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
