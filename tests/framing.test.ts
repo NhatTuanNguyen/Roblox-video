@@ -16,12 +16,12 @@ test("portrait framing expands a close shot without altering wide shots",()=>{
  assert.ok(Number.isFinite(a.offsetX)&&Number.isFinite(a.offsetY));
  assert.ok(Math.abs(a.offsetX)<1e-8&&a.offsetY>0,"centered actors stay horizontally centered and move up only");
  assert.deepEqual(a,portraitFraming(close.scenes[0],close.characters,3));
- assert.equal(TIKTOK_SAFE.right,.82);assert.equal(TIKTOK_SAFE.left+TIKTOK_SAFE.right,1);
+ assert.equal(TIKTOK_SAFE.right,.88);assert.equal(TIKTOK_SAFE.left+TIKTOK_SAFE.right,1);
 });
 test("TikTok styling preserves absolute ASS timings and text",()=>{
  const old="Style: Main,Noto Sans,69,&H00FFFFFF,&H00FFFFFF,&H00161521,&H90000000,-1,0,0,0,100,100,0,0,1,7,3,2,85,85,328,1\nDialogue: 0,0:00:01.12,0:00:02.85,Main,,0,0,0,,hello\n";
  const changed=tiktokCaptionLayout(old);
- assert.match(changed,/Main,Noto Sans,64,/);assert.match(changed,/,2,216,216,480,1/);
+ assert.match(changed,/Main,Noto Sans,64,/);assert.match(changed,/,2,160,160,400,1/);
  assert.equal(changed.split("\n")[1],old.split("\n")[1]);
  assert.equal(tiktokCaptionLayout(changed),changed);
 });

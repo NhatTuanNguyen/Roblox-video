@@ -3,7 +3,7 @@ import type { Episode, SceneSpec, Vec } from "./schema.ts";
 import { clamp01, motionSample } from "./motion.ts";
 
 export type FramingMode = "tiktok" | "original";
-export const TIKTOK_SAFE = { left: .18, right: .82, top: .175, bottom: .755 } as const;
+export const TIKTOK_SAFE = { left: .12, right: .88, top: .175, bottom: .755 } as const;
 export type PortraitFraming = { factor: number; offsetX: number; offsetY: number };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (p: number) => p < .5 ? 4*p*p*p : 1-4*(1-p)**3;
@@ -43,9 +43,9 @@ export function portraitFraming(spec:SceneSpec, characters:Episode["characters"]
       const pose=m?.pose??(p>=a.changeAt?a.poseAfter??a.pose:a.pose);
       // Rounded body, hair, shoes and the typical moving hand/foot envelope.
       const top=pose==="leap"?3.7:3.08;
-      const radius=["gasp","wave","reach","strike","point","hug","summon"].includes(pose)?1.08:.96;
+      const radius=["gasp","wave","reach","strike","point","hug","summon"].includes(pose)?1.00:.80;
       const corners:THREE.Vector3[]=[];
-      for(const x of [-radius,radius])for(const y of [-.08,top])for(const z of [-.65,.65]){
+      for(const x of [-radius,radius])for(const y of [-.08,top])for(const z of [-.55,.55]){
         const v=new THREE.Vector3(x*k,y*k,z*k).applyAxisAngle(new THREE.Vector3(0,1,0),yaw).add(new THREE.Vector3(...pos));
         // Ignore truly behind-camera actors and don't divide by near-zero depth.
         if(v.clone().applyMatrix4(camera.matrixWorldInverse).z<-.25)corners.push(v.project(camera));
@@ -81,11 +81,11 @@ export function portraitFraming(spec:SceneSpec, characters:Episode["characters"]
   // Reserve a separate band above the characters for authored phone/CCTV
   // clues, and keep feet above the caption row when possible.
   const hasClue=spec.props.some(p=>p.text&&p.text!=="▲ ▼"&&["floor-display","counter","sign","note"].includes(p.kind));
-  const actorTop=spec.screen?.kind==="phone"?.29:spec.screen?.kind==="cctv"?.25:hasClue?.245:TIKTOK_SAFE.top;
-  const actorBottom=hasClue?.71:.69;
+  const actorTop=spec.screen?.kind==="phone"?.255:spec.screen?.kind==="cctv"?.215:TIKTOK_SAFE.top;
+  const actorBottom=hasClue?.725:.71;
   const targetW=(TIKTOK_SAFE.right-TIKTOK_SAFE.left)*2;
   const targetH=(actorBottom-actorTop)*2;
-  const factor=clamp(Math.max(1,(x1-x0)/targetW,(y1-y0)/targetH),1,1.85);
+  const factor=clamp(Math.max(1,(x1-x0)/targetW,(y1-y0)/targetH),1,1.55);
   // Symmetric horizontal safe region: the subject stays on the actual screen center.
   const targetX=0;
   const targetY=1-actorTop-actorBottom;

@@ -117,8 +117,8 @@ StoryForge defaults to native 9:16 at 1080×1920 (`--width 1080`). The default
 from the authored actor motion and key signs/counters. It keeps lead actors and
 story clues away from the top, bottom and right-hand social UI; it does not
 resize the rig or alter world positions, speech timing or motion. The
-conservative composition target in this project is x = 18–82%, y = 17.5–75.5% of
-the vertical frame. Subtitles sit near y = 75% with centered symmetric margins, based on the user’s actual TikTok screenshot; verify against other social overlays. Important faces and clues are centered
+conservative composition target in this project is x = 12–88%, y = 17.5–75.5% of
+the vertical frame. Subtitles sit near y = 79% with centered symmetric margins, slightly above the approved Wakanda reference; verify against actual social overlays. Important faces and clues are centered
 on the horizontal center of the full frame, rather than shifting left to avoid UI or shrinking every
 actor merely to keep background or feet out of UI regions.
 This is a project-specific preview target, not a guarantee for every TikTok
