@@ -104,7 +104,7 @@
       "id": "warning",
       "set": "bedroom",
       "lighting": "night",
-      "narration": "Giọng bên kia nói: “Mười phút nữa, đừng mở cửa cho bất kỳ ai.” Minh chưa kịp hỏi thì cuộc gọi đã kết thúc.",
+      "narration": "Bên kia nói: “Mười phút nữa, đừng mở cửa cho bất kỳ ai.” Minh chưa kịp hỏi thì cuộc gọi đã kết thúc.",
       "camera": {
         "from": {
           "position": [
