@@ -53,7 +53,10 @@ class MixAuditRecognizer:
 def run():
  p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('episode',type=Path);p.add_argument('timeline',type=Path);p.add_argument('--assets',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
  ep=json.loads(a.episode.read_text());tl=json.loads(a.timeline.read_text());duration=tl[-1]['end'];source=decode(a.source,duration)
- if len(source)<round((duration-.05)*SR):raise ValueError('Source audio is shorter than the supplied timeline')
+ gap=max(0,duration-len(source)/SR)
+ # Older MP4 exports can end the AAC stream slightly before the video.
+ # A small container gap is allowed only after a verified final word and hold.
+ if gap>.12:raise ValueError('Source audio is shorter than the supplied timeline')
  track=None if ep['music']=='none' else a.assets/'music'/f"{ep['music']}.mp3"
  if track is not None and not track.is_file():raise ValueError('Import the original local music before auditing the reused mix')
  music=None if track is None else decode(track,len(source)/SR,loop=True)
@@ -66,9 +69,11 @@ def run():
   # This check concerns the scene boundaries. The approximate residual can
   # misrecognize an interior syllable; report that separately, never delete it.
   ok=boundary_ok(s['narration'],r)
-  row={k:r[k] for k in ('coverage','failedStart','extraHead','failedEndings','extraTail','transcript')};row.update(sceneId=s['id'],ok=ok,asrModel=model,fullTranscriptMatched=r['ok']);results.append(row)
+  final_hold=(len(source)/SR-t['start']-r['lastWordEnd']) if t is tl[-1] else None
+  if gap>.05 and final_hold is not None and final_hold<.38:ok=False
+  row={k:r[k] for k in ('coverage','failedStart','extraHead','failedEndings','extraTail','transcript')};row.update(sceneId=s['id'],ok=ok,asrModel=model,fullTranscriptMatched=r['ok'],finalAudioHold=final_hold);results.append(row)
   print('Mix audit',s['id'],'PASS' if ok else 'REVIEW',r['extraHead'],r['extraTail'],'(interior ASR discrepancy)' if ok and not r['ok'] else '',flush=True)
- report={'sourceSha256':hashlib.sha256(a.source.read_bytes()).hexdigest(),'duration':duration,'stereoCorrelation':corr,'ok':all(r['ok'] for r in results),'scenes':results}
+ report={'sourceSha256':hashlib.sha256(a.source.read_bytes()).hexdigest(),'duration':duration,'stereoCorrelation':corr,'sourceAudioShortfallSeconds':gap,'ok':all(r['ok'] for r in results),'scenes':results}
  a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(report,ensure_ascii=False,indent=2))
  if not report['ok']:raise SystemExit('Mixed-audio transcript boundary audit requires review. Inspect the report before rendering or reuse; never delete an intended word automatically.')
 if __name__=='__main__':run()
