@@ -1,0 +1,1569 @@
+{
+  "title": "LỚP HỌC CÓ 31 HỌC SINH",
+  "slug": "03-lop-hoc-31-v6",
+  "language": "vi",
+  "music": "ky-bi-2",
+  "targetSeconds": 48,
+  "fps": 24,
+  "characters": {
+    "an": {
+      "name": "An",
+      "shirt": "#f0b93e",
+      "pants": "#28436b",
+      "hair": "#25252e",
+      "skin": "#edbd90",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 0.79
+    },
+    "teacher": {
+      "name": "Cô giáo",
+      "shirt": "#8b5078",
+      "pants": "#34465b",
+      "hair": "#463547",
+      "skin": "#edbd90",
+      "style": "coat",
+      "accessory": "glasses",
+      "scale": 0.99
+    },
+    "ban1": {
+      "name": "Bạn Minh",
+      "shirt": "#8fa9d6",
+      "pants": "#37475e",
+      "hair": "#25252e",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.77
+    },
+    "ban2": {
+      "name": "Bạn Thảo",
+      "shirt": "#dca4a4",
+      "pants": "#48536d",
+      "hair": "#725041",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.78
+    },
+    "ban3": {
+      "name": "Bạn Lâm",
+      "shirt": "#89b79a",
+      "pants": "#34475f",
+      "hair": "#25252e",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.8
+    },
+    "ban4": {
+      "name": "Bạn Trúc",
+      "shirt": "#c7a3da",
+      "pants": "#465674",
+      "hair": "#25252e",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.77
+    },
+    "ban5": {
+      "name": "Bạn Hải",
+      "shirt": "#afbd8b",
+      "pants": "#344a5e",
+      "hair": "#25252e",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.78
+    },
+    "ban6": {
+      "name": "Bạn Giang",
+      "shirt": "#d4b19b",
+      "pants": "#32495e",
+      "hair": "#25252e",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.78
+    }
+  },
+  "scenes": [
+    {
+      "id": "rollcall",
+      "set": "classroom",
+      "lighting": "day",
+      "narration": "Lớp của An chỉ có 30 học sinh, nhưng mỗi ngày cô giáo đều điểm danh 31 người. Lúc đọc tới tên cuối cùng, cô luôn dừng lại rất lâu.",
+      "camera": {
+        "from": {
+          "position": [
+            0.65,
+            3.6,
+            7.35
+          ],
+          "lookAt": [
+            0,
+            1.75,
+            -2.1
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.25,
+            3.3,
+            5.8
+          ],
+          "lookAt": [
+            0,
+            1.95,
+            -3.25
+          ],
+          "fov": 47
+        }
+      },
+      "actors": [
+        {
+          "id": "teacher",
+          "character": "teacher",
+          "pose": "point",
+          "expression": "neutral",
+          "held": "note",
+          "from": {
+            "position": [
+              0,
+              0,
+              -4.3
+            ],
+            "yaw": 0
+          },
+          "poseAfter": "idle",
+          "changeAt": 0.62
+        },
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              0,
+              0.45,
+              4.25
+            ],
+            "yaw": 3.14
+          }
+        },
+        {
+          "id": "b1",
+          "character": "ban1",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              -3,
+              0.45,
+              -1.52
+            ],
+            "yaw": 3.14
+          }
+        },
+        {
+          "id": "b2",
+          "character": "ban2",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              0,
+              0.45,
+              -1.52
+            ],
+            "yaw": 3.14
+          }
+        },
+        {
+          "id": "b3",
+          "character": "ban3",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              3,
+              0.45,
+              -1.52
+            ],
+            "yaw": 3.14
+          }
+        },
+        {
+          "id": "b4",
+          "character": "ban4",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              -3,
+              0.45,
+              1.55
+            ],
+            "yaw": 3.14
+          }
+        },
+        {
+          "id": "b5",
+          "character": "ban5",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              0,
+              0.45,
+              1.55
+            ],
+            "yaw": 3.14
+          }
+        },
+        {
+          "id": "b6",
+          "character": "ban6",
+          "pose": "sit",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              3,
+              0.45,
+              1.55
+            ],
+            "yaw": 3.14
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "roll",
+          "kind": "sign",
+          "position": [
+            0,
+            2.58,
+            -5.05
+          ],
+          "text": "SĨ SỐ: 30",
+          "textAfter": "ĐIỂM DANH: 31",
+          "color": "#425d63",
+          "scale": 1.15,
+          "changeAt": 0.62
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.66
+        }
+      ],
+      "look": "horror",
+      "rig": "classic"
+    },
+    {
+      "id": "ask",
+      "set": "classroom",
+      "lighting": "day",
+      "narration": "Ai hỏi về người cuối cùng sẽ bị cả lớp nhìn chằm chằm. Không ai cười, không ai trả lời. Chỉ có An thấy chuyện này kỳ lạ.",
+      "camera": {
+        "from": {
+          "position": [
+            0.25,
+            2.66,
+            -4.5
+          ],
+          "lookAt": [
+            0,
+            1.6,
+            0.03
+          ],
+          "fov": 54
+        },
+        "to": {
+          "position": [
+            0.1,
+            2.6,
+            -3.84
+          ],
+          "lookAt": [
+            0,
+            1.7,
+            0.1
+          ],
+          "fov": 54
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "point",
+          "expression": "worried",
+          "from": {
+            "position": [
+              0.02,
+              0,
+              -0.85
+            ],
+            "yaw": 0.0
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.02,
+                0,
+                -0.85
+              ],
+              "yaw": 0.0,
+              "pose": "point",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.39,
+              "position": [
+                0.02,
+                0,
+                -0.85
+              ],
+              "yaw": 0.0,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.59,
+              "position": [
+                0.02,
+                0,
+                -0.85
+              ],
+              "yaw": 0.1,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.02,
+                0,
+                -0.85
+              ],
+              "yaw": 0.1,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        },
+        {
+          "id": "b1",
+          "character": "ban1",
+          "pose": "idle",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              -1.03,
+              0,
+              0.02
+            ],
+            "yaw": 3.35
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -1.03,
+                0,
+                0.02
+              ],
+              "yaw": 3.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 0.29,
+              "position": [
+                -1.03,
+                0,
+                0.02
+              ],
+              "yaw": 3.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 0.41,
+              "position": [
+                -1.03,
+                0,
+                0.02
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.03,
+                0,
+                0.02
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "character": "ban2",
+          "pose": "idle",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              1.05,
+              0,
+              0.0
+            ],
+            "yaw": -1.23
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.05,
+                0,
+                0.0
+              ],
+              "yaw": -1.23,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 0.33499999999999996,
+              "position": [
+                1.05,
+                0,
+                0.0
+              ],
+              "yaw": -1.23,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 0.45499999999999996,
+              "position": [
+                1.05,
+                0,
+                0.0
+              ],
+              "yaw": -2.23,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.05,
+                0,
+                0.0
+              ],
+              "yaw": -2.23,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "character": "ban3",
+          "pose": "idle",
+          "expression": "angry",
+          "from": {
+            "position": [
+              -0.96,
+              0,
+              1.45
+            ],
+            "yaw": 3.72
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.96,
+                0,
+                1.45
+              ],
+              "yaw": 3.72,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 0.38,
+              "position": [
+                -0.96,
+                0,
+                1.45
+              ],
+              "yaw": 3.72,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 0.5,
+              "position": [
+                -0.96,
+                0,
+                1.45
+              ],
+              "yaw": 2.72,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.96,
+                0,
+                1.45
+              ],
+              "yaw": 2.72,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "character": "ban4",
+          "pose": "idle",
+          "expression": "angry",
+          "from": {
+            "position": [
+              0.96,
+              0,
+              1.45
+            ],
+            "yaw": -1.7200000000000002
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.96,
+                0,
+                1.45
+              ],
+              "yaw": -1.7200000000000002,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 0.425,
+              "position": [
+                0.96,
+                0,
+                1.45
+              ],
+              "yaw": -1.7200000000000002,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 0.5449999999999999,
+              "position": [
+                0.96,
+                0,
+                1.45
+              ],
+              "yaw": -2.72,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.96,
+                0,
+                1.45
+              ],
+              "yaw": -2.72,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.48
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "steal",
+      "set": "classroom",
+      "lighting": "sunset",
+      "narration": "Một hôm, An lén lấy sổ điểm danh. Cậu quyết định tự tìm xem người cuối cùng là ai.",
+      "camera": {
+        "from": {
+          "position": [
+            2.45,
+            3.05,
+            1.4
+          ],
+          "lookAt": [
+            1.47,
+            1.45,
+            -3.0
+          ],
+          "fov": 45
+        },
+        "to": {
+          "position": [
+            2.3,
+            2.78,
+            0.3
+          ],
+          "lookAt": [
+            1.47,
+            1.41,
+            -3.6
+          ],
+          "fov": 45
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "sneak",
+          "expression": "worried",
+          "held": "none",
+          "from": {
+            "position": [
+              1.47,
+              0,
+              -1.5
+            ],
+            "yaw": 3.14
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.47,
+                0,
+                -1.5
+              ],
+              "yaw": 3.14,
+              "pose": "sneak",
+              "ease": "linear",
+              "expression": "worried"
+            },
+            {
+              "at": 0.58,
+              "position": [
+                1.46,
+                0,
+                -3.58
+              ],
+              "yaw": 3.14,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.78,
+              "position": [
+                1.46,
+                0,
+                -3.58
+              ],
+              "yaw": 3.1,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.9,
+              "position": [
+                1.46,
+                0,
+                -3.58
+              ],
+              "yaw": 2.4,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.46,
+                0,
+                -3.58
+              ],
+              "yaw": 2.4,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "teacherDesk",
+          "kind": "desk",
+          "position": [
+            1.48,
+            0,
+            -4.3
+          ],
+          "color": "#88694e"
+        },
+        {
+          "id": "register",
+          "kind": "note",
+          "position": [
+            1.48,
+            1.31,
+            -4.0
+          ],
+          "text": "SỔ ĐIỂM DANH",
+          "color": "#705844",
+          "scale": 0.53
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.3
+        },
+        {
+          "kind": "chime",
+          "at": 0.67
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "redacted",
+      "set": "classroom",
+      "lighting": "sunset",
+      "narration": "Tên thứ 31 đã bị gạch đen. Những dòng tên khác đều rất rõ ràng.",
+      "camera": {
+        "from": {
+          "position": [
+            0.45,
+            2.75,
+            3.5
+          ],
+          "lookAt": [
+            0.02,
+            1.67,
+            -0.57
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.35,
+            2.67,
+            3.1
+          ],
+          "lookAt": [
+            0.02,
+            1.7,
+            -0.57
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "reach",
+          "expression": "worried",
+          "held": "note",
+          "from": {
+            "position": [
+              -0.7,
+              0,
+              -0.89
+            ],
+            "yaw": 0.3
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.7,
+                0,
+                -0.89
+              ],
+              "yaw": 0.3,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.45,
+              "position": [
+                -0.7,
+                0,
+                -0.89
+              ],
+              "yaw": 0.3,
+              "pose": "phone-read",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.81,
+              "position": [
+                -0.7,
+                0,
+                -0.89
+              ],
+              "yaw": 0.17,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.7,
+                0,
+                -0.89
+              ],
+              "yaw": 0.17,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "register",
+          "kind": "note",
+          "position": [
+            0.4,
+            1.3,
+            -0.53
+          ],
+          "text": "31. █████",
+          "color": "#34313b",
+          "scale": 0.96
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.55
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "name-reveal",
+      "set": "classroom",
+      "lighting": "suspense",
+      "narration": "Cậu dùng đèn điện thoại soi qua trang giấy và nhận ra đó là tên mình. An tưởng cô đã ghi nhầm, nhưng tên cậu không có ở bất kỳ dòng nào khác.",
+      "camera": {
+        "from": {
+          "position": [
+            0.45,
+            2.75,
+            3.5
+          ],
+          "lookAt": [
+            0.02,
+            1.67,
+            -0.57
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.35,
+            2.67,
+            3.1
+          ],
+          "lookAt": [
+            0.02,
+            1.7,
+            -0.57
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "reach",
+          "expression": "worried",
+          "held": "flashlight",
+          "from": {
+            "position": [
+              -0.7,
+              0,
+              -0.89
+            ],
+            "yaw": 0.32
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.7,
+                0,
+                -0.89
+              ],
+              "yaw": 0.32,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.32,
+              "position": [
+                -0.7,
+                0,
+                -0.89
+              ],
+              "yaw": 0.32,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.56,
+              "position": [
+                -0.7,
+                0,
+                -0.89
+              ],
+              "yaw": 0.18,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.82,
+              "position": [
+                -0.7,
+                0,
+                -0.89
+              ],
+              "yaw": 0.18,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.7,
+                0,
+                -0.89
+              ],
+              "yaw": 0.18,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "shocked"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "register",
+          "kind": "note",
+          "position": [
+            0.4,
+            1.3,
+            -0.53
+          ],
+          "text": "31. █████",
+          "textAfter": "31. AN",
+          "color": "#5b4058",
+          "scale": 0.96,
+          "changeAt": 0.56
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.55
+        },
+        {
+          "kind": "impact",
+          "at": 0.73
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "empty",
+      "set": "studio",
+      "lighting": "suspense",
+      "narration": "Khi An ngẩng lên, bàn ghế xung quanh đều biến mất. Cả lớp vừa nãy không còn một bóng người.",
+      "camera": {
+        "from": {
+          "position": [
+            1.8,
+            4.1,
+            7.3
+          ],
+          "lookAt": [
+            0,
+            1.37,
+            0
+          ],
+          "fov": 51
+        },
+        "to": {
+          "position": [
+            0.8,
+            3.34,
+            5.5
+          ],
+          "lookAt": [
+            0,
+            1.47,
+            0.0
+          ],
+          "fov": 51
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "phone-read",
+          "expression": "shocked",
+          "held": "note",
+          "from": {
+            "position": [
+              0,
+              0,
+              0.0
+            ],
+            "yaw": 0.1
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0,
+                0,
+                0.0
+              ],
+              "yaw": 0.1,
+              "pose": "phone-read",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.16,
+              "position": [
+                0,
+                0,
+                0.0
+              ],
+              "yaw": 0.1,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.44,
+              "position": [
+                0,
+                0,
+                0.0
+              ],
+              "yaw": 1.65,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.65,
+              "position": [
+                0,
+                0,
+                0.0
+              ],
+              "yaw": -1.45,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.87,
+              "position": [
+                0,
+                0,
+                0.0
+              ],
+              "yaw": 0.12,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                0,
+                0,
+                0.0
+              ],
+              "yaw": 0.12,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.15
+        }
+      ],
+      "effect": "flash",
+      "effectAt": 0.16,
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "teacher-returns",
+      "set": "studio",
+      "lighting": "suspense",
+      "narration": "Cô giáo bước tới, mỉm cười. Bà nhìn An như đã đợi khoảnh khắc này từ rất lâu.",
+      "camera": {
+        "from": {
+          "position": [
+            0.4,
+            3.0,
+            6.6
+          ],
+          "lookAt": [
+            0,
+            1.57,
+            -0.66
+          ],
+          "fov": 51
+        },
+        "to": {
+          "position": [
+            -0.15,
+            2.75,
+            5.58
+          ],
+          "lookAt": [
+            -0.04,
+            1.65,
+            -0.6
+          ],
+          "fov": 52
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "gasp",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              -0.77,
+              0,
+              0.32
+            ],
+            "yaw": 0.97
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.77,
+                0,
+                0.32
+              ],
+              "yaw": 0.97,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.44,
+              "position": [
+                -0.77,
+                0,
+                0.32
+              ],
+              "yaw": 1.75,
+              "pose": "backstep",
+              "ease": "linear",
+              "expression": "worried"
+            },
+            {
+              "at": 0.78,
+              "position": [
+                -0.98,
+                0,
+                0.52
+              ],
+              "yaw": 1.7,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.98,
+                0,
+                0.52
+              ],
+              "yaw": 1.7,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "shocked"
+            }
+          ]
+        },
+        {
+          "id": "teacher",
+          "character": "teacher",
+          "pose": "walk",
+          "expression": "smirk",
+          "from": {
+            "position": [
+              0.85,
+              0,
+              -3.6
+            ],
+            "yaw": 0.0
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.85,
+                0,
+                -3.6
+              ],
+              "yaw": 0.0,
+              "pose": "walk",
+              "ease": "linear",
+              "expression": "smirk"
+            },
+            {
+              "at": 0.69,
+              "position": [
+                0.85,
+                0,
+                -0.42
+              ],
+              "yaw": 0.0,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "smirk"
+            },
+            {
+              "at": 0.88,
+              "position": [
+                0.85,
+                0,
+                -0.42
+              ],
+              "yaw": -0.62,
+              "pose": "point",
+              "ease": "smooth",
+              "expression": "smirk"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.85,
+                0,
+                -0.42
+              ],
+              "yaw": -0.62,
+              "pose": "point",
+              "ease": "smooth",
+              "expression": "smirk"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "emptyboard",
+          "kind": "sign",
+          "position": [
+            0,
+            2.72,
+            -4
+          ],
+          "text": "LỚP HỌC 31",
+          "color": "#395c59",
+          "scale": 1.05
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.45
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "graduated",
+      "set": "studio",
+      "lighting": "suspense",
+      "narration": "“Cuối cùng em cũng nhớ ra. Lớp này đã tốt nghiệp từ 20 năm trước.” An nhìn xuống cuốn sổ. Cậu là người duy nhất vẫn còn ở lại.",
+      "camera": {
+        "from": {
+          "position": [
+            0.25,
+            3.04,
+            6.4
+          ],
+          "lookAt": [
+            0,
+            1.69,
+            -0.75
+          ],
+          "fov": 51
+        },
+        "to": {
+          "position": [
+            0.05,
+            2.7,
+            5.58
+          ],
+          "lookAt": [
+            0,
+            1.78,
+            -0.62
+          ],
+          "fov": 52
+        }
+      },
+      "actors": [
+        {
+          "id": "an",
+          "character": "an",
+          "pose": "gasp",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              -0.82,
+              0,
+              -0.04
+            ],
+            "yaw": 0.92
+          },
+          "held": "note",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.82,
+                0,
+                -0.04
+              ],
+              "yaw": 0.92,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.49,
+              "position": [
+                -0.82,
+                0,
+                -0.04
+              ],
+              "yaw": 0.55,
+              "pose": "phone-read",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.72,
+              "position": [
+                -0.82,
+                0,
+                -0.04
+              ],
+              "yaw": 0.22,
+              "pose": "phone-read",
+              "ease": "smooth",
+              "expression": "sad"
+            },
+            {
+              "at": 0.9,
+              "position": [
+                -0.82,
+                0,
+                -0.04
+              ],
+              "yaw": 0.1,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "sad"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.82,
+                0,
+                -0.04
+              ],
+              "yaw": 0.1,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "id": "teacher",
+          "character": "teacher",
+          "pose": "point",
+          "expression": "smirk",
+          "from": {
+            "position": [
+              0.86,
+              0,
+              -0.66
+            ],
+            "yaw": -0.46
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.86,
+                0,
+                -0.66
+              ],
+              "yaw": -0.46,
+              "pose": "point",
+              "ease": "smooth",
+              "expression": "smirk"
+            },
+            {
+              "at": 0.56,
+              "position": [
+                0.86,
+                0,
+                -0.66
+              ],
+              "yaw": -0.46,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "smirk"
+            },
+            {
+              "at": 0.85,
+              "position": [
+                0.86,
+                0,
+                -0.66
+              ],
+              "yaw": -0.12,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.86,
+                0,
+                -0.66
+              ],
+              "yaw": -0.12,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "graduation",
+          "kind": "sign",
+          "position": [
+            0,
+            2.72,
+            -2.35
+          ],
+          "text": "KỶ YẾU",
+          "textAfter": "20 NĂM TRƯỚC",
+          "color": "#6c4051",
+          "scale": 1.08,
+          "action": "pulse",
+          "changeAt": 0.56
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.62
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    }
+  ]
+}

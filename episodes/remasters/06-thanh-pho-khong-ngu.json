@@ -1,0 +1,2040 @@
+{
+  "title": "THÀNH PHỐ KHÔNG ĐƯỢC NGỦ",
+  "slug": "06-thanh-pho-khong-ngu-v6",
+  "music": "ky-bi-2",
+  "language": "vi",
+  "targetSeconds": 50,
+  "fps": 24,
+  "characters": {
+    "bao": {
+      "name": "Bảo",
+      "shirt": "#eda843",
+      "pants": "#234761",
+      "hair": "#392f35",
+      "skin": "#e4b18a",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 0.88
+    },
+    "staff": {
+      "name": "Nhân viên",
+      "shirt": "#38576e",
+      "pants": "#222e44",
+      "hair": "#392f35",
+      "skin": "#e4b18a",
+      "style": "uniform",
+      "accessory": "cap",
+      "scale": 1.04
+    },
+    "a": {
+      "name": "Người qua đường",
+      "shirt": "#ad5767",
+      "pants": "#4e5d6b",
+      "hair": "#392f35",
+      "skin": "#e4b18a",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.88
+    },
+    "b": {
+      "name": "Người qua đường",
+      "shirt": "#80a96a",
+      "pants": "#354c57",
+      "hair": "#392f35",
+      "skin": "#e4b18a",
+      "style": "shirt",
+      "accessory": "glasses",
+      "scale": 0.92
+    },
+    "mom": {
+      "name": "Mẹ",
+      "shirt": "#bd7485",
+      "pants": "#635468",
+      "hair": "#523641",
+      "skin": "#e4b18a",
+      "style": "coat",
+      "accessory": "none",
+      "scale": 0.9
+    },
+    "dad": {
+      "name": "Bố",
+      "shirt": "#5d86a7",
+      "pants": "#355369",
+      "hair": "#392f35",
+      "skin": "#e4b18a",
+      "style": "shirt",
+      "accessory": "glasses",
+      "scale": 0.98
+    }
+  },
+  "scenes": [
+    {
+      "id": "midnight-rule",
+      "set": "town",
+      "lighting": "sunset",
+      "narration": "Ở thành phố này, mỗi đêm đúng 12 giờ, tất cả mọi người phải nhắm mắt đúng một phút. Quy tắc ấy được nhắc đi nhắc lại khắp thành phố.",
+      "camera": {
+        "from": {
+          "position": [
+            0.15,
+            3.15,
+            6.7
+          ],
+          "lookAt": [
+            0,
+            2.85,
+            -0.75
+          ],
+          "fov": 57
+        },
+        "to": {
+          "position": [
+            0.1,
+            3,
+            9.05
+          ],
+          "lookAt": [
+            0,
+            1.98,
+            0.23
+          ],
+          "fov": 57
+        }
+      },
+      "actors": [
+        {
+          "id": "b",
+          "character": "bao",
+          "from": {
+            "position": [
+              0,
+              0,
+              0.95
+            ],
+            "yaw": -2.9
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0,
+                0,
+                0.95
+              ],
+              "yaw": -2.9,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.23,
+              "position": [
+                0,
+                0,
+                0.95
+              ],
+              "yaw": -2.9,
+              "pose": "point",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.67,
+              "position": [
+                0,
+                0,
+                0.95
+              ],
+              "yaw": 0.12,
+              "pose": "gasp",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                0,
+                0,
+                0.95
+              ],
+              "yaw": 0.12,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "p1",
+          "character": "a",
+          "from": {
+            "position": [
+              -2.06,
+              0,
+              -1.1
+            ],
+            "yaw": 0.25
+          },
+          "pose": "walk",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -2.06,
+                0,
+                -1.1
+              ],
+              "yaw": 0.25,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.37,
+              "position": [
+                -1.72,
+                0,
+                0.06
+              ],
+              "yaw": 0.25,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.67,
+              "position": [
+                -1.72,
+                0,
+                0.06
+              ],
+              "yaw": 0.25,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.72,
+                0,
+                0.06
+              ],
+              "yaw": 0.25,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "character": "b",
+          "from": {
+            "position": [
+              2.18,
+              0,
+              -1.0
+            ],
+            "yaw": -0.25
+          },
+          "pose": "walk",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                2.18,
+                0,
+                -1.0
+              ],
+              "yaw": -0.25,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.4,
+              "position": [
+                1.83,
+                0,
+                0.1
+              ],
+              "yaw": -0.25,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.67,
+              "position": [
+                1.83,
+                0,
+                0.1
+              ],
+              "yaw": -0.25,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.83,
+                0,
+                0.1
+              ],
+              "yaw": -0.25,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "rule",
+          "kind": "sign",
+          "position": [
+            0,
+            2.73,
+            -1.23
+          ],
+          "scale": 1.16,
+          "color": "#684557",
+          "text": "12:00 ĐÊM\nNHẮM MẮT 1 PHÚT"
+        },
+        {
+          "id": "clock",
+          "kind": "floor-display",
+          "position": [
+            0,
+            2.31,
+            -0.92
+          ],
+          "scale": 1.18,
+          "text": "11:59",
+          "textAfter": "12:00",
+          "changeAt": 0.67
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.67
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "watch",
+      "set": "bedroom",
+      "lighting": "night",
+      "narration": "Bảo tò mò nên quyết định thức nhìn. Cậu muốn biết điều gì khiến mọi người sợ đến mức luôn tuân theo.",
+      "camera": {
+        "from": {
+          "position": [
+            0.1,
+            2.55,
+            5.75
+          ],
+          "lookAt": [
+            -0.22,
+            1.65,
+            0.4
+          ],
+          "fov": 55
+        },
+        "to": {
+          "position": [
+            0.35,
+            2.5,
+            5.65
+          ],
+          "lookAt": [
+            -0.12,
+            1.69,
+            0.36
+          ],
+          "fov": 55
+        }
+      },
+      "actors": [
+        {
+          "id": "b",
+          "character": "bao",
+          "from": {
+            "position": [
+              -0.95,
+              0,
+              0.9
+            ],
+            "yaw": 0.35
+          },
+          "pose": "phone-read",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.95,
+                0,
+                0.9
+              ],
+              "yaw": 0.35,
+              "pose": "phone-read",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.22,
+              "position": [
+                -0.95,
+                0,
+                0.9
+              ],
+              "yaw": 0.35,
+              "pose": "phone-read",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.36,
+              "position": [
+                -0.95,
+                0,
+                0.9
+              ],
+              "yaw": 2.15,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.56,
+              "position": [
+                -0.95,
+                0,
+                0.9
+              ],
+              "yaw": 2.15,
+              "pose": "sneak",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.79,
+              "position": [
+                -0.55,
+                0,
+                0.65
+              ],
+              "yaw": 2.15,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.55,
+                0,
+                0.65
+              ],
+              "yaw": 1.6,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ],
+          "held": "phone"
+        }
+      ],
+      "props": [
+        {
+          "id": "clock",
+          "kind": "floor-display",
+          "position": [
+            0.58,
+            2.45,
+            -0.05
+          ],
+          "scale": 1.12,
+          "text": "11:59",
+          "textAfter": "12:00",
+          "changeAt": 0.54
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.54
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "screen": {
+        "kind": "phone",
+        "label": "ĐỒNG HỒ",
+        "text": "23:59 — 00:00",
+        "at": 0.15,
+        "until": 0.49
+      }
+    },
+    {
+      "id": "street-blackout",
+      "set": "town",
+      "lighting": "night",
+      "narration": "Đèn đường tắt. Những người đang đi bộ lập tức đứng bất động. Cả thành phố yên lặng như thể thời gian đã dừng lại.",
+      "camera": {
+        "from": {
+          "position": [
+            1.06,
+            3.2,
+            8.5
+          ],
+          "lookAt": [
+            0,
+            1.59,
+            0.55
+          ],
+          "fov": 57
+        },
+        "to": {
+          "position": [
+            0.55,
+            2.85,
+            8.0
+          ],
+          "lookAt": [
+            0,
+            1.58,
+            0.72
+          ],
+          "fov": 57
+        }
+      },
+      "actors": [
+        {
+          "id": "p1",
+          "character": "a",
+          "from": {
+            "position": [
+              -1.58,
+              0,
+              -0.85
+            ],
+            "yaw": 0.15
+          },
+          "pose": "walk",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -1.58,
+                0,
+                -0.85
+              ],
+              "yaw": 0.15,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.33,
+              "position": [
+                -1.41,
+                0,
+                0.32
+              ],
+              "yaw": 0.15,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.41,
+                0,
+                0.32
+              ],
+              "yaw": 0.15,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "character": "b",
+          "from": {
+            "position": [
+              1.53,
+              0,
+              -1.0
+            ],
+            "yaw": -0.18
+          },
+          "pose": "walk",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.53,
+                0,
+                -1.0
+              ],
+              "yaw": -0.18,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.33,
+              "position": [
+                1.32,
+                0,
+                0.31
+              ],
+              "yaw": -0.18,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.32,
+                0,
+                0.31
+              ],
+              "yaw": -0.18,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "character": "bao",
+          "from": {
+            "position": [
+              0.12,
+              0,
+              2.94
+            ],
+            "yaw": 3.141592653589793
+          },
+          "pose": "sneak",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.12,
+                0,
+                2.94
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "sneak",
+              "expression": "worried",
+              "ease": "linear"
+            },
+            {
+              "at": 0.26,
+              "position": [
+                0.12,
+                0,
+                2.28
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.34,
+              "position": [
+                0.12,
+                0,
+                2.28
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.55,
+              "position": [
+                0.12,
+                0,
+                2.28
+              ],
+              "yaw": 2.75,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.12,
+                0,
+                2.28
+              ],
+              "yaw": 2.7,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "lamp1",
+          "kind": "lamp",
+          "position": [
+            -2.45,
+            0,
+            -0.8
+          ],
+          "scale": 1
+        },
+        {
+          "id": "lamp2",
+          "kind": "lamp",
+          "position": [
+            2.4,
+            0,
+            -0.8
+          ],
+          "scale": 1
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.34
+        }
+      ],
+      "effect": "blackout",
+      "effectAt": 0.33,
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "staff-arrives",
+      "set": "town",
+      "lighting": "night",
+      "narration": "Một nhân viên mặc đồng phục xuất hiện. Trên tay hắn là một danh sách dài, ghi tên từng người.",
+      "camera": {
+        "from": {
+          "position": [
+            0.6,
+            2.8,
+            7.3
+          ],
+          "lookAt": [
+            0,
+            1.62,
+            -0.55
+          ],
+          "fov": 53
+        },
+        "to": {
+          "position": [
+            0.25,
+            2.52,
+            6.4
+          ],
+          "lookAt": [
+            0.12,
+            1.72,
+            -0.05
+          ],
+          "fov": 53
+        }
+      },
+      "actors": [
+        {
+          "id": "p1",
+          "character": "a",
+          "from": {
+            "position": [
+              -1.24,
+              0,
+              -0.33
+            ],
+            "yaw": 0.1
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -1.24,
+                0,
+                -0.33
+              ],
+              "yaw": 0.1,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.24,
+                0,
+                -0.33
+              ],
+              "yaw": 0.1,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "staff",
+          "character": "staff",
+          "from": {
+            "position": [
+              1.04,
+              0,
+              -3.9
+            ],
+            "yaw": 0
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.04,
+                0,
+                -3.9
+              ],
+              "yaw": 0,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.1,
+              "position": [
+                1.04,
+                0,
+                -3.9
+              ],
+              "yaw": 0,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.64,
+              "position": [
+                1.04,
+                0,
+                -0.35
+              ],
+              "yaw": 0,
+              "pose": "reach",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.81,
+              "position": [
+                1.04,
+                0,
+                -0.35
+              ],
+              "yaw": -0.5,
+              "pose": "reach",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.04,
+                0,
+                -0.35
+              ],
+              "yaw": -0.5,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            }
+          ],
+          "held": "note",
+          "visibleFrom": 0.1
+        }
+      ],
+      "props": [
+        {
+          "id": "lamp1",
+          "kind": "lamp",
+          "position": [
+            -2.6,
+            0,
+            -1.6
+          ],
+          "scale": 1
+        },
+        {
+          "id": "list",
+          "kind": "note",
+          "position": [
+            1.05,
+            2.5,
+            -0.58
+          ],
+          "scale": 0.76,
+          "color": "#435063",
+          "text": "DANH SÁCH",
+          "action": "appear",
+          "changeAt": 0.6
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.33
+        },
+        {
+          "kind": "footstep",
+          "at": 0.59
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "replacement",
+      "set": "town",
+      "lighting": "suspense",
+      "narration": "Hắn thay từng người bằng một bản sao giống hệt. Bảo thấy rõ có hai người giống nhau đứng cạnh nhau, rồi một người biến mất.",
+      "camera": {
+        "from": {
+          "position": [
+            0.22,
+            2.68,
+            8.25
+          ],
+          "lookAt": [
+            0.18,
+            1.76,
+            0.05
+          ],
+          "fov": 57
+        },
+        "to": {
+          "position": [
+            0.2,
+            2.6,
+            7.7
+          ],
+          "lookAt": [
+            0.18,
+            1.65,
+            0.15
+          ],
+          "fov": 57
+        }
+      },
+      "actors": [
+        {
+          "id": "staff",
+          "character": "staff",
+          "from": {
+            "position": [
+              1.88,
+              0,
+              -0.6
+            ],
+            "yaw": -0.92
+          },
+          "pose": "point",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.88,
+                0,
+                -0.6
+              ],
+              "yaw": -0.92,
+              "pose": "point",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.27,
+              "position": [
+                1.88,
+                0,
+                -0.6
+              ],
+              "yaw": -0.92,
+              "pose": "reach",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.43,
+              "position": [
+                1.88,
+                0,
+                -0.6
+              ],
+              "yaw": -1.45,
+              "pose": "point",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.65,
+              "position": [
+                1.88,
+                0,
+                -0.6
+              ],
+              "yaw": -1.25,
+              "pose": "guard",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.88,
+                0,
+                -0.6
+              ],
+              "yaw": -1.25,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            }
+          ],
+          "held": "note"
+        },
+        {
+          "id": "original",
+          "character": "a",
+          "from": {
+            "position": [
+              -1.37,
+              0,
+              0.16
+            ],
+            "yaw": 0.04
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -1.37,
+                0,
+                0.16
+              ],
+              "yaw": 0.04,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.36,
+              "position": [
+                -1.37,
+                0,
+                0.16
+              ],
+              "yaw": 0.04,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.37,
+                0,
+                0.16
+              ],
+              "yaw": 0.04,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            }
+          ],
+          "dissolveFrom": 0.49,
+          "visibleUntil": 0.68
+        },
+        {
+          "id": "copy",
+          "character": "a",
+          "from": {
+            "position": [
+              -0.02,
+              0,
+              0.16
+            ],
+            "yaw": 0.04
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.02,
+                0,
+                0.16
+              ],
+              "yaw": 0.04,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.6,
+              "position": [
+                -0.02,
+                0,
+                0.16
+              ],
+              "yaw": 0.04,
+              "pose": "idle",
+              "expression": "smirk",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.7,
+              "position": [
+                -0.02,
+                0,
+                0.16
+              ],
+              "yaw": 0,
+              "pose": "walk",
+              "expression": "smirk",
+              "ease": "linear"
+            },
+            {
+              "at": 0.93,
+              "position": [
+                -0.02,
+                0,
+                1.4
+              ],
+              "yaw": 0,
+              "pose": "idle",
+              "expression": "smirk",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.02,
+                0,
+                1.4
+              ],
+              "yaw": 0.02,
+              "pose": "idle",
+              "expression": "smirk",
+              "ease": "smooth"
+            }
+          ],
+          "visibleFrom": 0.37
+        }
+      ],
+      "props": [
+        {
+          "id": "replace",
+          "kind": "counter",
+          "position": [
+            -0.62,
+            2.76,
+            -0.5
+          ],
+          "scale": 0.89,
+          "color": "#634164",
+          "text": "BẢN GỐC",
+          "textAfter": "BẢN SAO",
+          "changeAt": 0.68
+        },
+        {
+          "id": "lamp1",
+          "kind": "lamp",
+          "position": [
+            -2.6,
+            0,
+            -1.4
+          ],
+          "scale": 1
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.42
+        },
+        {
+          "kind": "beep",
+          "at": 0.44
+        }
+      ],
+      "effect": "flash",
+      "effectAt": 0.42,
+      "look": "horror",
+      "rig": "articulated",
+      "screen": {
+        "kind": "cctv",
+        "label": "CAM 03  •  00:00",
+        "at": 0.1,
+        "until": 0.99,
+        "glitchAt": 0.42
+      }
+    },
+    {
+      "id": "check-list",
+      "set": "town",
+      "lighting": "suspense",
+      "narration": "Khi đến lượt Bảo, nhân viên kiểm tra danh sách rồi bỏ đi. Cậu tưởng mình đã may mắn thoát được.",
+      "camera": {
+        "from": {
+          "position": [
+            0.35,
+            2.8,
+            6.5
+          ],
+          "lookAt": [
+            0,
+            1.65,
+            0.1
+          ],
+          "fov": 53
+        },
+        "to": {
+          "position": [
+            -0.35,
+            2.6,
+            6.2
+          ],
+          "lookAt": [
+            -0.26,
+            1.65,
+            0.15
+          ],
+          "fov": 53
+        }
+      },
+      "actors": [
+        {
+          "id": "b",
+          "character": "bao",
+          "from": {
+            "position": [
+              -1.13,
+              0,
+              0.5
+            ],
+            "yaw": 1.4
+          },
+          "pose": "guard",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -1.13,
+                0,
+                0.5
+              ],
+              "yaw": 1.4,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.48,
+              "position": [
+                -1.13,
+                0,
+                0.5
+              ],
+              "yaw": 1.4,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.65,
+              "position": [
+                -1.13,
+                0,
+                0.5
+              ],
+              "yaw": 1.4,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.83,
+              "position": [
+                -1.13,
+                0,
+                0.5
+              ],
+              "yaw": 0.2,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.13,
+                0,
+                0.5
+              ],
+              "yaw": 0.2,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "staff",
+          "character": "staff",
+          "from": {
+            "position": [
+              1.05,
+              0,
+              -0.42
+            ],
+            "yaw": -1.15
+          },
+          "pose": "reach",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.05,
+                0,
+                -0.42
+              ],
+              "yaw": -1.15,
+              "pose": "reach",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.48,
+              "position": [
+                1.05,
+                0,
+                -0.42
+              ],
+              "yaw": -1.3,
+              "pose": "point",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.6,
+              "position": [
+                1.05,
+                0,
+                -0.42
+              ],
+              "yaw": -1.3,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.66,
+              "position": [
+                1.05,
+                0,
+                -0.42
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.95,
+              "position": [
+                1.05,
+                0,
+                -2.25
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.05,
+                0,
+                -2.25
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            }
+          ],
+          "held": "note"
+        }
+      ],
+      "props": [
+        {
+          "id": "list",
+          "kind": "sign",
+          "position": [
+            0,
+            3.12,
+            -0.4
+          ],
+          "scale": 0.8,
+          "color": "#4c5b72",
+          "text": "DANH SÁCH",
+          "textAfter": "BẢO: ✓",
+          "changeAt": 0.48
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.48
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "already-replaced",
+      "set": "town",
+      "lighting": "night",
+      "narration": "“Cái này hôm qua thay rồi.” Câu nói khiến Bảo đứng chết lặng.",
+      "camera": {
+        "from": {
+          "position": [
+            0.25,
+            2.52,
+            5.1
+          ],
+          "lookAt": [
+            0,
+            1.86,
+            0.35
+          ],
+          "fov": 54
+        },
+        "to": {
+          "position": [
+            0.1,
+            2.36,
+            4.8
+          ],
+          "lookAt": [
+            0,
+            1.82,
+            0.45
+          ],
+          "fov": 54
+        }
+      },
+      "actors": [
+        {
+          "id": "b",
+          "character": "bao",
+          "from": {
+            "position": [
+              0,
+              0,
+              0.42
+            ],
+            "yaw": 0.12
+          },
+          "pose": "guard",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0,
+                0,
+                0.42
+              ],
+              "yaw": 0.12,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.24,
+              "position": [
+                0,
+                0,
+                0.42
+              ],
+              "yaw": 0.12,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.61,
+              "position": [
+                0,
+                0,
+                0.42
+              ],
+              "yaw": 0.12,
+              "pose": "backstep",
+              "expression": "shocked",
+              "ease": "linear"
+            },
+            {
+              "at": 0.84,
+              "position": [
+                0,
+                0,
+                0.84
+              ],
+              "yaw": 0.12,
+              "pose": "kneel",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                0,
+                0,
+                0.84
+              ],
+              "yaw": 0.12,
+              "pose": "kneel",
+              "expression": "shocked",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "list",
+          "kind": "sign",
+          "position": [
+            0,
+            2.8,
+            -0.3
+          ],
+          "scale": 0.76,
+          "color": "#823f59",
+          "text": "ĐÃ THAY\nHÔM QUA"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.25
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "home",
+      "set": "house",
+      "lighting": "night",
+      "narration": "Bảo chạy về nhà, nhìn ảnh gia đình. Cậu hy vọng sẽ thấy một bằng chứng rằng mình vẫn là chính mình.",
+      "camera": {
+        "from": {
+          "position": [
+            1.5,
+            2.65,
+            9.8
+          ],
+          "lookAt": [
+            -0.92,
+            1.55,
+            4.05
+          ],
+          "fov": 57
+        },
+        "to": {
+          "position": [
+            0.8,
+            2.8,
+            6.9
+          ],
+          "lookAt": [
+            -0.9,
+            1.6,
+            0.55
+          ],
+          "fov": 57
+        }
+      },
+      "actors": [
+        {
+          "id": "b",
+          "character": "bao",
+          "from": {
+            "position": [
+              -0.92,
+              0.09,
+              6.12
+            ],
+            "yaw": 3.141592653589793
+          },
+          "pose": "run",
+          "expression": "shocked",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.92,
+                0.09,
+                6.12
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "run",
+              "expression": "shocked",
+              "ease": "linear"
+            },
+            {
+              "at": 0.12,
+              "position": [
+                -0.92,
+                0.09,
+                5.25
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "run",
+              "expression": "shocked",
+              "ease": "linear"
+            },
+            {
+              "at": 0.35,
+              "position": [
+                -0.92,
+                0.1,
+                2.0
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "run",
+              "expression": "shocked",
+              "ease": "linear"
+            },
+            {
+              "at": 0.47,
+              "position": [
+                -0.92,
+                0.1,
+                0.88
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "guard",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.65,
+              "position": [
+                -0.92,
+                0.1,
+                0.88
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "reach",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.68,
+              "position": [
+                -0.92,
+                0.1,
+                0.88
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "walk",
+              "expression": "worried",
+              "ease": "linear"
+            },
+            {
+              "at": 0.86,
+              "position": [
+                -0.92,
+                0.17,
+                -0.5
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.92,
+                0.17,
+                -0.5
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "scale": 1,
+          "color": "#82513f",
+          "action": "open",
+          "changeAt": 0.46
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.22
+        },
+        {
+          "kind": "door",
+          "at": 0.48
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "family-photo",
+      "set": "studio",
+      "lighting": "suspense",
+      "narration": "Trong tất cả các bức ảnh, khuôn mặt cậu đều bị thay bằng một khoảng trống. Không ai nhớ khuôn mặt thật của Bảo nữa.",
+      "camera": {
+        "from": {
+          "position": [
+            0.25,
+            2.95,
+            9.05
+          ],
+          "lookAt": [
+            0,
+            1.67,
+            0.1
+          ],
+          "fov": 57
+        },
+        "to": {
+          "position": [
+            0.2,
+            2.8,
+            8.65
+          ],
+          "lookAt": [
+            -0.12,
+            1.65,
+            0.15
+          ],
+          "fov": 57
+        }
+      },
+      "actors": [
+        {
+          "id": "m",
+          "character": "mom",
+          "from": {
+            "position": [
+              -1.09,
+              0,
+              -0.9
+            ],
+            "yaw": 0.05
+          },
+          "pose": "idle",
+          "expression": "happy",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -1.09,
+                0,
+                -0.9
+              ],
+              "yaw": 0.05,
+              "pose": "idle",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.09,
+                0,
+                -0.9
+              ],
+              "yaw": 0.05,
+              "pose": "idle",
+              "expression": "happy",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "character": "dad",
+          "from": {
+            "position": [
+              1.09,
+              0,
+              -0.9
+            ],
+            "yaw": -0.05
+          },
+          "pose": "idle",
+          "expression": "happy",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.09,
+                0,
+                -0.9
+              ],
+              "yaw": -0.05,
+              "pose": "idle",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.09,
+                0,
+                -0.9
+              ],
+              "yaw": -0.05,
+              "pose": "idle",
+              "expression": "happy",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "picture-b",
+          "character": "bao",
+          "from": {
+            "position": [
+              0,
+              0,
+              -0.9
+            ],
+            "yaw": 0
+          },
+          "pose": "wave",
+          "expression": "happy",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0,
+                0,
+                -0.9
+              ],
+              "yaw": 0,
+              "pose": "wave",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                0,
+                0,
+                -0.9
+              ],
+              "yaw": 0,
+              "pose": "wave",
+              "expression": "happy",
+              "ease": "smooth"
+            }
+          ],
+          "dissolveFrom": 0.27,
+          "visibleUntil": 0.53
+        },
+        {
+          "id": "real-b",
+          "character": "bao",
+          "from": {
+            "position": [
+              -1.23,
+              0,
+              2.16
+            ],
+            "yaw": 2.7
+          },
+          "pose": "guard",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -1.23,
+                0,
+                2.16
+              ],
+              "yaw": 2.7,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.37,
+              "position": [
+                -1.23,
+                0,
+                2.16
+              ],
+              "yaw": 2.7,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.62,
+              "position": [
+                -1.23,
+                0,
+                2.16
+              ],
+              "yaw": 2.7,
+              "pose": "backstep",
+              "expression": "shocked",
+              "ease": "linear"
+            },
+            {
+              "at": 0.82,
+              "position": [
+                -1.45,
+                0,
+                2.6
+              ],
+              "yaw": 2.7,
+              "pose": "kneel",
+              "expression": "sad",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.45,
+                0,
+                2.6
+              ],
+              "yaw": 2.7,
+              "pose": "kneel",
+              "expression": "sad",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "photo-title",
+          "kind": "sign",
+          "position": [
+            0,
+            2.6,
+            -1.65
+          ],
+          "scale": 1.05,
+          "color": "#4e5972",
+          "text": "ẢNH GIA ĐÌNH"
+        },
+        {
+          "id": "empty",
+          "kind": "note",
+          "position": [
+            0,
+            1.3,
+            -0.88
+          ],
+          "scale": 0.95,
+          "color": "#232f42",
+          "text": "—",
+          "action": "appear",
+          "changeAt": 0.54
+        },
+        {
+          "id": "bench",
+          "kind": "bench",
+          "position": [
+            0,
+            0,
+            -1.62
+          ],
+          "scale": 1.32,
+          "color": "#394454"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.38
+        },
+        {
+          "kind": "impact",
+          "at": 0.7
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    }
+  ]
+}

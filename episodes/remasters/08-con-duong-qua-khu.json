@@ -1,0 +1,2003 @@
+{
+  "title": "CON ĐƯỜNG QUAY VỀ QUÁ KHỨ",
+  "slug": "08-con-duong-qua-khu-v6",
+  "language": "vi",
+  "music": "ky-bi",
+  "targetSeconds": 50,
+  "fps": 24,
+  "characters": {
+    "tuan": {
+      "name": "Tuấn",
+      "skin": "#e9bb91",
+      "shirt": "#e6a244",
+      "pants": "#324c74",
+      "hair": "#392c35",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 1
+    },
+    "child": {
+      "name": "Tuấn lúc sáu tuổi",
+      "skin": "#e9bb91",
+      "shirt": "#e6a244",
+      "pants": "#324c74",
+      "hair": "#392c35",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 0.63
+    },
+    "dad": {
+      "name": "Bố",
+      "skin": "#e9bb91",
+      "shirt": "#507f8f",
+      "pants": "#49596c",
+      "hair": "#433633",
+      "style": "coat",
+      "accessory": "glasses",
+      "scale": 1.03
+    }
+  },
+  "scenes": [
+    {
+      "id": "road-rule",
+      "set": "forest",
+      "lighting": "sunset",
+      "narration": "Tuấn phát hiện một con đường mà cứ đi thêm 100 mét, thời gian lại lùi một năm. Những con số trên bảng đường giảm dần sau mỗi đoạn cậu đi.",
+      "camera": {
+        "from": {
+          "position": [
+            1.3,
+            2.8,
+            7.2
+          ],
+          "lookAt": [
+            0.1,
+            1.5,
+            0.2
+          ],
+          "fov": 53
+        },
+        "to": {
+          "position": [
+            0.55,
+            2.55,
+            6.7
+          ],
+          "lookAt": [
+            0.12,
+            1.48,
+            0.45
+          ],
+          "fov": 53
+        }
+      },
+      "actors": [
+        {
+          "id": "tuan",
+          "character": "tuan",
+          "from": {
+            "position": [
+              -0.7,
+              0,
+              -1.5
+            ],
+            "yaw": 0.08,
+            "scale": 1
+          },
+          "pose": "walk",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.7,
+                0,
+                -1.5
+              ],
+              "yaw": 0.08,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.48,
+              "position": [
+                -0.6,
+                0,
+                0.65
+              ],
+              "yaw": 0.08,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.56,
+              "position": [
+                -0.6,
+                0,
+                0.93
+              ],
+              "yaw": 0.08,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.64,
+              "position": [
+                -0.6,
+                0,
+                0.93
+              ],
+              "yaw": 1.55,
+              "pose": "point",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.82,
+              "position": [
+                -0.6,
+                0,
+                0.93
+              ],
+              "yaw": 1.55,
+              "pose": "gasp",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.6,
+                0,
+                0.93
+              ],
+              "yaw": 1.55,
+              "pose": "gasp",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "marker",
+          "kind": "sign",
+          "position": [
+            0.95,
+            0.55,
+            -0.32
+          ],
+          "text": "100 MÉT\nLÙI 1 NĂM",
+          "color": "#327b78",
+          "scale": 0.72
+        },
+        {
+          "id": "age",
+          "kind": "counter",
+          "position": [
+            0.95,
+            1.95,
+            -0.32
+          ],
+          "text": "2026",
+          "color": "#774a57",
+          "scale": 0.78,
+          "textAfter": "2025",
+          "action": "switch",
+          "changeAt": 0.56
+        },
+        {
+          "id": "lamp",
+          "kind": "lamp",
+          "position": [
+            2.1,
+            0,
+            -2.0
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.25
+        },
+        {
+          "kind": "beep",
+          "at": 0.56
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": []
+    },
+    {
+      "id": "resolve",
+      "set": "forest",
+      "lighting": "sunset",
+      "narration": "Cậu quyết định quay về ngày thơ ấu để sửa một sai lầm. Tuấn nghĩ chỉ cần quay đúng năm đó, mọi chuyện sẽ khác.",
+      "camera": {
+        "from": {
+          "position": [
+            0.6,
+            2.9,
+            7.3
+          ],
+          "lookAt": [
+            0,
+            1.52,
+            -0.5
+          ],
+          "fov": 53
+        },
+        "to": {
+          "position": [
+            0.35,
+            3.3,
+            7.9
+          ],
+          "lookAt": [
+            0,
+            1.4,
+            -1.45
+          ],
+          "fov": 51
+        }
+      },
+      "actors": [
+        {
+          "id": "tuan",
+          "character": "tuan",
+          "from": {
+            "position": [
+              -0.65,
+              0,
+              1.0
+            ],
+            "yaw": 0.74,
+            "scale": 1
+          },
+          "pose": "point",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.65,
+                0,
+                1.0
+              ],
+              "yaw": 0.74,
+              "pose": "point",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.22,
+              "position": [
+                -0.65,
+                0,
+                1
+              ],
+              "yaw": 0.74,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.28,
+              "position": [
+                -0.65,
+                0,
+                1
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.38,
+              "position": [
+                -0.65,
+                0,
+                1
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "run",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.51,
+              "position": [
+                -0.65,
+                0,
+                -0.15
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "run",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.79,
+              "position": [
+                -0.65,
+                0,
+                -4.35
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "run",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.91,
+              "position": [
+                -0.65,
+                0,
+                -5.7
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.65,
+                0,
+                -5.7
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "marker",
+          "kind": "sign",
+          "position": [
+            1.16,
+            0.6,
+            -1.2
+          ],
+          "text": "QUAY VỀ\nQUÁ KHỨ",
+          "color": "#327b78",
+          "scale": 0.7
+        },
+        {
+          "id": "age",
+          "kind": "counter",
+          "position": [
+            1.18,
+            1.85,
+            -1.18
+          ],
+          "text": "18 TUỔI",
+          "color": "#725680",
+          "scale": 0.78,
+          "textAfter": "6 TUỔI",
+          "changeAt": 0.78,
+          "action": "switch"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.4
+        },
+        {
+          "kind": "beep",
+          "at": 0.79
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": []
+    },
+    {
+      "id": "past-arrival",
+      "set": "town",
+      "lighting": "day",
+      "narration": "Đến năm mình sáu tuổi, cậu dừng lại. Mọi thứ quen thuộc đến kỳ lạ, như thể chưa có ngày nào trôi qua.",
+      "camera": {
+        "from": {
+          "position": [
+            0.5,
+            2.75,
+            7.0
+          ],
+          "lookAt": [
+            0.04,
+            1.45,
+            0.25
+          ],
+          "fov": 52
+        },
+        "to": {
+          "position": [
+            0.35,
+            2.5,
+            6.15
+          ],
+          "lookAt": [
+            0.03,
+            1.43,
+            0.5
+          ],
+          "fov": 51
+        }
+      },
+      "actors": [
+        {
+          "id": "tuan",
+          "character": "tuan",
+          "from": {
+            "position": [
+              -0.7,
+              0,
+              -0.6
+            ],
+            "yaw": 0.1,
+            "scale": 1
+          },
+          "pose": "walk",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.7,
+                0,
+                -0.6
+              ],
+              "yaw": 0.1,
+              "pose": "walk",
+              "expression": "worried",
+              "ease": "linear"
+            },
+            {
+              "at": 0.22,
+              "position": [
+                -0.62,
+                0,
+                0.48
+              ],
+              "yaw": 0.1,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.4,
+              "position": [
+                -0.62,
+                0,
+                0.48
+              ],
+              "yaw": 0.9,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.58,
+              "position": [
+                -0.62,
+                0,
+                0.48
+              ],
+              "yaw": -1.05,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.76,
+              "position": [
+                -0.62,
+                0,
+                0.48
+              ],
+              "yaw": 0.2,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.62,
+                0,
+                0.48
+              ],
+              "yaw": 0.2,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "marker",
+          "kind": "sign",
+          "position": [
+            0.92,
+            1.35,
+            -0.32
+          ],
+          "text": "6 TUỔI",
+          "color": "#327b78",
+          "scale": 0.65
+        },
+        {
+          "id": "bench",
+          "kind": "bench",
+          "position": [
+            -2.25,
+            0,
+            -1.8
+          ],
+          "color": "#617e91"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.12
+        }
+      ],
+      "effect": "flash",
+      "effectAt": 0.05,
+      "look": "horror",
+      "rig": "articulated",
+      "fx": []
+    },
+    {
+      "id": "father-and-son",
+      "set": "town",
+      "lighting": "day",
+      "narration": "Tuấn nhìn thấy cha đang dẫn một đứa trẻ giống hệt cậu đi học. Cậu muốn chạy đến ôm cha ngay lập tức.",
+      "camera": {
+        "from": {
+          "position": [
+            0.55,
+            3.45,
+            9.55
+          ],
+          "lookAt": [
+            -0.1,
+            1.5,
+            0.4
+          ],
+          "fov": 55
+        },
+        "to": {
+          "position": [
+            0.45,
+            3.2,
+            9.0
+          ],
+          "lookAt": [
+            -0.12,
+            1.48,
+            0.95
+          ],
+          "fov": 54
+        }
+      },
+      "actors": [
+        {
+          "id": "tuan",
+          "character": "tuan",
+          "from": {
+            "position": [
+              -1.12,
+              0.08,
+              2.25
+            ],
+            "yaw": 3.141592653589793,
+            "scale": 1
+          },
+          "pose": "idle",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -1.12,
+                0.08,
+                2.25
+              ],
+              "yaw": 3.141592653589793,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.28,
+              "position": [
+                -1.12,
+                0.08,
+                2.25
+              ],
+              "yaw": 2.78,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.6,
+              "position": [
+                -1.12,
+                0.08,
+                2.25
+              ],
+              "yaw": 2.1,
+              "pose": "reach",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.78,
+              "position": [
+                -1.12,
+                0.08,
+                2.25
+              ],
+              "yaw": 2.1,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.12,
+                0.08,
+                2.25
+              ],
+              "yaw": 2.1,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "father",
+          "character": "dad",
+          "from": {
+            "position": [
+              0.76,
+              0.08,
+              -2.0
+            ],
+            "yaw": 0.02,
+            "scale": 1
+          },
+          "pose": "walk",
+          "expression": "happy",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.76,
+                0.08,
+                -2.0
+              ],
+              "yaw": 0.02,
+              "pose": "walk",
+              "expression": "happy",
+              "ease": "linear"
+            },
+            {
+              "at": 0.79,
+              "position": [
+                0.8,
+                0.08,
+                1.02
+              ],
+              "yaw": 0.02,
+              "pose": "walk",
+              "expression": "happy",
+              "ease": "linear"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.8,
+                0.08,
+                1.55
+              ],
+              "yaw": 0.02,
+              "pose": "walk",
+              "expression": "happy",
+              "ease": "linear"
+            }
+          ]
+        },
+        {
+          "id": "child",
+          "character": "child",
+          "from": {
+            "position": [
+              -0.2,
+              0.08,
+              -1.95
+            ],
+            "yaw": 0.03,
+            "scale": 1
+          },
+          "pose": "walk",
+          "expression": "happy",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.2,
+                0.08,
+                -1.95
+              ],
+              "yaw": 0.03,
+              "pose": "walk",
+              "expression": "happy",
+              "ease": "linear"
+            },
+            {
+              "at": 0.79,
+              "position": [
+                -0.18,
+                0.08,
+                1.07
+              ],
+              "yaw": 0.03,
+              "pose": "walk",
+              "expression": "happy",
+              "ease": "linear"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.18,
+                0.08,
+                1.6
+              ],
+              "yaw": 0.03,
+              "pose": "walk",
+              "expression": "happy",
+              "ease": "linear"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "school",
+          "kind": "sign",
+          "position": [
+            0.7,
+            1.15,
+            -2.7
+          ],
+          "text": "TRƯỜNG HỌC",
+          "color": "#426b82",
+          "scale": 0.83
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.45
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": []
+    },
+    {
+      "id": "call-father",
+      "set": "town",
+      "lighting": "day",
+      "narration": "Cậu lại gần định gọi cha. Nhưng đứa trẻ bỗng quay sang nhìn thẳng vào Tuấn.",
+      "camera": {
+        "from": {
+          "position": [
+            0.15,
+            3.25,
+            8.4
+          ],
+          "lookAt": [
+            -0.04,
+            1.4,
+            1.65
+          ],
+          "fov": 54
+        },
+        "to": {
+          "position": [
+            0.1,
+            2.9,
+            7.4
+          ],
+          "lookAt": [
+            -0.16,
+            1.31,
+            1.7
+          ],
+          "fov": 52
+        }
+      },
+      "actors": [
+        {
+          "id": "tuan",
+          "character": "tuan",
+          "from": {
+            "position": [
+              -1.36,
+              0.08,
+              2.48
+            ],
+            "yaw": 1.68,
+            "scale": 1
+          },
+          "pose": "walk",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -1.36,
+                0.08,
+                2.48
+              ],
+              "yaw": 1.68,
+              "pose": "walk",
+              "expression": "worried",
+              "ease": "linear"
+            },
+            {
+              "at": 0.34,
+              "position": [
+                -0.47,
+                0.08,
+                2.26
+              ],
+              "yaw": 1.8,
+              "pose": "idle",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.47,
+              "position": [
+                -0.47,
+                0.08,
+                2.26
+              ],
+              "yaw": 1.8,
+              "pose": "wave",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.57,
+              "position": [
+                -0.47,
+                0.08,
+                2.26
+              ],
+              "yaw": 2.25,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.47,
+                0.08,
+                2.26
+              ],
+              "yaw": 2.25,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "father",
+          "character": "dad",
+          "from": {
+            "position": [
+              1.16,
+              0.08,
+              1.0
+            ],
+            "yaw": 0.02,
+            "scale": 1
+          },
+          "pose": "walk",
+          "expression": "neutral",
+          "visibleUntil": 0.87,
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.16,
+                0.08,
+                1.0
+              ],
+              "yaw": 0.02,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.57,
+              "position": [
+                1.85,
+                0.08,
+                2.25
+              ],
+              "yaw": 0.96,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.87,
+              "position": [
+                3.2,
+                0.08,
+                3.3
+              ],
+              "yaw": 0.96,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 1,
+              "position": [
+                3.75,
+                0.08,
+                3.72
+              ],
+              "yaw": 0.96,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            }
+          ]
+        },
+        {
+          "id": "child",
+          "character": "child",
+          "from": {
+            "position": [
+              0.38,
+              0.08,
+              1.16
+            ],
+            "yaw": 0.03,
+            "scale": 1
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.38,
+                0.08,
+                1.16
+              ],
+              "yaw": 0.03,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.3,
+              "position": [
+                0.38,
+                0.08,
+                1.16
+              ],
+              "yaw": 0.03,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.57,
+              "position": [
+                0.38,
+                0.08,
+                1.16
+              ],
+              "yaw": -0.98,
+              "pose": "point",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.82,
+              "position": [
+                0.38,
+                0.08,
+                1.16
+              ],
+              "yaw": -0.98,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.38,
+                0.08,
+                1.16
+              ],
+              "yaw": -0.98,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.3
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": []
+    },
+    {
+      "id": "warning",
+      "set": "town",
+      "lighting": "day",
+      "narration": "Đứa trẻ chạy đến, thì thầm: “Anh đừng quay về xa hơn nữa.” Giọng nó đầy lo lắng, như đã biết Tuấn sẽ tới.",
+      "camera": {
+        "from": {
+          "position": [
+            0.6,
+            2.85,
+            7.65
+          ],
+          "lookAt": [
+            0.24,
+            1.35,
+            0.8
+          ],
+          "fov": 52
+        },
+        "to": {
+          "position": [
+            0.05,
+            2.48,
+            6.65
+          ],
+          "lookAt": [
+            -0.12,
+            1.35,
+            1.12
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "tuan",
+          "character": "tuan",
+          "from": {
+            "position": [
+              -0.76,
+              0.08,
+              1.1
+            ],
+            "yaw": 1.2,
+            "scale": 1
+          },
+          "pose": "idle",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.76,
+                0.08,
+                1.1
+              ],
+              "yaw": 1.2,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.28,
+              "position": [
+                -0.76,
+                0.08,
+                1.1
+              ],
+              "yaw": 1.2,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.43,
+              "position": [
+                -0.76,
+                0.08,
+                1.1
+              ],
+              "yaw": 1.13,
+              "pose": "crouch",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.61,
+              "position": [
+                -0.76,
+                0.08,
+                1.1
+              ],
+              "yaw": 1.13,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.7,
+              "position": [
+                -0.76,
+                0.08,
+                1.1
+              ],
+              "yaw": 1.56,
+              "pose": "backstep",
+              "expression": "shocked",
+              "ease": "out"
+            },
+            {
+              "at": 0.84,
+              "position": [
+                -1.02,
+                0.08,
+                1.1
+              ],
+              "yaw": 1.17,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.02,
+                0.08,
+                1.1
+              ],
+              "yaw": 1.17,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "child",
+          "character": "child",
+          "from": {
+            "position": [
+              2.05,
+              0.08,
+              -0.3
+            ],
+            "yaw": -0.98,
+            "scale": 1
+          },
+          "pose": "guard",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                2.05,
+                0.08,
+                -0.3
+              ],
+              "yaw": -0.98,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.06,
+              "position": [
+                2.05,
+                0.08,
+                -0.3
+              ],
+              "yaw": -0.98,
+              "pose": "run",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.15,
+              "position": [
+                1.57,
+                0.08,
+                0.02
+              ],
+              "yaw": -0.98,
+              "pose": "run",
+              "expression": "worried",
+              "ease": "linear"
+            },
+            {
+              "at": 0.35,
+              "position": [
+                0.34,
+                0.08,
+                1.08
+              ],
+              "yaw": -0.86,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.43,
+              "position": [
+                0.34,
+                0.08,
+                1.08
+              ],
+              "yaw": -1.02,
+              "pose": "point",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.81,
+              "position": [
+                0.34,
+                0.08,
+                1.08
+              ],
+              "yaw": -1.02,
+              "pose": "reach",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.34,
+                0.08,
+                1.08
+              ],
+              "yaw": -1.02,
+              "pose": "idle",
+              "expression": "sad",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "bench",
+          "kind": "bench",
+          "position": [
+            0.8,
+            0,
+            -1.9
+          ],
+          "color": "#75899e"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.16
+        },
+        {
+          "kind": "impact",
+          "at": 0.61
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": []
+    },
+    {
+      "id": "why",
+      "set": "town",
+      "lighting": "sunset",
+      "narration": "Tuấn hỏi vì sao. Cậu không hiểu làm sao một đứa trẻ có thể biết được bí mật của con đường này.",
+      "camera": {
+        "from": {
+          "position": [
+            0.0,
+            2.6,
+            6.65
+          ],
+          "lookAt": [
+            -0.1,
+            1.32,
+            1.07
+          ],
+          "fov": 52
+        },
+        "to": {
+          "position": [
+            0.0,
+            2.35,
+            6.35
+          ],
+          "lookAt": [
+            -0.1,
+            1.3,
+            1.07
+          ],
+          "fov": 51
+        }
+      },
+      "actors": [
+        {
+          "id": "tuan",
+          "character": "tuan",
+          "from": {
+            "position": [
+              -0.72,
+              0.08,
+              1.07
+            ],
+            "yaw": 1.04,
+            "scale": 1
+          },
+          "pose": "crouch",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.72,
+                0.08,
+                1.07
+              ],
+              "yaw": 1.04,
+              "pose": "crouch",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.18,
+              "position": [
+                -0.72,
+                0.08,
+                1.07
+              ],
+              "yaw": 1.04,
+              "pose": "reach",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.6,
+              "position": [
+                -0.72,
+                0.08,
+                1.07
+              ],
+              "yaw": 1.04,
+              "pose": "point",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.85,
+              "position": [
+                -0.72,
+                0.08,
+                1.07
+              ],
+              "yaw": 1.04,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.72,
+                0.08,
+                1.07
+              ],
+              "yaw": 1.04,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "child",
+          "character": "child",
+          "from": {
+            "position": [
+              0.5,
+              0.08,
+              1.06
+            ],
+            "yaw": -0.95,
+            "scale": 1
+          },
+          "pose": "idle",
+          "expression": "sad",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.5,
+                0.08,
+                1.06
+              ],
+              "yaw": -0.95,
+              "pose": "idle",
+              "expression": "sad",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.32,
+              "position": [
+                0.5,
+                0.08,
+                1.06
+              ],
+              "yaw": -0.95,
+              "pose": "reach",
+              "expression": "sad",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.72,
+              "position": [
+                0.5,
+                0.08,
+                1.06
+              ],
+              "yaw": -0.95,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.5,
+                0.08,
+                1.06
+              ],
+              "yaw": -0.95,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": [],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": []
+    },
+    {
+      "id": "same-loop",
+      "set": "forest",
+      "lighting": "suspense",
+      "narration": "Nó đáp: “Em cũng từng như anh.” Tuấn nhìn đứa trẻ, rồi nhìn con đường sau lưng.",
+      "camera": {
+        "from": {
+          "position": [
+            0.55,
+            2.78,
+            7.3
+          ],
+          "lookAt": [
+            0,
+            1.6,
+            0.2
+          ],
+          "fov": 52
+        },
+        "to": {
+          "position": [
+            0.25,
+            2.52,
+            7.0
+          ],
+          "lookAt": [
+            0.03,
+            1.65,
+            -0.12
+          ],
+          "fov": 51
+        }
+      },
+      "actors": [
+        {
+          "id": "tuan",
+          "character": "tuan",
+          "from": {
+            "position": [
+              -0.85,
+              0,
+              0.9
+            ],
+            "yaw": 1.05,
+            "scale": 1
+          },
+          "pose": "idle",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.85,
+                0,
+                0.9
+              ],
+              "yaw": 1.05,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.26,
+              "position": [
+                -0.85,
+                0,
+                0.9
+              ],
+              "yaw": 1.05,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.48,
+              "position": [
+                -0.85,
+                0,
+                0.9
+              ],
+              "yaw": 1.05,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.62,
+              "position": [
+                -0.85,
+                0,
+                0.9
+              ],
+              "yaw": 2.5,
+              "pose": "point",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.82,
+              "position": [
+                -0.85,
+                0,
+                0.9
+              ],
+              "yaw": 2.5,
+              "pose": "idle",
+              "expression": "sad",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.85,
+                0,
+                0.9
+              ],
+              "yaw": 2.5,
+              "pose": "idle",
+              "expression": "sad",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "past",
+          "character": "child",
+          "from": {
+            "position": [
+              0.5,
+              0,
+              0.95
+            ],
+            "yaw": -1.05,
+            "scale": 1
+          },
+          "pose": "reach",
+          "expression": "sad",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.5,
+                0,
+                0.95
+              ],
+              "yaw": -1.05,
+              "pose": "reach",
+              "expression": "sad",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.25,
+              "position": [
+                0.5,
+                0,
+                0.95
+              ],
+              "yaw": -1.05,
+              "pose": "point",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.48,
+              "position": [
+                0.5,
+                0,
+                0.95
+              ],
+              "yaw": -2.5,
+              "pose": "point",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.72,
+              "position": [
+                0.5,
+                0,
+                0.95
+              ],
+              "yaw": -0.93,
+              "pose": "idle",
+              "expression": "sad",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.5,
+                0,
+                0.95
+              ],
+              "yaw": -0.93,
+              "pose": "idle",
+              "expression": "sad",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "marker",
+          "kind": "sign",
+          "position": [
+            0.08,
+            0.58,
+            -1.6
+          ],
+          "text": "VÒNG LẶP",
+          "color": "#327b78",
+          "scale": 0.75,
+          "action": "appear",
+          "changeAt": 0.48
+        },
+        {
+          "id": "age",
+          "kind": "counter",
+          "position": [
+            0.07,
+            1.65,
+            -1.58
+          ],
+          "text": "2026",
+          "color": "#725680",
+          "scale": 0.92,
+          "textAfter": "2008",
+          "changeAt": 0.48,
+          "action": "switch"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.48
+        }
+      ],
+      "effect": "flash",
+      "effectAt": 0.09,
+      "look": "horror",
+      "rig": "articulated",
+      "fx": []
+    },
+    {
+      "id": "loop-reveal",
+      "set": "forest",
+      "lighting": "night",
+      "narration": "“Nếu anh biến mất, em sẽ phải lớn lên để quay lại cứu anh.” Lúc ấy Tuấn mới hiểu. Hai người đều đang cố cứu chính mình.",
+      "camera": {
+        "from": {
+          "position": [
+            0.4,
+            2.7,
+            7.15
+          ],
+          "lookAt": [
+            -0.06,
+            1.52,
+            0.6
+          ],
+          "fov": 52
+        },
+        "to": {
+          "position": [
+            0.2,
+            2.55,
+            6.9
+          ],
+          "lookAt": [
+            -0.05,
+            1.45,
+            0.6
+          ],
+          "fov": 51
+        }
+      },
+      "actors": [
+        {
+          "id": "tuan",
+          "character": "tuan",
+          "from": {
+            "position": [
+              -0.75,
+              0,
+              0.72
+            ],
+            "yaw": 1.12,
+            "scale": 1
+          },
+          "pose": "idle",
+          "expression": "sad",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.75,
+                0,
+                0.72
+              ],
+              "yaw": 1.12,
+              "pose": "idle",
+              "expression": "sad",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.28,
+              "position": [
+                -0.75,
+                0,
+                0.72
+              ],
+              "yaw": 1.12,
+              "pose": "reach",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.55,
+              "position": [
+                -0.75,
+                0,
+                0.72
+              ],
+              "yaw": 1.12,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.7,
+              "position": [
+                -0.75,
+                0,
+                0.72
+              ],
+              "yaw": 1.12,
+              "pose": "kneel",
+              "expression": "sad",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.75,
+                0,
+                0.72
+              ],
+              "yaw": 1.12,
+              "pose": "kneel",
+              "expression": "sad",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "past",
+          "character": "child",
+          "from": {
+            "position": [
+              0.53,
+              0,
+              0.8
+            ],
+            "yaw": -1.05,
+            "scale": 1
+          },
+          "pose": "point",
+          "expression": "sad",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.53,
+                0,
+                0.8
+              ],
+              "yaw": -1.05,
+              "pose": "point",
+              "expression": "sad",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.17,
+              "position": [
+                0.53,
+                0,
+                0.8
+              ],
+              "yaw": -1.05,
+              "pose": "reach",
+              "expression": "sad",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.47,
+              "position": [
+                0.53,
+                0,
+                0.8
+              ],
+              "yaw": -1.05,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.7,
+              "position": [
+                0.53,
+                0,
+                0.8
+              ],
+              "yaw": -1.05,
+              "pose": "reach",
+              "expression": "sad",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.53,
+                0,
+                0.8
+              ],
+              "yaw": -1.05,
+              "pose": "idle",
+              "expression": "sad",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "marker",
+          "kind": "sign",
+          "position": [
+            0.12,
+            2.55,
+            -1.8
+          ],
+          "text": "QUAY LẠI\nCỨU CHÍNH MÌNH",
+          "color": "#327b78",
+          "scale": 0.85,
+          "action": "appear",
+          "changeAt": 0.64
+        },
+        {
+          "id": "age",
+          "kind": "counter",
+          "position": [
+            0.14,
+            0.6,
+            -1.78
+          ],
+          "text": "6 TUỔI",
+          "color": "#725680",
+          "scale": 0.83,
+          "textAfter": "24 TUỔI",
+          "changeAt": 0.64,
+          "action": "switch"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.42
+        },
+        {
+          "kind": "impact",
+          "at": 0.67
+        }
+      ],
+      "effect": "blackout",
+      "effectAt": 0.95,
+      "look": "horror",
+      "rig": "articulated",
+      "fx": []
+    }
+  ]
+}

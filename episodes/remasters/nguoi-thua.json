@@ -1,0 +1,2591 @@
+{
+  "title": "NGƯỜI THỪA TRONG NHÀ",
+  "slug": "nguoi-thua-v6",
+  "language": "vi",
+  "music": "ky-bi",
+  "targetSeconds": 45,
+  "fps": 30,
+  "characters": {
+    "nam": {
+      "name": "Nam",
+      "skin": "#edbd90",
+      "shirt": "#eeb549",
+      "pants": "#29486e",
+      "hair": "#302937",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 0.86
+    },
+    "mom": {
+      "name": "Mẹ",
+      "skin": "#e5b18d",
+      "shirt": "#bd5767",
+      "pants": "#4c5778",
+      "hair": "#52364b",
+      "style": "coat",
+      "accessory": "glasses",
+      "scale": 0.92
+    },
+    "cop1": {
+      "name": "Công an 1",
+      "skin": "#e1ae81",
+      "shirt": "#456fa2",
+      "pants": "#294358",
+      "hair": "#342f36",
+      "style": "uniform",
+      "accessory": "cap",
+      "scale": 1.02
+    },
+    "cop2": {
+      "name": "Công an 2",
+      "skin": "#c99978",
+      "shirt": "#416a91",
+      "pants": "#31445f",
+      "hair": "#42313a",
+      "style": "uniform",
+      "accessory": "cap",
+      "scale": 1.04
+    }
+  },
+  "scenes": [
+    {
+      "id": "rule",
+      "set": "house",
+      "lighting": "day",
+      "narration": "Ở thị trấn này, mỗi cánh cửa có một chiếc đồng hồ, đếm chính xác số người đang ở trong nhà.",
+      "captions": [
+        "Ở thị trấn này,",
+        "mỗi cánh cửa có",
+        "một chiếc đồng hồ,",
+        "đếm chính xác",
+        "số người đang ở trong nhà."
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            -1.0,
+            3.12,
+            3.2
+          ],
+          "lookAt": [
+            -0.97,
+            2.87,
+            0.25
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.3,
+            3.4,
+            7.3
+          ],
+          "lookAt": [
+            0.03,
+            1.87,
+            0.15
+          ],
+          "fov": 56
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.98,
+              0.19,
+              -0.35
+            ],
+            "yaw": 0.08
+          },
+          "pose": "idle",
+          "expression": "happy",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.98,
+                0.19,
+                -0.35
+              ],
+              "yaw": 0.08,
+              "pose": "idle",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.44,
+              "position": [
+                -0.98,
+                0.19,
+                -0.35
+              ],
+              "yaw": 0.08,
+              "pose": "wave",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.8,
+              "position": [
+                -0.98,
+                0.19,
+                -0.32
+              ],
+              "yaw": 0.7,
+              "pose": "idle",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.98,
+                0.19,
+                -0.32
+              ],
+              "yaw": 0.7,
+              "pose": "idle",
+              "expression": "happy",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              1.35,
+              0.19,
+              -0.73
+            ],
+            "yaw": -0.15
+          },
+          "pose": "idle",
+          "expression": "happy",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.35,
+                0.19,
+                -0.73
+              ],
+              "yaw": -0.15,
+              "pose": "idle",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.52,
+              "position": [
+                1.35,
+                0.19,
+                -0.73
+              ],
+              "yaw": -0.15,
+              "pose": "wave",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.35,
+                0.19,
+                -0.73
+              ],
+              "yaw": -0.15,
+              "pose": "wave",
+              "expression": "happy",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "opened",
+          "changeAt": 0
+        },
+        {
+          "id": "counter",
+          "kind": "floor-display",
+          "position": [
+            -0.97,
+            2.94,
+            0.33
+          ],
+          "scale": 1.4,
+          "text": "2",
+          "changeAt": 0.5,
+          "color": "#272b32"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.33
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "three",
+      "set": "house",
+      "lighting": "day",
+      "narration": "Nhà tôi chỉ có hai mẹ con. Nhưng sáng nay, đồng hồ trước cửa bỗng nhảy lên số ba!",
+      "captions": [
+        "Nhà tôi chỉ có",
+        "hai mẹ con.",
+        "Nhưng sáng nay,",
+        "đồng hồ trước cửa",
+        "bỗng nhảy lên số ba!"
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            0.0,
+            3.02,
+            6.85
+          ],
+          "lookAt": [
+            -0.7,
+            1.9,
+            0.12
+          ],
+          "fov": 54
+        },
+        "to": {
+          "position": [
+            -0.1,
+            2.95,
+            6.2
+          ],
+          "lookAt": [
+            -0.55,
+            2.0,
+            0.2
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.97,
+              0.18,
+              -0.08
+            ],
+            "yaw": 0.1
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.97,
+                0.18,
+                -0.08
+              ],
+              "yaw": 0.1,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.28,
+              "position": [
+                -0.97,
+                0.18,
+                -0.08
+              ],
+              "yaw": 0.1,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.4,
+              "position": [
+                -0.97,
+                0.18,
+                -0.08
+              ],
+              "yaw": 3.05,
+              "pose": "point",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.49,
+              "position": [
+                -0.97,
+                0.18,
+                -0.08
+              ],
+              "yaw": 3.05,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.55,
+              "position": [
+                -0.97,
+                0.18,
+                -0.08
+              ],
+              "yaw": 3.05,
+              "pose": "backstep",
+              "expression": "shocked",
+              "ease": "out"
+            },
+            {
+              "at": 0.74,
+              "position": [
+                -0.97,
+                0.1,
+                0.82
+              ],
+              "yaw": 3.05,
+              "pose": "guard",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.97,
+                0.1,
+                0.82
+              ],
+              "yaw": 1.0,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              0.55,
+              0.1,
+              0.24
+            ],
+            "yaw": -0.75
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.55,
+                0.1,
+                0.24
+              ],
+              "yaw": -0.75,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.46,
+              "position": [
+                0.55,
+                0.1,
+                0.24
+              ],
+              "yaw": -0.75,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.58,
+              "position": [
+                0.55,
+                0.1,
+                0.24
+              ],
+              "yaw": -2.15,
+              "pose": "point",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.84,
+              "position": [
+                0.55,
+                0.1,
+                0.24
+              ],
+              "yaw": -0.8,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.55,
+                0.1,
+                0.24
+              ],
+              "yaw": -0.8,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "opened",
+          "changeAt": 0
+        },
+        {
+          "id": "counter",
+          "kind": "floor-display",
+          "position": [
+            -0.97,
+            2.94,
+            0.33
+          ],
+          "scale": 1.4,
+          "text": "2",
+          "changeAt": 0.48,
+          "color": "#272b32",
+          "textAfter": "3"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.48
+        }
+      ],
+      "voiceSeedOffsets": [
+        0,
+        5
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "search",
+      "set": "bedroom",
+      "lighting": "day",
+      "narration": "Tôi mở tủ, soi dưới giường, lục cả phòng. Không có ai. Mẹ bảo chắc đồng hồ bị hỏng.",
+      "captions": [
+        "Tôi mở tủ,",
+        "soi dưới giường,",
+        "lục cả phòng.",
+        "Không có ai.",
+        "Mẹ bảo chắc",
+        "đồng hồ bị hỏng."
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            0.2,
+            2.72,
+            6.65
+          ],
+          "lookAt": [
+            -0.7,
+            1.42,
+            -0.32
+          ],
+          "fov": 54
+        },
+        "to": {
+          "position": [
+            0.45,
+            2.6,
+            5.75
+          ],
+          "lookAt": [
+            0.43,
+            1.24,
+            -0.5
+          ],
+          "fov": 54
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              -1.5,
+              0,
+              0.38
+            ],
+            "yaw": -2.55
+          },
+          "pose": "reach",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -1.5,
+                0,
+                0.38
+              ],
+              "yaw": -2.55,
+              "pose": "reach",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.21,
+              "position": [
+                -1.5,
+                0,
+                0.38
+              ],
+              "yaw": -2.55,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.27,
+              "position": [
+                -1.5,
+                0,
+                0.38
+              ],
+              "yaw": 1.51,
+              "pose": "walk",
+              "expression": "worried",
+              "ease": "linear"
+            },
+            {
+              "at": 0.49,
+              "position": [
+                0.72,
+                0,
+                0.41
+              ],
+              "yaw": 1.51,
+              "pose": "crouch",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.65,
+              "position": [
+                0.72,
+                0,
+                0.41
+              ],
+              "yaw": 1.95,
+              "pose": "crouch",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.79,
+              "position": [
+                0.72,
+                0,
+                0.41
+              ],
+              "yaw": -1.2,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.72,
+                0,
+                0.41
+              ],
+              "yaw": -1.2,
+              "pose": "gasp",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              -0.06,
+              0,
+              -1.3
+            ],
+            "yaw": 0.1
+          },
+          "pose": "guard",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.06,
+                0,
+                -1.3
+              ],
+              "yaw": 0.1,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.64,
+              "position": [
+                -0.06,
+                0,
+                -1.3
+              ],
+              "yaw": 0.1,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.79,
+              "position": [
+                -0.06,
+                0,
+                -1.3
+              ],
+              "yaw": 0.65,
+              "pose": "point",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.06,
+                0,
+                -1.3
+              ],
+              "yaw": 0.65,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "closet",
+          "kind": "closet",
+          "position": [
+            -2.2,
+            0,
+            -0.64
+          ],
+          "color": "#996e4c",
+          "action": "open",
+          "changeAt": 0.12
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "door",
+          "at": 0.2
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "mom-leaves",
+      "set": "house",
+      "lighting": "day",
+      "narration": "Mẹ vừa đi làm, con số lập tức tụt xuống hai. Nó đâu có hỏng!",
+      "captions": [
+        "Mẹ vừa đi làm,",
+        "con số lập tức",
+        "tụt xuống hai.",
+        "Nó đâu có hỏng!"
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            1.0,
+            3.65,
+            8.5
+          ],
+          "lookAt": [
+            -0.75,
+            1.72,
+            1.0
+          ],
+          "fov": 52
+        },
+        "to": {
+          "position": [
+            0.6,
+            3.1,
+            6.65
+          ],
+          "lookAt": [
+            -0.9,
+            2.05,
+            0.2
+          ],
+          "fov": 52
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.99,
+              0.19,
+              -0.39
+            ],
+            "yaw": 0.1
+          },
+          "pose": "wave",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.99,
+                0.19,
+                -0.39
+              ],
+              "yaw": 0.1,
+              "pose": "wave",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.36,
+              "position": [
+                -0.99,
+                0.19,
+                -0.39
+              ],
+              "yaw": 3.0,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.47,
+              "position": [
+                -0.99,
+                0.19,
+                -0.39
+              ],
+              "yaw": 3.0,
+              "pose": "point",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.61,
+              "position": [
+                -0.99,
+                0.19,
+                -0.39
+              ],
+              "yaw": 0,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.9,
+              "position": [
+                -0.99,
+                0.19,
+                -0.39
+              ],
+              "yaw": 0.2,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.99,
+                0.19,
+                -0.39
+              ],
+              "yaw": 0.2,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              -1.05,
+              0.17,
+              0.31
+            ],
+            "yaw": 0
+          },
+          "pose": "walk",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -1.05,
+                0.17,
+                0.31
+              ],
+              "yaw": 0,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.23,
+              "position": [
+                -1.02,
+                0.1,
+                1.46
+              ],
+              "yaw": 0,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.55,
+              "position": [
+                -0.97,
+                0.1,
+                2.42
+              ],
+              "yaw": 0,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.85,
+              "position": [
+                -0.97,
+                0.1,
+                4.15
+              ],
+              "yaw": 0,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.97,
+                0.1,
+                5.3
+              ],
+              "yaw": 0,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            }
+          ],
+          "visibleUntil": 0.86
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "opened",
+          "changeAt": 0
+        },
+        {
+          "id": "counter",
+          "kind": "floor-display",
+          "position": [
+            -0.97,
+            2.94,
+            0.33
+          ],
+          "scale": 1.4,
+          "text": "3",
+          "changeAt": 0.35,
+          "color": "#272b32",
+          "textAfter": "2"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.35
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "one-left",
+      "set": "house",
+      "lighting": "day",
+      "narration": "Tôi chạy ra khỏi nhà. Đồng hồ chỉ còn số một. Vậy ai đang ở bên trong?",
+      "captions": [
+        "Tôi chạy ra khỏi nhà.",
+        "Đồng hồ chỉ còn",
+        "số một.",
+        "Vậy ai đang",
+        "ở bên trong?"
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            2.15,
+            3.55,
+            8.65
+          ],
+          "lookAt": [
+            -0.85,
+            1.65,
+            1.1
+          ],
+          "fov": 53
+        },
+        "to": {
+          "position": [
+            1.2,
+            3.25,
+            7.65
+          ],
+          "lookAt": [
+            -0.85,
+            1.62,
+            1.38
+          ],
+          "fov": 57
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.97,
+              0.19,
+              -1.1
+            ],
+            "yaw": 0.0
+          },
+          "pose": "run",
+          "expression": "shocked",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.97,
+                0.19,
+                -1.1
+              ],
+              "yaw": 0.0,
+              "pose": "run",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.12,
+              "position": [
+                -0.97,
+                0.19,
+                -0.02
+              ],
+              "yaw": 0,
+              "pose": "run",
+              "expression": "shocked",
+              "ease": "linear"
+            },
+            {
+              "at": 0.32,
+              "position": [
+                -0.85,
+                0.1,
+                3.18
+              ],
+              "yaw": 0.04,
+              "pose": "run",
+              "expression": "shocked",
+              "ease": "linear"
+            },
+            {
+              "at": 0.38,
+              "position": [
+                -0.8,
+                0.1,
+                3.64
+              ],
+              "yaw": 0.12,
+              "pose": "idle",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.49,
+              "position": [
+                -0.8,
+                0.1,
+                3.64
+              ],
+              "yaw": 3.02,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.61,
+              "position": [
+                -0.8,
+                0.1,
+                3.64
+              ],
+              "yaw": 3.02,
+              "pose": "point",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.83,
+              "position": [
+                -0.8,
+                0.1,
+                3.64
+              ],
+              "yaw": 3.02,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.8,
+                0.1,
+                3.64
+              ],
+              "yaw": 3.02,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "close",
+          "changeAt": 0.52
+        },
+        {
+          "id": "counter",
+          "kind": "floor-display",
+          "position": [
+            -0.97,
+            2.94,
+            0.33
+          ],
+          "scale": 1.4,
+          "text": "2",
+          "changeAt": 0.5,
+          "color": "#272b32",
+          "textAfter": "1"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.17
+        },
+        {
+          "kind": "beep",
+          "at": 0.5
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "police",
+      "set": "house",
+      "lighting": "sunset",
+      "narration": "Tôi gọi hai chú công an. Ba người vừa bước vào, đồng hồ nhảy từ một lên bốn.",
+      "captions": [
+        "Tôi gọi hai chú công an.",
+        "Ba người vừa bước vào,",
+        "đồng hồ nhảy",
+        "từ một lên bốn."
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            0.75,
+            3.5,
+            9.35
+          ],
+          "lookAt": [
+            -0.85,
+            1.75,
+            1.65
+          ],
+          "fov": 50
+        },
+        "to": {
+          "position": [
+            -0.08,
+            3.45,
+            7.55
+          ],
+          "lookAt": [
+            -0.87,
+            1.87,
+            0.45
+          ],
+          "fov": 52
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.98,
+              0.1,
+              2.1
+            ],
+            "yaw": 0
+          },
+          "pose": "phone-ear",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.98,
+                0.1,
+                2.1
+              ],
+              "yaw": 0,
+              "pose": "phone-ear",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.23,
+              "position": [
+                -0.98,
+                0.1,
+                2.1
+              ],
+              "yaw": 2.98,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.31,
+              "position": [
+                -0.98,
+                0.1,
+                2.1
+              ],
+              "yaw": 3.14,
+              "pose": "walk",
+              "expression": "worried",
+              "ease": "linear"
+            },
+            {
+              "at": 0.56,
+              "position": [
+                -0.98,
+                0.19,
+                -0.55
+              ],
+              "yaw": 3.14,
+              "pose": "walk",
+              "expression": "worried",
+              "ease": "linear"
+            },
+            {
+              "at": 0.66,
+              "position": [
+                -0.98,
+                0.19,
+                -1.6
+              ],
+              "yaw": 3.14,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.98,
+                0.19,
+                -1.6
+              ],
+              "yaw": 3.14,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ],
+          "held": "phone"
+        },
+        {
+          "id": "g1",
+          "character": "cop1",
+          "from": {
+            "position": [
+              -0.95,
+              0.1,
+              4.0
+            ],
+            "yaw": 3.14
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.95,
+                0.1,
+                4.0
+              ],
+              "yaw": 3.14,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.18,
+              "position": [
+                -0.95,
+                0.1,
+                4.0
+              ],
+              "yaw": 3.14,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.43,
+              "position": [
+                -0.95,
+                0.1,
+                1.5
+              ],
+              "yaw": 3.14,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.63,
+              "position": [
+                -0.95,
+                0.18,
+                0.05
+              ],
+              "yaw": 3.14,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.81,
+              "position": [
+                -0.95,
+                0.19,
+                -1.1
+              ],
+              "yaw": 3.14,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.92,
+              "position": [
+                -1.25,
+                0.19,
+                -1.65
+              ],
+              "yaw": -2.1,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.25,
+                0.19,
+                -1.65
+              ],
+              "yaw": -2.1,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "g2",
+          "character": "cop2",
+          "from": {
+            "position": [
+              0.9,
+              0.1,
+              4.0
+            ],
+            "yaw": -2.65
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.9,
+                0.1,
+                4.0
+              ],
+              "yaw": -2.65,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.27,
+              "position": [
+                0.9,
+                0.1,
+                4.0
+              ],
+              "yaw": -2.65,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.46,
+              "position": [
+                -0.95,
+                0.1,
+                2.65
+              ],
+              "yaw": 3.14,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.68,
+              "position": [
+                -0.95,
+                0.1,
+                1.1
+              ],
+              "yaw": 3.14,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.82,
+              "position": [
+                -0.95,
+                0.19,
+                -0.18
+              ],
+              "yaw": 3.14,
+              "pose": "walk",
+              "expression": "neutral",
+              "ease": "linear"
+            },
+            {
+              "at": 0.96,
+              "position": [
+                -0.95,
+                0.19,
+                -0.85
+              ],
+              "yaw": 3.14,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.95,
+                0.19,
+                -0.85
+              ],
+              "yaw": 3.14,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "opened",
+          "changeAt": 0.46
+        },
+        {
+          "id": "counter",
+          "kind": "floor-display",
+          "position": [
+            -0.97,
+            2.94,
+            0.33
+          ],
+          "scale": 1.4,
+          "text": "1",
+          "changeAt": 0.82,
+          "color": "#272b32",
+          "textAfter": "4"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.25
+        },
+        {
+          "kind": "beep",
+          "at": 0.82
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "empty",
+      "set": "bedroom",
+      "lighting": "suspense",
+      "narration": "Họ kiểm tra từng phòng. Đến tối, vẫn chẳng tìm được người thứ tư.",
+      "captions": [
+        "Họ kiểm tra từng phòng.",
+        "Đến tối,",
+        "vẫn chẳng tìm được",
+        "người thứ tư."
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            -1.0,
+            2.7,
+            6.75
+          ],
+          "lookAt": [
+            0,
+            1.38,
+            -0.45
+          ],
+          "fov": 57
+        },
+        "to": {
+          "position": [
+            -0.15,
+            2.4,
+            6.0
+          ],
+          "lookAt": [
+            0.3,
+            1.42,
+            -0.25
+          ],
+          "fov": 55
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              0.2,
+              0,
+              1.25
+            ],
+            "yaw": 0.12
+          },
+          "pose": "guard",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.2,
+                0,
+                1.25
+              ],
+              "yaw": 0.12,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.5,
+              "position": [
+                0.2,
+                0,
+                1.25
+              ],
+              "yaw": -0.85,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.7,
+              "position": [
+                0.2,
+                0,
+                1.25
+              ],
+              "yaw": 0.08,
+              "pose": "gasp",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.2,
+                0,
+                1.25
+              ],
+              "yaw": 0.08,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "g1",
+          "character": "cop1",
+          "from": {
+            "position": [
+              -1.5,
+              0,
+              0.28
+            ],
+            "yaw": -2.5
+          },
+          "pose": "reach",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -1.5,
+                0,
+                0.28
+              ],
+              "yaw": -2.5,
+              "pose": "reach",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.45,
+              "position": [
+                -1.5,
+                0,
+                0.28
+              ],
+              "yaw": -2.5,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.64,
+              "position": [
+                -1.5,
+                0,
+                0.28
+              ],
+              "yaw": 1.55,
+              "pose": "reach",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.5,
+                0,
+                0.28
+              ],
+              "yaw": 1.55,
+              "pose": "reach",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ],
+          "held": "flashlight"
+        },
+        {
+          "id": "g2",
+          "character": "cop2",
+          "from": {
+            "position": [
+              1.15,
+              0,
+              0.55
+            ],
+            "yaw": 2.35
+          },
+          "pose": "crouch",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.15,
+                0,
+                0.55
+              ],
+              "yaw": 2.35,
+              "pose": "crouch",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.38,
+              "position": [
+                1.15,
+                0,
+                0.55
+              ],
+              "yaw": 2.35,
+              "pose": "crouch",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.53,
+              "position": [
+                1.15,
+                0,
+                0.55
+              ],
+              "yaw": -0.42,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.68,
+              "position": [
+                1.15,
+                0,
+                0.55
+              ],
+              "yaw": -1.2,
+              "pose": "reach",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.15,
+                0,
+                0.55
+              ],
+              "yaw": -1.2,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ],
+          "held": "flashlight"
+        }
+      ],
+      "props": [
+        {
+          "id": "closet",
+          "kind": "closet",
+          "position": [
+            -2.2,
+            0,
+            -0.65
+          ],
+          "color": "#996e4c",
+          "action": "opened",
+          "changeAt": 0
+        }
+      ],
+      "sfx": [],
+      "voiceSeedOffsets": [
+        25,
+        0
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "window",
+      "set": "house",
+      "lighting": "night",
+      "narration": "Đêm ấy, tôi đứng ngoài cửa sổ. Một người đang ngồi trên giường tôi. Nó ngẩng mặt lên, giống hệt tôi!",
+      "captions": [
+        "Đêm ấy,",
+        "tôi đứng ngoài cửa sổ.",
+        "Một người đang ngồi",
+        "trên giường tôi.",
+        "Nó ngẩng mặt lên,",
+        "giống hệt tôi!"
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            2.6,
+            3.1,
+            4.8
+          ],
+          "lookAt": [
+            1.14,
+            1.92,
+            -0.24
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            2.1,
+            2.85,
+            3.6
+          ],
+          "lookAt": [
+            1.5,
+            1.98,
+            -1.25
+          ],
+          "fov": 46
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              0.55,
+              0.1,
+              1.2
+            ],
+            "yaw": 2.5
+          },
+          "pose": "idle",
+          "expression": "worried",
+          "poseAfter": "gasp",
+          "expressionAfter": "shocked",
+          "changeAt": 0.53
+        },
+        {
+          "id": "other",
+          "character": "nam",
+          "from": {
+            "position": [
+              1.56,
+              0.7,
+              -2.11
+            ],
+            "yaw": -0.1
+          },
+          "pose": "sit",
+          "expression": "neutral",
+          "poseAfter": "sit",
+          "expressionAfter": "smirk",
+          "changeAt": 0.55,
+          "visibleFrom": 0
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "none",
+          "changeAt": 0.2
+        },
+        {
+          "id": "counter",
+          "kind": "floor-display",
+          "position": [
+            -0.97,
+            2.94,
+            0.33
+          ],
+          "scale": 1.4,
+          "text": "1",
+          "changeAt": 0.5,
+          "color": "#272b32"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.58
+        }
+      ],
+      "look": "horror",
+      "rig": "classic"
+    },
+    {
+      "id": "mother-returns",
+      "set": "house",
+      "lighting": "night",
+      "narration": "Mẹ về nhà. Người trong phòng chạy ra ôm mẹ. Tôi hét lên, mẹ, con ở đây!",
+      "captions": [
+        "Mẹ về nhà.",
+        "Người trong phòng",
+        "chạy ra ôm mẹ.",
+        "Tôi hét lên,",
+        "mẹ, con ở đây!"
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            1.4,
+            3.15,
+            8.25
+          ],
+          "lookAt": [
+            -0.65,
+            1.64,
+            0.9
+          ],
+          "fov": 57
+        },
+        "to": {
+          "position": [
+            0.8,
+            2.8,
+            7.3
+          ],
+          "lookAt": [
+            -0.65,
+            1.56,
+            1.15
+          ],
+          "fov": 57
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              1.33,
+              0.1,
+              2.45
+            ],
+            "yaw": -1.82
+          },
+          "pose": "guard",
+          "expression": "shocked",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.33,
+                0.1,
+                2.45
+              ],
+              "yaw": -1.82,
+              "pose": "guard",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.39,
+              "position": [
+                1.33,
+                0.1,
+                2.45
+              ],
+              "yaw": -1.95,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.62,
+              "position": [
+                1.33,
+                0.1,
+                2.45
+              ],
+              "yaw": -2.08,
+              "pose": "point",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.77,
+              "position": [
+                1.33,
+                0.1,
+                2.45
+              ],
+              "yaw": -2.08,
+              "pose": "reach",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.93,
+              "position": [
+                1.33,
+                0.1,
+                2.45
+              ],
+              "yaw": -2.08,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.33,
+                0.1,
+                2.45
+              ],
+              "yaw": -2.08,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              -0.97,
+              0.1,
+              3.0
+            ],
+            "yaw": 3.14
+          },
+          "pose": "walk",
+          "expression": "happy",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.97,
+                0.1,
+                3.0
+              ],
+              "yaw": 3.14,
+              "pose": "walk",
+              "expression": "happy",
+              "ease": "linear"
+            },
+            {
+              "at": 0.35,
+              "position": [
+                -1.72,
+                0.1,
+                1.33
+              ],
+              "yaw": 2.2,
+              "pose": "idle",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.49,
+              "position": [
+                -1.72,
+                0.1,
+                1.33
+              ],
+              "yaw": 2.2,
+              "pose": "hug",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.78,
+              "position": [
+                -1.72,
+                0.1,
+                1.33
+              ],
+              "yaw": 2.2,
+              "pose": "hug",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.91,
+              "position": [
+                -1.72,
+                0.1,
+                1.33
+              ],
+              "yaw": 1.45,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.72,
+                0.1,
+                1.33
+              ],
+              "yaw": 1.45,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "other",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.97,
+              0.19,
+              -2.25
+            ],
+            "yaw": 0
+          },
+          "pose": "idle",
+          "expression": "happy",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.97,
+                0.19,
+                -2.25
+              ],
+              "yaw": 0,
+              "pose": "idle",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.24,
+              "position": [
+                -0.97,
+                0.19,
+                -2.25
+              ],
+              "yaw": 0,
+              "pose": "run",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.33,
+              "position": [
+                -0.97,
+                0.19,
+                -1.28
+              ],
+              "yaw": 0,
+              "pose": "run",
+              "expression": "happy",
+              "ease": "linear"
+            },
+            {
+              "at": 0.49,
+              "position": [
+                -0.66,
+                0.1,
+                0.68
+              ],
+              "yaw": -0.97,
+              "pose": "hug",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.75,
+              "position": [
+                -0.66,
+                0.1,
+                0.68
+              ],
+              "yaw": -0.97,
+              "pose": "hug",
+              "expression": "happy",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.91,
+              "position": [
+                -0.66,
+                0.1,
+                0.68
+              ],
+              "yaw": 0.85,
+              "pose": "idle",
+              "expression": "smirk",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.66,
+                0.1,
+                0.68
+              ],
+              "yaw": 0.85,
+              "pose": "idle",
+              "expression": "smirk",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "open",
+          "changeAt": 0.15
+        },
+        {
+          "id": "counter",
+          "kind": "floor-display",
+          "position": [
+            -0.97,
+            2.94,
+            0.33
+          ],
+          "scale": 1.4,
+          "text": "1",
+          "changeAt": 0.56,
+          "color": "#272b32",
+          "textAfter": "0"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "door",
+          "at": 0.18
+        },
+        {
+          "kind": "impact",
+          "at": 0.6
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "twist",
+      "set": "house",
+      "lighting": "night",
+      "narration": "Mẹ nhìn tôi một lúc, rồi hỏi, cháu tìm ai? Con trai cô đang ở trong nhà mà.",
+      "captions": [
+        "Mẹ nhìn tôi một lúc,",
+        "rồi hỏi, cháu tìm ai?",
+        "Con trai cô",
+        "đang ở trong nhà mà."
+      ],
+      "camera": {
+        "from": {
+          "position": [
+            1.65,
+            3.15,
+            7.15
+          ],
+          "lookAt": [
+            0.04,
+            1.55,
+            0.6
+          ],
+          "fov": 54
+        },
+        "to": {
+          "position": [
+            0.75,
+            2.55,
+            5.75
+          ],
+          "lookAt": [
+            0.18,
+            1.55,
+            0.4
+          ],
+          "fov": 53
+        }
+      },
+      "actors": [
+        {
+          "id": "kid",
+          "character": "nam",
+          "from": {
+            "position": [
+              0.7,
+              0.1,
+              2.1
+            ],
+            "yaw": -1.8
+          },
+          "pose": "reach",
+          "expression": "shocked",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.7,
+                0.1,
+                2.1
+              ],
+              "yaw": -1.8,
+              "pose": "reach",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.27,
+              "position": [
+                0.7,
+                0.1,
+                2.1
+              ],
+              "yaw": -1.8,
+              "pose": "gasp",
+              "expression": "shocked",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.5,
+              "position": [
+                0.7,
+                0.1,
+                2.1
+              ],
+              "yaw": -1.8,
+              "pose": "backstep",
+              "expression": "shocked",
+              "ease": "out"
+            },
+            {
+              "at": 0.72,
+              "position": [
+                0.98,
+                0.1,
+                2.48
+              ],
+              "yaw": -1.8,
+              "pose": "guard",
+              "expression": "sad",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.85,
+              "position": [
+                0.98,
+                0.1,
+                2.48
+              ],
+              "yaw": 0,
+              "pose": "gasp",
+              "expression": "sad",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.98,
+                0.1,
+                2.48
+              ],
+              "yaw": 0,
+              "pose": "guard",
+              "expression": "sad",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              -0.97,
+              0.17,
+              0.18
+            ],
+            "yaw": 0.85
+          },
+          "pose": "guard",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.97,
+                0.17,
+                0.18
+              ],
+              "yaw": 0.85,
+              "pose": "guard",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.39,
+              "position": [
+                -0.97,
+                0.17,
+                0.18
+              ],
+              "yaw": 0.85,
+              "pose": "point",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.66,
+              "position": [
+                -0.97,
+                0.17,
+                0.18
+              ],
+              "yaw": 1.1,
+              "pose": "point",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.82,
+              "position": [
+                -0.97,
+                0.17,
+                0.18
+              ],
+              "yaw": 1.25,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.97,
+                0.17,
+                0.18
+              ],
+              "yaw": 1.25,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
+            }
+          ]
+        },
+        {
+          "id": "other",
+          "character": "nam",
+          "from": {
+            "position": [
+              1.49,
+              0.19,
+              -0.85
+            ],
+            "yaw": 0.1
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.49,
+                0.19,
+                -0.85
+              ],
+              "yaw": 0.1,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.45,
+              "position": [
+                1.49,
+                0.19,
+                -0.85
+              ],
+              "yaw": 0.1,
+              "pose": "idle",
+              "expression": "neutral",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.74,
+              "position": [
+                1.49,
+                0.19,
+                -0.85
+              ],
+              "yaw": 0.1,
+              "pose": "wave",
+              "expression": "smirk",
+              "ease": "smooth"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.49,
+                0.19,
+                -0.85
+              ],
+              "yaw": 0.1,
+              "pose": "wave",
+              "expression": "smirk",
+              "ease": "smooth"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            -0.97,
+            0,
+            0.11
+          ],
+          "color": "#82513f",
+          "action": "opened",
+          "changeAt": 0
+        },
+        {
+          "id": "counter",
+          "kind": "floor-display",
+          "position": [
+            -0.97,
+            2.94,
+            0.33
+          ],
+          "scale": 1.4,
+          "text": "2",
+          "changeAt": 0.5,
+          "color": "#272b32"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.79
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    }
+  ]
+}

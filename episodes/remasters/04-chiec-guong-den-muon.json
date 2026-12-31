@@ -1,0 +1,1949 @@
+{
+  "title": "CHIẾC GƯƠNG ĐẾN MUỘN",
+  "slug": "04-chiec-guong-den-muon-v6",
+  "language": "vi",
+  "music": "ky-bi",
+  "targetSeconds": 51,
+  "fps": 24,
+  "characters": {
+    "huy": {
+      "name": "Huy",
+      "shirt": "#487dce",
+      "pants": "#26384e",
+      "hair": "#292631",
+      "skin": "#edbd90",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 0.86
+    },
+    "citizen": {
+      "name": "Người dân",
+      "shirt": "#c6a066",
+      "pants": "#536078",
+      "hair": "#413140",
+      "skin": "#edbd90",
+      "style": "shirt",
+      "accessory": "none",
+      "scale": 0.85
+    },
+    "shadow": {
+      "name": "Kẻ đứng sau",
+      "shirt": "#151928",
+      "pants": "#1c2031",
+      "hair": "#121620",
+      "skin": "#3f4055",
+      "style": "coat",
+      "accessory": "none",
+      "scale": 1.19
+    }
+  },
+  "scenes": [
+    {
+      "id": "townrule",
+      "set": "town",
+      "lighting": "day",
+      "narration": "Mọi chiếc gương trong thị trấn đều phản chiếu chậm ba giây. Bạn giơ tay lên, rồi đếm một, hai, ba. Hình trong gương mới cử động.",
+      "camera": {
+        "from": {
+          "position": [
+            0.25,
+            3.1,
+            6.8
+          ],
+          "lookAt": [
+            -0.04,
+            1.84,
+            -0.32
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            0.17,
+            2.96,
+            6.33
+          ],
+          "lookAt": [
+            -0.01,
+            1.86,
+            -0.36
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "person",
+          "character": "citizen",
+          "pose": "idle",
+          "expression": "happy",
+          "from": {
+            "position": [
+              -0.95,
+              0,
+              0.68
+            ],
+            "yaw": 2.35
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.19,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.43,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.49,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "id": "reflection",
+          "character": "citizen",
+          "pose": "idle",
+          "expression": "happy",
+          "from": {
+            "position": [
+              0.58,
+              0.06,
+              -1.55
+            ],
+            "yaw": 0.03
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.61,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.86,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.94,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "mirror",
+          "position": [
+            0.58,
+            0,
+            -1.94
+          ],
+          "scale": 1.55,
+          "color": "#343d4b"
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            0.58,
+            3.64,
+            -1.8199999999999998
+          ],
+          "text": "–3 GIÂY",
+          "color": "#4b677d",
+          "scale": 0.82
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.51
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "habit",
+      "set": "town",
+      "lighting": "day",
+      "narration": "Người dân đã quen với điều đó. Chẳng ai thắc mắc vì sao mình luôn nhìn thấy bản thân của ba giây trước.",
+      "camera": {
+        "from": {
+          "position": [
+            -0.22,
+            2.74,
+            5.95
+          ],
+          "lookAt": [
+            -0.07,
+            1.68,
+            -0.4
+          ],
+          "fov": 51
+        },
+        "to": {
+          "position": [
+            0.15,
+            2.67,
+            5.66
+          ],
+          "lookAt": [
+            0.02,
+            1.71,
+            -0.43
+          ],
+          "fov": 51
+        }
+      },
+      "actors": [
+        {
+          "id": "person",
+          "character": "citizen",
+          "pose": "idle",
+          "expression": "happy",
+          "from": {
+            "position": [
+              -0.95,
+              0,
+              0.68
+            ],
+            "yaw": 2.35
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.35,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "point",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.52,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "id": "reflection",
+          "character": "citizen",
+          "pose": "wave",
+          "expression": "happy",
+          "from": {
+            "position": [
+              0.58,
+              0.06,
+              -1.55
+            ],
+            "yaw": 0.03
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.4,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.82,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "point",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "point",
+              "ease": "smooth",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "mirror",
+          "position": [
+            0.58,
+            0,
+            -1.94
+          ],
+          "scale": 1.55,
+          "color": "#343d4b"
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            0.58,
+            3.64,
+            -1.8199999999999998
+          ],
+          "text": "–3 GIÂY",
+          "color": "#4b677d",
+          "scale": 0.82
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.48
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "ahead",
+      "set": "bedroom",
+      "lighting": "day",
+      "narration": "Riêng chiếc gương trong phòng của Huy lại phản chiếu trước ba giây. Huy chưa kịp nhúc nhích thì hình trong gương đã đưa tay lên.",
+      "camera": {
+        "from": {
+          "position": [
+            0.25,
+            2.9,
+            6.5
+          ],
+          "lookAt": [
+            -0.05,
+            1.76,
+            -0.4
+          ],
+          "fov": 51
+        },
+        "to": {
+          "position": [
+            0.13,
+            2.75,
+            6.02
+          ],
+          "lookAt": [
+            -0.04,
+            1.73,
+            -0.42
+          ],
+          "fov": 51
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "idle",
+          "expression": "neutral",
+          "from": {
+            "position": [
+              -0.95,
+              0,
+              0.68
+            ],
+            "yaw": 2.35
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 0.36,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.63,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.88,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "shocked"
+            }
+          ]
+        },
+        {
+          "id": "reflection",
+          "character": "huy",
+          "pose": "idle",
+          "expression": "happy",
+          "from": {
+            "position": [
+              0.58,
+              0.06,
+              -1.55
+            ],
+            "yaw": 0.03
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.2,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.46,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "mirror",
+          "position": [
+            0.58,
+            0,
+            -1.94
+          ],
+          "scale": 1.55,
+          "color": "#343d4b"
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            0.58,
+            3.64,
+            -1.8199999999999998
+          ],
+          "text": "+3 GIÂY",
+          "color": "#965660",
+          "scale": 0.82
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.7
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "lamp",
+      "set": "bedroom",
+      "lighting": "day",
+      "narration": "Nhờ nó, Huy tránh được chiếc đèn rơi. Cậu nhìn thấy bản thân cúi xuống trong gương và lập tức làm theo.",
+      "camera": {
+        "from": {
+          "position": [
+            0.08,
+            2.93,
+            6.65
+          ],
+          "lookAt": [
+            -0.31,
+            1.53,
+            -0.26
+          ],
+          "fov": 54
+        },
+        "to": {
+          "position": [
+            -0.36,
+            2.65,
+            6.7
+          ],
+          "lookAt": [
+            -0.63,
+            1.43,
+            -0.2
+          ],
+          "fov": 58
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "idle",
+          "expression": "worried",
+          "from": {
+            "position": [
+              -0.74,
+              0,
+              0.64
+            ],
+            "yaw": 2.1
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.74,
+                0,
+                0.64
+              ],
+              "yaw": 2.1,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.31,
+              "position": [
+                -0.74,
+                0,
+                0.64
+              ],
+              "yaw": 2.1,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.43,
+              "position": [
+                -0.74,
+                0,
+                0.64
+              ],
+              "yaw": -1.38,
+              "pose": "crouch",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.61,
+              "position": [
+                -0.74,
+                0,
+                0.64
+              ],
+              "yaw": -1.38,
+              "pose": "run",
+              "ease": "linear",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.74,
+              "position": [
+                -1.75,
+                0,
+                0.85
+              ],
+              "yaw": -1.38,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.75,
+                0,
+                0.85
+              ],
+              "yaw": -1.38,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        },
+        {
+          "id": "reflection",
+          "character": "huy",
+          "from": {
+            "position": [
+              0.58,
+              0.06,
+              -1.55
+            ],
+            "yaw": 0.03
+          },
+          "pose": "idle",
+          "expression": "worried",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.17,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "crouch",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.49,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "mirror",
+          "position": [
+            0.58,
+            0,
+            -1.94
+          ],
+          "scale": 1.55,
+          "color": "#343d4b"
+        },
+        {
+          "id": "lamp-high",
+          "kind": "lamp",
+          "position": [
+            -0.3,
+            2.89,
+            0.15
+          ],
+          "scale": 0.21
+        },
+        {
+          "id": "lamp-fallen",
+          "kind": "lamp",
+          "position": [
+            -0.29,
+            0,
+            0.15
+          ],
+          "scale": 0.2,
+          "color": "#575a60",
+          "action": "appear",
+          "changeAt": 0.68
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.34
+        },
+        {
+          "kind": "impact",
+          "at": 0.68
+        }
+      ],
+      "effect": "flash",
+      "effectAt": 0.68,
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "door",
+      "set": "hallway",
+      "lighting": "day",
+      "narration": "Cậu cũng tránh được cánh cửa đóng bất ngờ. Từ đó, Huy tin tuyệt đối vào chiếc gương.",
+      "camera": {
+        "from": {
+          "position": [
+            0.65,
+            3.02,
+            6.9
+          ],
+          "lookAt": [
+            -0.3,
+            1.55,
+            0.42
+          ],
+          "fov": 55
+        },
+        "to": {
+          "position": [
+            0.25,
+            2.83,
+            6.9
+          ],
+          "lookAt": [
+            -0.7,
+            1.5,
+            1.2
+          ],
+          "fov": 55
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "gasp",
+          "expression": "worried",
+          "from": {
+            "position": [
+              -0.78,
+              0,
+              0.1
+            ],
+            "yaw": -0.4
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.78,
+                0,
+                0.1
+              ],
+              "yaw": -0.12,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.2,
+              "position": [
+                -0.78,
+                0,
+                0.1
+              ],
+              "yaw": -0.12,
+              "pose": "run",
+              "ease": "linear",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.49,
+              "position": [
+                -1.09,
+                0,
+                2.75
+              ],
+              "yaw": -0.12,
+              "pose": "land",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.7,
+              "position": [
+                -1.09,
+                0,
+                2.75
+              ],
+              "yaw": 2.8,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 1,
+              "position": [
+                -1.09,
+                0,
+                2.75
+              ],
+              "yaw": 2.8,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "door",
+          "kind": "door",
+          "position": [
+            0.45,
+            0,
+            -1.2
+          ],
+          "color": "#718497",
+          "action": "close",
+          "changeAt": 0.55
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "door",
+          "at": 0.58
+        },
+        {
+          "kind": "impact",
+          "at": 0.7
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "reflection-runs",
+      "set": "bedroom",
+      "lighting": "night",
+      "narration": "Tối hôm ấy, hình phản chiếu của Huy hoảng sợ, chạy khỏi phòng. Huy đứng nhìn và chờ xem chuyện gì sắp xảy ra.",
+      "camera": {
+        "from": {
+          "position": [
+            0.16,
+            2.95,
+            6.25
+          ],
+          "lookAt": [
+            -0.04,
+            1.71,
+            -0.4
+          ],
+          "fov": 50
+        },
+        "to": {
+          "position": [
+            0.03,
+            2.77,
+            5.94
+          ],
+          "lookAt": [
+            -0.04,
+            1.75,
+            -0.4
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "idle",
+          "expression": "worried",
+          "from": {
+            "position": [
+              -0.95,
+              0,
+              0.68
+            ],
+            "yaw": 2.35
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.47,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.76,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        },
+        {
+          "id": "reflection",
+          "character": "huy",
+          "pose": "gasp",
+          "expression": "shocked",
+          "visibleUntil": 0.3,
+          "from": {
+            "position": [
+              0.58,
+              0.06,
+              -1.55
+            ],
+            "yaw": 0.03
+          },
+          "dissolveFrom": 0.285,
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.2,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 1.55,
+              "pose": "run",
+              "ease": "linear",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.3,
+              "position": [
+                1.77,
+                0.06,
+                -1.55
+              ],
+              "yaw": 1.55,
+              "pose": "run",
+              "ease": "linear",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.39,
+              "position": [
+                2.7,
+                0.06,
+                -1.55
+              ],
+              "yaw": 1.55,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                2.7,
+                0.06,
+                -1.55
+              ],
+              "yaw": 1.55,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "shocked"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "mirror",
+          "position": [
+            0.58,
+            0,
+            -1.94
+          ],
+          "scale": 1.55,
+          "color": "#343d4b"
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            0.58,
+            3.64,
+            -1.8199999999999998
+          ],
+          "text": "+3 GIÂY",
+          "color": "#965660",
+          "scale": 0.82
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.42
+        },
+        {
+          "kind": "whoosh",
+          "at": 0.73
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "three-seconds",
+      "set": "bedroom",
+      "lighting": "night",
+      "narration": "Ba giây trôi qua, Huy vẫn đứng yên. Cậu tưởng chiếc gương bị hỏng. Cậu tiến lại gần hơn.",
+      "camera": {
+        "from": {
+          "position": [
+            0.07,
+            2.8,
+            6.1
+          ],
+          "lookAt": [
+            -0.14,
+            1.72,
+            -0.42
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.07,
+            2.72,
+            5.76
+          ],
+          "lookAt": [
+            -0.03,
+            1.73,
+            -0.42
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "idle",
+          "expression": "worried",
+          "from": {
+            "position": [
+              -0.95,
+              0,
+              0.68
+            ],
+            "yaw": 2.35
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.54,
+              "position": [
+                -0.95,
+                0,
+                0.68
+              ],
+              "yaw": 2.35,
+              "pose": "walk",
+              "ease": "linear",
+              "expression": "worried"
+            },
+            {
+              "at": 0.84,
+              "position": [
+                -0.64,
+                0,
+                -0.06
+              ],
+              "yaw": 2.35,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.64,
+                0,
+                -0.06
+              ],
+              "yaw": 2.35,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "mirror",
+          "position": [
+            0.58,
+            0,
+            -1.94
+          ],
+          "scale": 1.55,
+          "color": "#343d4b"
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            0.58,
+            3.64,
+            -1.8199999999999998
+          ],
+          "text": "3 GIÂY",
+          "textAfter": "0 GIÂY",
+          "color": "#8a5261",
+          "scale": 0.82,
+          "changeAt": 0.58
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.58
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "reflection-returns",
+      "set": "bedroom",
+      "lighting": "suspense",
+      "narration": "Rồi hình phản chiếu quay lại, gõ vào mặt kính: “Chạy đi!” Huy chưa bao giờ thấy nó hoảng loạn đến vậy.",
+      "camera": {
+        "from": {
+          "position": [
+            0.15,
+            2.78,
+            6.1
+          ],
+          "lookAt": [
+            0.02,
+            1.75,
+            -0.43
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.03,
+            2.72,
+            5.68
+          ],
+          "lookAt": [
+            0.02,
+            1.79,
+            -0.48
+          ],
+          "fov": 49
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "reach",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              -0.64,
+              0,
+              -0.06
+            ],
+            "yaw": 2.35
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.64,
+                0,
+                -0.06
+              ],
+              "yaw": 2.35,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.33,
+              "position": [
+                -0.64,
+                0,
+                -0.06
+              ],
+              "yaw": 2.35,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.72,
+              "position": [
+                -0.64,
+                0,
+                -0.06
+              ],
+              "yaw": 2.35,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.64,
+                0,
+                -0.06
+              ],
+              "yaw": 2.35,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "shocked"
+            }
+          ]
+        },
+        {
+          "id": "reflection",
+          "character": "huy",
+          "pose": "run",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              1.56,
+              0.06,
+              -1.55
+            ],
+            "yaw": -1.56
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.56,
+                0.06,
+                -1.55
+              ],
+              "yaw": -1.56,
+              "pose": "run",
+              "ease": "linear",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.13,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": -1.56,
+              "pose": "strike",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.18,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": -0.1,
+              "pose": "strike",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.27,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": -0.1,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.53,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": -0.1,
+              "pose": "point",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": -0.1,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "mirror",
+          "position": [
+            0.58,
+            0,
+            -1.94
+          ],
+          "scale": 1.55,
+          "color": "#343d4b"
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "position": [
+            0.58,
+            3.64,
+            -1.8199999999999998
+          ],
+          "text": "CHẠY ĐI!",
+          "color": "#a44455",
+          "scale": 0.82,
+          "action": "pulse"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.22
+        },
+        {
+          "kind": "knock",
+          "at": 0.57
+        },
+        {
+          "kind": "knock",
+          "at": 0.74
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "reflection-warning",
+      "set": "bedroom",
+      "lighting": "suspense",
+      "narration": "“Lần này tao không nhìn thấy tương lai nữa.” Mặt người trong gương tái mét.",
+      "camera": {
+        "from": {
+          "position": [
+            0.59,
+            2.5,
+            4.25
+          ],
+          "lookAt": [
+            0.58,
+            1.83,
+            -1.45
+          ],
+          "fov": 40
+        },
+        "to": {
+          "position": [
+            0.59,
+            2.45,
+            3.6
+          ],
+          "lookAt": [
+            0.58,
+            1.85,
+            -1.45
+          ],
+          "fov": 40
+        }
+      },
+      "actors": [
+        {
+          "id": "reflection",
+          "character": "huy",
+          "pose": "gasp",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              0.58,
+              0.06,
+              -1.55
+            ],
+            "yaw": 0.03
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.46,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "point",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.78,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.58,
+                0.06,
+                -1.55
+              ],
+              "yaw": 0.03,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "mirrorFrame",
+          "kind": "mirror",
+          "position": [
+            0.58,
+            0,
+            -1.94
+          ],
+          "scale": 1.55,
+          "color": "#343d4b"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.78
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    },
+    {
+      "id": "behind",
+      "set": "bedroom",
+      "lighting": "suspense",
+      "narration": "“Tao đang nhìn thấy thứ đứng sau mày.”",
+      "camera": {
+        "from": {
+          "position": [
+            -0.45,
+            2.85,
+            5.75
+          ],
+          "lookAt": [
+            -0.2,
+            1.67,
+            -0.27
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            -0.3,
+            2.59,
+            5.26
+          ],
+          "lookAt": [
+            -0.18,
+            1.77,
+            -0.3
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "huy",
+          "character": "huy",
+          "pose": "gasp",
+          "expression": "shocked",
+          "from": {
+            "position": [
+              -0.55,
+              0,
+              0.73
+            ],
+            "yaw": 0.1
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.55,
+                0,
+                0.73
+              ],
+              "yaw": 0.1,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.6,
+              "position": [
+                -0.55,
+                0,
+                0.73
+              ],
+              "yaw": 0.1,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.85,
+              "position": [
+                -0.55,
+                0,
+                0.73
+              ],
+              "yaw": 0.94,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.55,
+                0,
+                0.73
+              ],
+              "yaw": 0.94,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            }
+          ]
+        },
+        {
+          "id": "shadow",
+          "character": "shadow",
+          "pose": "idle",
+          "expression": "smirk",
+          "visibleFrom": 0.43,
+          "from": {
+            "position": [
+              0.56,
+              0,
+              -1.13
+            ],
+            "yaw": 0.1
+          },
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.56,
+                0,
+                -1.13
+              ],
+              "yaw": 0.1,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "smirk"
+            },
+            {
+              "at": 0.47,
+              "position": [
+                0.56,
+                0,
+                -1.13
+              ],
+              "yaw": 0.1,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "smirk"
+            },
+            {
+              "at": 0.66,
+              "position": [
+                0.48,
+                0,
+                -0.92
+              ],
+              "yaw": 0.1,
+              "pose": "sneak",
+              "ease": "linear",
+              "expression": "smirk"
+            },
+            {
+              "at": 0.84,
+              "position": [
+                0.36,
+                0,
+                -0.62
+              ],
+              "yaw": 0.1,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "smirk"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.36,
+                0,
+                -0.62
+              ],
+              "yaw": 0.1,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "smirk"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "mirror",
+          "kind": "mirror",
+          "position": [
+            -2.7,
+            0,
+            -1.4
+          ],
+          "yaw": 0.35,
+          "scale": 1.12,
+          "color": "#475e73"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.45
+        },
+        {
+          "kind": "whoosh",
+          "at": 0.9
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated"
+    }
+  ]
+}
