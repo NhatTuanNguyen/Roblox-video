@@ -6,13 +6,14 @@ export const CharacterSchema=z.object({
   skin:Color.default("#e5b88d"), shirt:Color.default("#f2b549"),
   pants:Color.default("#344d77"), hair:Color.default("#2c2432"),
   style:z.enum(["hoodie","shirt","uniform","coat"]).default("shirt"),
+  costume:z.enum(["shield-hero","thunder-hero","gauntlet-villain","raider","panther-hero"]).optional(),
   accessory:z.enum(["none","cap","scarf","glasses"]).default("none"),
   scale:z.number().min(.5).max(1.6).default(1)
 }).strict();
 const Transform=z.object({
   position:Vec3, yaw:z.number().finite().default(0), scale:z.number().min(.1).max(3).default(1)
 }).strict();
-export const Pose=z.enum(["idle","walk","run","point","gasp","wave","reach","hug","sneak","crouch","sit"]);
+export const Pose=z.enum(["idle","walk","run","point","gasp","wave","reach","hug","sneak","crouch","sit","charge","strike","block","leap","summon","snap","fall"]);
 export const Expression=z.enum(["neutral","happy","worried","shocked","angry","sad","smirk"]);
 const ActorSchema=z.object({
   id:z.string().regex(/^[a-zA-Z0-9_-]+$/), character:z.string(),
@@ -21,7 +22,8 @@ const ActorSchema=z.object({
   poseAfter:Pose.optional(), expressionAfter:Expression.optional(), changeAt:z.number().min(0).max(1).default(.5),
   visibleFrom:z.number().min(0).max(1).default(0), visibleUntil:z.number().min(0).max(1).default(1),
   motionFrom:z.number().min(0).max(1).default(0), motionUntil:z.number().min(0).max(1).default(1),
-  held:z.enum(["none","phone","note","flashlight"]).default("none")
+  dissolveFrom:z.number().min(0).max(1).optional(),
+  held:z.enum(["none","phone","note","flashlight","shield","axe","gauntlet"]).default("none")
 }).strict();
 const CameraKey=z.object({position:Vec3,lookAt:Vec3,fov:z.number().min(25).max(80).default(46)}).strict();
 export const PropSchema=z.object({
@@ -34,7 +36,7 @@ export const PropSchema=z.object({
 }).strict();
 export const SceneSchema=z.object({
   id:z.string().regex(/^[a-zA-Z0-9_-]+$/),
-  set:z.enum(["town","house","bedroom","hallway","classroom","factory","forest","studio","station","train"]),
+  set:z.enum(["town","house","bedroom","hallway","classroom","factory","forest","studio","station","train","battlefield"]),
   lighting:z.enum(["day","sunset","night","suspense"]).default("day"),
   narration:z.string().min(1).max(400),
   voiceSeedOffsets:z.array(z.number().int().min(0).max(10000)).max(30).optional(),
@@ -42,6 +44,12 @@ export const SceneSchema=z.object({
   camera:z.object({from:CameraKey,to:CameraKey.optional()}).strict(),
   actors:z.array(ActorSchema).max(16),
   props:z.array(PropSchema).max(40).default([]),
+  look:z.enum(["classic","cinematic"]).default("classic"),
+  fx:z.array(z.object({
+    kind:z.enum(["lightning","shockwave","sparks","portal","dust","energy"]),
+    position:Vec3, at:z.number().min(0).max(1), duration:z.number().gt(0).max(1).default(.3),
+    color:Color.default("#6cdcff"), scale:z.number().gt(0).max(16).default(1)
+  }).strict()).max(16).default([]),
   effect:z.enum(["none","blackout","flash"]).default("none"),
   effectAt:z.number().min(0).max(1).default(.5),
   sfx:z.array(z.object({kind:z.enum(["knock","beep","door","impact","whoosh","footstep","chime"]),at:z.number().min(0).max(1)}).strict()).max(12).default([])
@@ -65,7 +73,7 @@ export const EpisodeSchema=z.object({
       if(ids.has(a.id))ctx.addIssue({code:"custom",path:["scenes",i,"actors",j,"id"],message:"Duplicate actor id"});
       ids.add(a.id);
       if(!Object.hasOwn(ep.characters,a.character))ctx.addIssue({code:"custom",path:["scenes",i,"actors",j,"character"],message:"Unknown character"});
-      if(a.visibleFrom>a.visibleUntil||a.motionFrom>=a.motionUntil)ctx.addIssue({code:"custom",path:["scenes",i,"actors",j],message:"Invalid timing interval"});
+      if(a.visibleFrom>a.visibleUntil||a.motionFrom>=a.motionUntil||(a.dissolveFrom!==undefined&&(a.dissolveFrom<a.visibleFrom||a.dissolveFrom>=a.visibleUntil)))ctx.addIssue({code:"custom",path:["scenes",i,"actors",j],message:"Invalid timing interval"});
     }
     for(const [j,p] of s.props.entries()){
       if(ids.has(p.id))ctx.addIssue({code:"custom",path:["scenes",i,"props",j,"id"],message:"Duplicate scene entity id"});

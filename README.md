@@ -54,13 +54,23 @@ The spoken timeline is measured from actual audio. The renderer synthesizes each
 | `.agents/skills/storyforge/` | Agent production workflow and guidance |
 | `src/schema.ts` | Episode schema and validation |
 | `src/models.ts` | Reusable beveled block rigs and animated props |
-| `src/sets.ts` | Ten reusable environments |
+| `src/sets.ts` | Eleven reusable environments, including a battlefield |
+| `src/cinematic.ts` | Optional cinematic costumes, atmosphere, lighting, energy effects, ash dissolution |
 | `src/engine.ts` | Deterministic camera/actor animation and renderer |
 | `scripts/voice.py` | Boxy speech, timestamps, local music ducking and captions |
 | `scripts/render.mjs` | Preview, render, mux, verify |
 | `episodes/` | Original authored story JSON, including a ten-episode mystery series |
 
-Initial scope: Vietnamese Boxy narration, ten visual sets, eleven poses, editable props, camera tracks and portrait video. A wholly new visual scenario may require adding reusable models/actions. Other narration languages require a suitable authorized speech provider.
+The classic visual style remains the default for existing episodes. For a cinematic action test, use the optional scene look, combat poses, costumes, timed particle/lightning/shockwave effects, and disintegration:
+
+```bash
+npm run preview-frames -- episodes/demos/wakanda-cinematic.json
+npm run render -- episodes/demos/wakanda-cinematic.json --width 1080
+```
+
+The demo is an original stylized fan recreation using code-generated models, new Vietnamese narration and the user's authorized local music. It does not use movie footage or the original soundtrack. Native 1080p capture costs more render time. The narration QA pipeline is unchanged.
+
+Initial scope: Vietnamese Boxy narration, eleven visual sets, eighteen poses, editable props, camera tracks and portrait video. A wholly new visual scenario may require adding reusable models/actions. Other narration languages require a suitable authorized speech provider.
 
 Audio assets, model caches, render outputs and credentials are excluded from Git. Use only audio you have permission to use; possessing the bundle does not establish redistribution or commercial rights. The video is rendered locally and never published automatically.
 

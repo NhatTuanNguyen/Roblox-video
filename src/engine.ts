@@ -3,6 +3,7 @@ import {gsap} from 'gsap';
 import {parseEpisode,type Episode,type SceneSpec,type TimelineScene} from './schema.ts';
 import {createCharacter,poseRig,createProp,updateProp,type Rig,type BuiltProp} from './models.ts';
 import {buildSet} from './sets.ts';
+import {dressRig,makeCinema,updateCinema,updateCinematicRig,addCinematicSky,makeDissolution,updateDissolution,type Dissolution,type Cinema} from './cinematic.ts';
 const smooth=gsap.parseEase('power2.inOut');
 const linear=gsap.parseEase('none');
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
@@ -14,6 +15,8 @@ interface Shot{
  camera:THREE.PerspectiveCamera;
  background:THREE.Color;
  spec:SceneSpec;
+ cinema?:Cinema;
+ dissolves:Map<string,Dissolution>;
 }
 const palettes={
  day:{sky:'#91bdd7',fog:'#a8c6d7',hemi:'#e9f5ff',ground:'#9a8c77',sun:'#fff0ce',intensity:2.35,ambient:2.0},
@@ -28,6 +31,7 @@ export class StoryForge {
  private cache=new Map<number,Shot>();
  private sceneIndex=-1;
  private width=720;private height=1280;
+ private composite=document.createElement('canvas');
  constructor(private canvasTarget:HTMLElement){
   this.renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false,powerPreference:'high-performance'});
   this.renderer.setPixelRatio(1);this.renderer.setSize(this.width,this.height,false);
@@ -43,28 +47,30 @@ export class StoryForge {
    end=s.end;
   });
   this.episode=e;this.timeline=timeline;this.cache.clear();this.sceneIndex=-1;
-  this.width=width;this.height=height;this.renderer.setSize(width,height,false);
+  this.width=width;this.height=height;this.renderer.setSize(width,height,false);this.composite.width=width;this.composite.height=height;
   this.frame(0);return {duration:end,sceneCount:e.scenes.length,fps:e.fps,width,height};
  }
  private makeShot(index:number){
   if(!this.episode)throw new Error('No episode loaded');
   const spec=this.episode.scenes[index],scene=new THREE.Scene(),colors=palettes[spec.lighting],background=new THREE.Color(colors.sky);
   scene.background=background.clone();scene.fog=new THREE.Fog(colors.fog,19,65);
-  scene.add(new THREE.HemisphereLight(colors.hemi,colors.ground,colors.ambient));
-  const sun=new THREE.DirectionalLight(colors.sun,colors.intensity);
-  sun.position.set(-6,10,7);sun.target.position.set(0,0,0);
-  sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  const cinematic=spec.look==='cinematic';
+  scene.add(new THREE.HemisphereLight(colors.hemi,colors.ground,colors.ambient*(cinematic?.48:1)));
+  const sun=new THREE.DirectionalLight(cinematic?'#ffbf77':colors.sun,colors.intensity*(cinematic?1.35:1));
+  sun.position.set(cinematic?-9:-6,10,cinematic?-7:7);sun.target.position.set(0,0,0);
+  sun.castShadow=true;sun.shadow.mapSize.set(cinematic?2048:1024,cinematic?2048:1024);
   const sc=sun.shadow.camera;sc.left=-11;sc.right=11;sc.top=11;sc.bottom=-11;sc.near=.5;sc.far=34;sc.updateProjectionMatrix();
   sun.shadow.bias=-.0005;sun.shadow.normalBias=.036;sun.shadow.radius=3;
   scene.add(sun,sun.target);
   // Camera-side fill leaves dark scenes legible on phones.
   const fill=new THREE.DirectionalLight(spec.lighting==='night'?'#8bace7':'#f5dac9',spec.lighting==='day'?.55:.75);fill.position.set(5,3,8);scene.add(fill);
+  if(cinematic){addCinematicSky(scene);const rim=new THREE.DirectionalLight('#83ccff',1.55);rim.position.set(6,4,4);scene.add(rim);scene.fog=new THREE.FogExp2('#8a8884',.035);}
   scene.add(buildSet(spec.set,spec.lighting));
-  const actors=new Map<string,Rig>();
-  for(const a of spec.actors){const rig=createCharacter(this.episode.characters[a.character],a.held);actors.set(a.id,rig);scene.add(rig.root);}
+  const actors=new Map<string,Rig>(),dissolves=new Map<string,Dissolution>();
+  for(const a of spec.actors){const rig=createCharacter(this.episode.characters[a.character],a.held);dressRig(rig,a.held);actors.set(a.id,rig);scene.add(rig.root);const d=makeDissolution(scene,rig,a);if(d)dissolves.set(a.id,d);}
   const props=spec.props.map(p=>{const b=createProp(p);scene.add(b.root);return b});
   const camera=new THREE.PerspectiveCamera(spec.camera.from.fov,this.width/this.height,.06,90);
-  return {scene,actors,props,camera,background,spec};
+  return {scene,actors,props,camera,background,spec,dissolves,cinema:cinematic?makeCinema(scene,spec):undefined};
  }
  private getShot(index:number){
   let x=this.cache.get(index);if(!x){x=this.makeShot(index);this.cache.set(index,x)}return x;
@@ -76,18 +82,22 @@ export class StoryForge {
   const cut=this.timeline[i],shot=this.getShot(i),{spec}=shot, local=t-cut.start,p=clamp(local/(cut.end-cut.start)),q=smooth(p);
   this.sceneIndex=i;
   for(const a of spec.actors){
-   const r=shot.actors.get(a.id)!,progress=clamp((p-a.motionFrom)/(a.motionUntil-a.motionFrom)),motion=a.pose==='walk'||a.pose==='run'?linear(progress):smooth(progress);
+   const r=shot.actors.get(a.id)!,progress=clamp((p-a.motionFrom)/(a.motionUntil-a.motionFrom)),motion=a.pose==='walk'||a.pose==='run'||a.pose==='charge'?linear(progress):smooth(progress);
    r.root.visible=p>=a.visibleFrom&&p<=a.visibleUntil;
    const to=a.to??a.from;
    r.root.position.set(...a.from.position.map((v,j)=>lerp(v,to.position[j],motion)) as [number,number,number]);
    r.root.rotation.y=lerp(a.from.yaw,to.yaw,q);r.root.scale.setScalar(r.character.scale*lerp(a.from.scale,to.scale,q));
    const pose=p>=a.changeAt?a.poseAfter??a.pose:a.pose,expr=p>=a.changeAt?a.expressionAfter??a.expression:a.expression;
-   poseRig(r,pose,expr,local,p);
+   const poseProgress=shot.cinema&&a.poseAfter?(p<a.changeAt?clamp(p/Math.max(.001,a.changeAt)):clamp((p-a.changeAt)/Math.max(.001,1-a.changeAt))):p;
+   poseRig(r,pose,expr,local,poseProgress);if(shot.cinema)updateCinematicRig(r,local,poseProgress,pose);
+   const d=shot.dissolves.get(a.id);if(d)updateDissolution(d,p);
   }
   for(const b of shot.props)updateProp(b,p,local);
   const f=spec.camera.from,to=spec.camera.to??f;
   const pos=f.position.map((v,j)=>lerp(v,to.position[j],q)) as [number,number,number];
   const look=f.lookAt.map((v,j)=>lerp(v,to.lookAt[j],q)) as [number,number,number];
+  const shake=shot.cinema?updateCinema(shot.cinema,p,local):0;
+  if(shake){pos[0]+=shake*Math.sin(local*57);pos[1]+=shake*.65*Math.cos(local*47);pos[2]+=shake*.35*Math.sin(local*31);}
   shot.camera.position.set(...pos);shot.camera.lookAt(...look);shot.camera.fov=lerp(f.fov,to.fov,q);shot.camera.updateProjectionMatrix();
   let exposure=1.15;
   if(spec.effect==='blackout'){const proximity=Math.max(0,1-Math.abs(p-spec.effectAt)/.20);exposure*=1-.94*proximity}
@@ -98,7 +108,26 @@ export class StoryForge {
  }
  capture(time:number,quality=.93){
   this.frame(time);
-  // Capture deterministic frames, not real-time intervals. No skipped animation.
+  // Opt-in film finish; deterministic, preserves original resolution.
+  if(this.episode?.scenes[this.sceneIndex].look==='cinematic'){
+   const c=this.composite.getContext('2d')!,w=this.width,h=this.height;
+   c.drawImage(this.renderer.domElement,0,0,w,h);
+   const g=c.createRadialGradient(w*.5,h*.43,Math.min(w,h)*.22,w*.5,h*.5,h*.65);
+   g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.48,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(3,10,24,.57)');
+   c.fillStyle=g;c.fillRect(0,0,w,h);
+   // Brief original title overlay: does not delay the opening action.
+   if(this.sceneIndex===0&&time<1.8){
+    const fade=Math.min(1,time/.20,(1.8-time)/.38),x=w*.067,y=h*.071;
+    c.save();c.globalAlpha=Math.max(0,fade);
+    c.fillStyle='#e7bc79';c.fillRect(x,y,w*.095,Math.max(2,w*.005));
+    c.font=`700 ${Math.round(w*.024)}px Arial, sans-serif`;c.fillText('STORYFORGE  /  CINEMATIC',x,y+h*.031);
+    c.font=`900 ${Math.round(w*.048)}px Arial, sans-serif`;c.fillStyle='#f7f3ed';
+    const title=this.episode.title,max=w*.88;if(c.measureText(title).width<=max)c.fillText(title,x,y+h*.066);
+    else {const parts=title.split(' — ');for(let j=0;j<parts.length;j++)c.fillText(parts[j],x,y+h*(.066+j*.034),max)}
+    c.restore();
+   }
+   return this.composite.toDataURL('image/jpeg',quality).split(',')[1];
+  }
   return this.renderer.domElement.toDataURL('image/jpeg',quality).split(',')[1];
  }
  getDuration(){return this.timeline.at(-1)?.end??0}

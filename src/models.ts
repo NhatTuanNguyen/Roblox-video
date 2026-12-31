@@ -104,9 +104,9 @@ export function poseRig(r:Rig,pose:PoseName,expr:Expr,t:number,progress:number){
  for(const b of [l,rr,ll,rl,r.head])b.rotation.set(0,0,0);
  r.body.position.set(0,.025*Math.sin(t*3.4),0);r.body.rotation.set(0,0,0);
  l.rotation.z=.06;rr.rotation.z=-.06;
- const a=Math.sin(t*Math.PI*2*(pose==='run'?2.7:1.75));
- if(pose==='walk'||pose==='run'){
-  const v=pose==='run'?.9:.48;l.rotation.x=-a*v;rr.rotation.x=a*v;ll.rotation.x=a*v;rl.rotation.x=-a*v;r.body.position.y=.045*Math.abs(a);r.body.rotation.x=pose==='run'?.13:.03
+ const a=Math.sin(t*Math.PI*2*(pose==='run'||pose==='charge'?2.7:1.75));
+ if(pose==='walk'||pose==='run'||pose==='charge'){
+  const v=pose==='charge'?1.05:pose==='run'?.9:.48;l.rotation.x=-a*v;rr.rotation.x=a*v;ll.rotation.x=a*v;rl.rotation.x=-a*v;r.body.position.y=.065*Math.abs(a);r.body.rotation.x=pose==='charge'?.22:pose==='run'?.13:.03
  }else if(pose==='point'){rr.rotation.x=-1.36;rr.rotation.z=-.24;r.head.rotation.y=.11*Math.sin(t*2)}
  else if(pose==='wave'){rr.rotation.x=-.55;rr.rotation.z=-2.1+.21*Math.sin(t*8)}
  else if(pose==='gasp'){l.rotation.x=-1.12;rr.rotation.x=-1.12;l.rotation.z=-.35;rr.rotation.z=.35;r.head.rotation.z=.07*Math.sin(t*6)}
@@ -114,6 +114,12 @@ export function poseRig(r:Rig,pose:PoseName,expr:Expr,t:number,progress:number){
  else if(pose==='hug'){rr.rotation.x=-1.36;l.rotation.x=-1.36;rr.rotation.z=-.32;l.rotation.z=.32}
  else if(pose==='sneak'){r.body.rotation.x=.18;r.body.position.y=-.13;ll.rotation.x=a*.32;rl.rotation.x=-a*.32;l.rotation.x=-.35;rr.rotation.x=-.25}
  else if(pose==='crouch'){r.body.position.y=-.40;r.body.rotation.x=.21;ll.rotation.x=-.62;rl.rotation.x=-.62;rr.rotation.x=-.36}
+ else if(pose==='block'){const b=Math.sin(Math.PI*progress);l.rotation.x=-1.40;l.rotation.z=-.40;rr.rotation.x=.24;rr.rotation.z=-.18;r.body.rotation.x=.11;r.body.position.y=-.13-.08*b;ll.rotation.x=-.30;rl.rotation.x=.17}
+ else if(pose==='strike'){const k=Math.sin(Math.PI*progress);rr.rotation.x=-.5-1.7*k;rr.rotation.z=-.22-1.05*Math.sin(Math.PI*progress*1.25);l.rotation.x=-.35;r.body.rotation.y=-.52+1.13*progress;r.body.rotation.x=.16*k;ll.rotation.x=-.4*k;rl.rotation.x=.25*k;r.body.position.y=-.09*k}
+ else if(pose==='leap'){const k=Math.sin(Math.PI*progress);r.body.position.y=.7*k;rr.rotation.x=-1.15-.8*k;l.rotation.x=-.8;ll.rotation.x=-.7*k;rl.rotation.x=.5*k;r.body.rotation.x=-.16*k}
+ else if(pose==='summon'){rr.rotation.x=-2.6;rr.rotation.z=-.20;l.rotation.x=-.22;r.body.rotation.x=-.14;r.head.rotation.x=-.18}
+ else if(pose==='snap'){l.rotation.x=-1.53;l.rotation.z=-.36-.10*Math.sin(t*4);rr.rotation.x=-.26;r.body.rotation.y=.10;r.head.rotation.x=-.08}
+ else if(pose==='fall'){const k=Math.min(1,progress*1.5);r.body.position.y=-.61*k;r.body.rotation.x=-1.15*k;ll.rotation.x=-.5*k;rl.rotation.x=-.4*k;l.rotation.x=-.5;rr.rotation.x=-.45}
  else if(pose==='sit'){r.body.position.y=-.69;ll.rotation.x=-Math.PI/2;rl.rotation.x=-Math.PI/2;l.rotation.x=-.26;rr.rotation.x=-.26}
  else {l.rotation.x=.04*Math.sin(t*2.7);rr.rotation.x=-.05*Math.sin(t*2.3);r.head.rotation.y=.04*Math.sin(t*1.7)}
 }

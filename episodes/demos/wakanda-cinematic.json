@@ -1,0 +1,1180 @@
+{
+  "title": "WAKANDA — TRẬN CHIẾN VÔ CỰC",
+  "slug": "wakanda-cinematic-demo",
+  "language": "vi",
+  "music": "dien-anh",
+  "targetSeconds": 20,
+  "fps": 24,
+  "characters": {
+    "cap": {
+      "name": "Đội trưởng Mỹ",
+      "skin": "#ddae89",
+      "shirt": "#243a55",
+      "pants": "#253348",
+      "hair": "#473a2d",
+      "style": "uniform",
+      "costume": "shield-hero",
+      "scale": 1.0
+    },
+    "panther": {
+      "name": "Black Panther",
+      "skin": "#292b34",
+      "shirt": "#20242b",
+      "pants": "#202731",
+      "hair": "#23262c",
+      "costume": "panther-hero",
+      "scale": 1.0
+    },
+    "thor": {
+      "name": "Thor",
+      "skin": "#e6bc9c",
+      "shirt": "#344357",
+      "pants": "#242b34",
+      "hair": "#c8a67c",
+      "costume": "thunder-hero",
+      "scale": 1.08
+    },
+    "thanos": {
+      "name": "Thanos",
+      "skin": "#9b78b3",
+      "shirt": "#5c492c",
+      "pants": "#453f4f",
+      "hair": "#ae7e45",
+      "costume": "gauntlet-villain",
+      "scale": 1.28
+    },
+    "alien": {
+      "name": "Lính ngoài hành tinh",
+      "skin": "#636d67",
+      "shirt": "#444e51",
+      "pants": "#313d3d",
+      "hair": "#333f3c",
+      "costume": "raider",
+      "scale": 0.9
+    }
+  },
+  "scenes": [
+    {
+      "id": "invasion",
+      "set": "battlefield",
+      "look": "cinematic",
+      "lighting": "sunset",
+      "narration": "Quân đoàn của Thanos tràn tới Wakanda, phá vỡ phòng tuyến.",
+      "camera": {
+        "from": {
+          "position": [
+            4.8,
+            4.5,
+            8.9
+          ],
+          "lookAt": [
+            0,
+            1.55,
+            -4.0
+          ],
+          "fov": 63
+        },
+        "to": {
+          "position": [
+            1.8,
+            2.9,
+            7.4
+          ],
+          "lookAt": [
+            0,
+            1.5,
+            -1.2
+          ],
+          "fov": 54
+        }
+      },
+      "actors": [
+        {
+          "id": "cap",
+          "character": "cap",
+          "pose": "block",
+          "expression": "angry",
+          "held": "shield",
+          "from": {
+            "position": [
+              -1.0,
+              0,
+              1.0
+            ],
+            "yaw": 3.0,
+            "scale": 1
+          }
+        },
+        {
+          "id": "panther",
+          "character": "panther",
+          "pose": "crouch",
+          "expression": "angry",
+          "held": "none",
+          "from": {
+            "position": [
+              1.0,
+              0,
+              0.7
+            ],
+            "yaw": 3.0,
+            "scale": 1
+          }
+        },
+        {
+          "id": "enemy0",
+          "character": "alien",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "none",
+          "from": {
+            "position": [
+              -4.4,
+              0,
+              -8
+            ],
+            "yaw": 0,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              -2.8600000000000003,
+              0,
+              -4.0
+            ],
+            "yaw": 0,
+            "scale": 1
+          }
+        },
+        {
+          "id": "enemy1",
+          "character": "alien",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "none",
+          "from": {
+            "position": [
+              -2.3,
+              0,
+              -7
+            ],
+            "yaw": 0,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              -1.4949999999999999,
+              0,
+              -3.0
+            ],
+            "yaw": 0,
+            "scale": 1
+          }
+        },
+        {
+          "id": "enemy2",
+          "character": "alien",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "none",
+          "from": {
+            "position": [
+              -0.3,
+              0,
+              -9
+            ],
+            "yaw": 0,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              -0.195,
+              0,
+              -5.0
+            ],
+            "yaw": 0,
+            "scale": 1
+          }
+        },
+        {
+          "id": "enemy3",
+          "character": "alien",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "none",
+          "from": {
+            "position": [
+              2,
+              0,
+              -7.5
+            ],
+            "yaw": 0,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              1.3,
+              0,
+              -3.5
+            ],
+            "yaw": 0,
+            "scale": 1
+          }
+        },
+        {
+          "id": "enemy4",
+          "character": "alien",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "none",
+          "from": {
+            "position": [
+              4.2,
+              0,
+              -9
+            ],
+            "yaw": 0,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              2.7300000000000004,
+              0,
+              -5.0
+            ],
+            "yaw": 0,
+            "scale": 1
+          }
+        },
+        {
+          "id": "enemy5",
+          "character": "alien",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "none",
+          "from": {
+            "position": [
+              -1.7,
+              0,
+              -12
+            ],
+            "yaw": 0,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              -1.105,
+              0,
+              -8.0
+            ],
+            "yaw": 0,
+            "scale": 1
+          }
+        },
+        {
+          "id": "enemy6",
+          "character": "alien",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "none",
+          "from": {
+            "position": [
+              2.4,
+              0,
+              -12
+            ],
+            "yaw": 0,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              1.56,
+              0,
+              -8.0
+            ],
+            "yaw": 0,
+            "scale": 1
+          }
+        }
+      ],
+      "props": [],
+      "fx": [
+        {
+          "kind": "shockwave",
+          "position": [
+            0,
+            0.1,
+            -3.8
+          ],
+          "at": 0.22,
+          "duration": 0.68,
+          "scale": 3.3,
+          "color": "#e0b579"
+        },
+        {
+          "kind": "sparks",
+          "position": [
+            -2,
+            0.3,
+            -5
+          ],
+          "at": 0.5,
+          "duration": 0.45,
+          "scale": 1.5,
+          "color": "#f4c66c"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.22
+        },
+        {
+          "kind": "footstep",
+          "at": 0.55
+        }
+      ]
+    },
+    {
+      "id": "charge",
+      "set": "battlefield",
+      "look": "cinematic",
+      "lighting": "sunset",
+      "narration": "Đội trưởng Mỹ và Báo Đen lao lên chặn bầy quái vật.",
+      "camera": {
+        "from": {
+          "position": [
+            3.5,
+            2.7,
+            6.4
+          ],
+          "lookAt": [
+            0,
+            1.47,
+            0
+          ],
+          "fov": 53
+        },
+        "to": {
+          "position": [
+            -0.6,
+            2.05,
+            6.8
+          ],
+          "lookAt": [
+            0,
+            1.2,
+            -0.5
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "cap",
+          "character": "cap",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "shield",
+          "poseAfter": "block",
+          "changeAt": 0.52,
+          "motionUntil": 0.72,
+          "from": {
+            "position": [
+              -1.15,
+              0,
+              1.0
+            ],
+            "yaw": 0.15,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              -1.15,
+              0,
+              -0.4
+            ],
+            "yaw": 1.2,
+            "scale": 1
+          }
+        },
+        {
+          "id": "panther",
+          "character": "panther",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "none",
+          "poseAfter": "strike",
+          "changeAt": 0.45,
+          "motionUntil": 0.7,
+          "from": {
+            "position": [
+              1.4,
+              0,
+              0.3
+            ],
+            "yaw": 0,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              0.9,
+              0,
+              -0.65
+            ],
+            "yaw": 0,
+            "scale": 1
+          }
+        },
+        {
+          "id": "enemy1",
+          "character": "alien",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "none",
+          "poseAfter": "fall",
+          "changeAt": 0.55,
+          "from": {
+            "position": [
+              -3.0,
+              0,
+              -0.5
+            ],
+            "yaw": 1.2,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              -1.9,
+              0,
+              -0.1
+            ],
+            "yaw": 1.2,
+            "scale": 1
+          }
+        },
+        {
+          "id": "enemy2",
+          "character": "alien",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "none",
+          "poseAfter": "fall",
+          "changeAt": 0.68,
+          "from": {
+            "position": [
+              3.4,
+              0,
+              -1.6
+            ],
+            "yaw": -1.4,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              1.9,
+              0,
+              -0.45
+            ],
+            "yaw": -1.4,
+            "scale": 1
+          }
+        },
+        {
+          "id": "enemy3",
+          "character": "alien",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "none",
+          "from": {
+            "position": [
+              0.2,
+              0,
+              -4
+            ],
+            "yaw": 0,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              0.2,
+              0,
+              -2
+            ],
+            "yaw": 0,
+            "scale": 1
+          }
+        }
+      ],
+      "props": [],
+      "fx": [
+        {
+          "kind": "sparks",
+          "position": [
+            -1.7,
+            1.3,
+            -0.15
+          ],
+          "at": 0.52,
+          "duration": 0.22,
+          "scale": 1.2,
+          "color": "#ffbd5d"
+        },
+        {
+          "kind": "shockwave",
+          "position": [
+            1.35,
+            0.1,
+            -0.5
+          ],
+          "at": 0.67,
+          "duration": 0.3,
+          "scale": 1.7,
+          "color": "#a88aff"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "impact",
+          "at": 0.52
+        },
+        {
+          "kind": "whoosh",
+          "at": 0.43
+        },
+        {
+          "kind": "impact",
+          "at": 0.67
+        }
+      ]
+    },
+    {
+      "id": "arrival",
+      "set": "battlefield",
+      "look": "cinematic",
+      "lighting": "sunset",
+      "narration": "Đúng lúc tuyệt vọng, Thần Sấm giáng xuống, điện xé toạc chiến trường.",
+      "camera": {
+        "from": {
+          "position": [
+            2.9,
+            2.1,
+            7.7
+          ],
+          "lookAt": [
+            0,
+            2.05,
+            -0.7
+          ],
+          "fov": 57
+        },
+        "to": {
+          "position": [
+            -0.9,
+            1.45,
+            5.4
+          ],
+          "lookAt": [
+            0,
+            1.9,
+            0
+          ],
+          "fov": 53
+        }
+      },
+      "actors": [
+        {
+          "id": "thor",
+          "character": "thor",
+          "pose": "leap",
+          "expression": "angry",
+          "held": "axe",
+          "poseAfter": "summon",
+          "changeAt": 0.42,
+          "motionUntil": 0.48,
+          "from": {
+            "position": [
+              0,
+              2.3,
+              -0.7
+            ],
+            "yaw": 0,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              0,
+              0,
+              -0.05
+            ],
+            "yaw": 0,
+            "scale": 1
+          }
+        },
+        {
+          "id": "left",
+          "character": "alien",
+          "pose": "block",
+          "expression": "angry",
+          "held": "none",
+          "poseAfter": "fall",
+          "changeAt": 0.47,
+          "from": {
+            "position": [
+              -2.1,
+              0,
+              -1.4
+            ],
+            "yaw": 0.7,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              -2.9,
+              0,
+              -2.1
+            ],
+            "yaw": 0.7,
+            "scale": 1
+          }
+        },
+        {
+          "id": "right",
+          "character": "alien",
+          "pose": "block",
+          "expression": "angry",
+          "held": "none",
+          "poseAfter": "fall",
+          "changeAt": 0.47,
+          "from": {
+            "position": [
+              2.3,
+              0,
+              -1.7
+            ],
+            "yaw": -0.65,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              3.0,
+              0,
+              -2.7
+            ],
+            "yaw": -0.65,
+            "scale": 1
+          }
+        }
+      ],
+      "props": [],
+      "fx": [
+        {
+          "kind": "portal",
+          "position": [
+            0,
+            1.45,
+            -1.2
+          ],
+          "at": 0,
+          "duration": 0.48,
+          "scale": 1.85,
+          "color": "#ffcb70"
+        },
+        {
+          "kind": "lightning",
+          "position": [
+            0,
+            0,
+            -0.2
+          ],
+          "at": 0.16,
+          "duration": 0.58,
+          "scale": 1.4,
+          "color": "#69cfff"
+        },
+        {
+          "kind": "shockwave",
+          "position": [
+            0,
+            0.08,
+            0
+          ],
+          "at": 0.42,
+          "duration": 0.42,
+          "scale": 2.6,
+          "color": "#79dcff"
+        },
+        {
+          "kind": "sparks",
+          "position": [
+            0,
+            0.25,
+            0
+          ],
+          "at": 0.45,
+          "duration": 0.47,
+          "scale": 2.8,
+          "color": "#baeaff"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.08
+        },
+        {
+          "kind": "impact",
+          "at": 0.42
+        },
+        {
+          "kind": "chime",
+          "at": 0.26
+        }
+      ]
+    },
+    {
+      "id": "stormbreaker",
+      "set": "battlefield",
+      "look": "cinematic",
+      "lighting": "sunset",
+      "narration": "Thần Sấm vung rìu, luồng điện đánh bật cả quân đoàn.",
+      "camera": {
+        "from": {
+          "position": [
+            3.5,
+            2.1,
+            5.9
+          ],
+          "lookAt": [
+            0,
+            1.6,
+            -0.1
+          ],
+          "fov": 55
+        },
+        "to": {
+          "position": [
+            -3.4,
+            2.6,
+            6.2
+          ],
+          "lookAt": [
+            0.1,
+            1.45,
+            -0.45
+          ],
+          "fov": 54
+        }
+      },
+      "actors": [
+        {
+          "id": "thor",
+          "character": "thor",
+          "pose": "summon",
+          "expression": "angry",
+          "held": "axe",
+          "poseAfter": "strike",
+          "changeAt": 0.22,
+          "from": {
+            "position": [
+              0,
+              0,
+              0.3
+            ],
+            "yaw": -0.3,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              0.3,
+              0,
+              -0.25
+            ],
+            "yaw": 0.55,
+            "scale": 1
+          }
+        },
+        {
+          "id": "alien1",
+          "character": "alien",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "none",
+          "poseAfter": "fall",
+          "changeAt": 0.51,
+          "from": {
+            "position": [
+              -2,
+              0,
+              -0.8
+            ],
+            "yaw": 1.25,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              -3.25,
+              0,
+              -2.8
+            ],
+            "yaw": 1.25,
+            "scale": 1
+          }
+        },
+        {
+          "id": "alien2",
+          "character": "alien",
+          "pose": "charge",
+          "expression": "angry",
+          "held": "none",
+          "poseAfter": "fall",
+          "changeAt": 0.57,
+          "from": {
+            "position": [
+              2.1,
+              0,
+              -0.6
+            ],
+            "yaw": -1.2,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              3.4,
+              0,
+              -2.1
+            ],
+            "yaw": -1.2,
+            "scale": 1
+          }
+        },
+        {
+          "id": "alien3",
+          "character": "alien",
+          "pose": "run",
+          "expression": "angry",
+          "held": "none",
+          "poseAfter": "fall",
+          "changeAt": 0.61,
+          "from": {
+            "position": [
+              0.2,
+              0,
+              -3
+            ],
+            "yaw": 0.1,
+            "scale": 1
+          },
+          "to": {
+            "position": [
+              0.1,
+              0,
+              -5
+            ],
+            "yaw": 0.1,
+            "scale": 1
+          }
+        }
+      ],
+      "props": [],
+      "fx": [
+        {
+          "kind": "lightning",
+          "position": [
+            0.3,
+            0.3,
+            -0.28
+          ],
+          "at": 0.29,
+          "duration": 0.44,
+          "scale": 1.25,
+          "color": "#8be6ff"
+        },
+        {
+          "kind": "shockwave",
+          "position": [
+            0.3,
+            0.1,
+            -0.35
+          ],
+          "at": 0.48,
+          "duration": 0.49,
+          "scale": 3.15,
+          "color": "#65cfff"
+        },
+        {
+          "kind": "sparks",
+          "position": [
+            0.3,
+            0.8,
+            -0.35
+          ],
+          "at": 0.49,
+          "duration": 0.43,
+          "scale": 2.8,
+          "color": "#fff0ad"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.3
+        },
+        {
+          "kind": "impact",
+          "at": 0.49
+        },
+        {
+          "kind": "impact",
+          "at": 0.57
+        }
+      ]
+    },
+    {
+      "id": "gauntlet",
+      "set": "battlefield",
+      "look": "cinematic",
+      "lighting": "sunset",
+      "narration": "Nhưng Thanos đã nắm trọn sáu viên đá quyền năng.",
+      "camera": {
+        "from": {
+          "position": [
+            -2.15,
+            2.75,
+            6.8
+          ],
+          "lookAt": [
+            -0.28,
+            2.0,
+            0
+          ],
+          "fov": 51
+        },
+        "to": {
+          "position": [
+            -1.7,
+            2.5,
+            5.1
+          ],
+          "lookAt": [
+            -0.4,
+            2.0,
+            0.1
+          ],
+          "fov": 48
+        }
+      },
+      "actors": [
+        {
+          "id": "thanos",
+          "character": "thanos",
+          "pose": "idle",
+          "expression": "angry",
+          "held": "gauntlet",
+          "poseAfter": "snap",
+          "changeAt": 0.24,
+          "from": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "yaw": 0.12,
+            "scale": 1
+          }
+        },
+        {
+          "id": "thor",
+          "character": "thor",
+          "pose": "crouch",
+          "expression": "worried",
+          "held": "axe",
+          "from": {
+            "position": [
+              2.25,
+              0,
+              -2.8
+            ],
+            "yaw": -0.65,
+            "scale": 1
+          }
+        }
+      ],
+      "props": [],
+      "fx": [
+        {
+          "kind": "energy",
+          "position": [
+            -1.05,
+            2.1,
+            0.6
+          ],
+          "at": 0.3,
+          "duration": 0.7,
+          "scale": 0.76,
+          "color": "#ffbd65"
+        },
+        {
+          "kind": "sparks",
+          "position": [
+            -1.0,
+            2.1,
+            0.7
+          ],
+          "at": 0.4,
+          "duration": 0.57,
+          "scale": 0.6,
+          "color": "#c78cff"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.36
+        }
+      ]
+    },
+    {
+      "id": "snap",
+      "set": "battlefield",
+      "look": "cinematic",
+      "lighting": "sunset",
+      "narration": "Chỉ một cái búng tay, Báo Đen hóa tro cùng một nửa sinh linh.",
+      "camera": {
+        "from": {
+          "position": [
+            1.85,
+            2.65,
+            7.9
+          ],
+          "lookAt": [
+            -0.1,
+            1.65,
+            0
+          ],
+          "fov": 56
+        },
+        "to": {
+          "position": [
+            -0.6,
+            2.45,
+            6.7
+          ],
+          "lookAt": [
+            0.0,
+            1.6,
+            0
+          ],
+          "fov": 54
+        }
+      },
+      "actors": [
+        {
+          "id": "thanos",
+          "character": "thanos",
+          "pose": "snap",
+          "expression": "angry",
+          "held": "gauntlet",
+          "from": {
+            "position": [
+              -1.25,
+              0,
+              -0.2
+            ],
+            "yaw": 0.35,
+            "scale": 1
+          }
+        },
+        {
+          "id": "panther",
+          "character": "panther",
+          "pose": "gasp",
+          "expression": "shocked",
+          "held": "none",
+          "poseAfter": "gasp",
+          "changeAt": 0.38,
+          "visibleUntil": 0.84,
+          "from": {
+            "position": [
+              1.2,
+              0,
+              0.3
+            ],
+            "yaw": -0.2,
+            "scale": 1
+          },
+          "dissolveFrom": 0.42
+        },
+        {
+          "id": "thor",
+          "character": "thor",
+          "pose": "crouch",
+          "expression": "worried",
+          "held": "axe",
+          "from": {
+            "position": [
+              0.2,
+              0,
+              -2.75
+            ],
+            "yaw": 0.15,
+            "scale": 1
+          }
+        }
+      ],
+      "props": [],
+      "fx": [
+        {
+          "kind": "energy",
+          "position": [
+            -2.1,
+            2.1,
+            0.5
+          ],
+          "at": 0.22,
+          "duration": 0.55,
+          "scale": 0.8,
+          "color": "#ffd376"
+        },
+        {
+          "kind": "shockwave",
+          "position": [
+            -1.25,
+            0.1,
+            -0.2
+          ],
+          "at": 0.3,
+          "duration": 0.5,
+          "scale": 4.0,
+          "color": "#bd8fff"
+        },
+        {
+          "kind": "dust",
+          "position": [
+            1.2,
+            0.15,
+            0.3
+          ],
+          "at": 0.52,
+          "duration": 0.47,
+          "scale": 1.5,
+          "color": "#c9c0ad"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.22
+        },
+        {
+          "kind": "impact",
+          "at": 0.3
+        },
+        {
+          "kind": "whoosh",
+          "at": 0.53
+        }
+      ]
+    }
+  ]
+}

@@ -156,8 +156,33 @@ function train(g:THREE.Object3D){
  box(g,[7,4,.25],[0,2,-9.9],'#8496a6',.025);
  for(const z of [-7,-3,1,5])box(g,[1.1,.11,.60],[0,3.82,z],'#e9f0db',.03,0,'#f5dea4');
 }
+
+function battlefield(g:THREE.Object3D){
+ floor(g,100,100,'#657753');
+ // Repeated terrain details are instanced rather than hundreds of draw calls.
+ const patch=new THREE.InstancedMesh(new THREE.BoxGeometry(.09,.40,.10),material('#8c9a59'),680);
+ const matrix=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),scale=new THREE.Vector3();
+ const rand=(i:number)=>{const n=Math.sin(i*89.7+31.4)*43758.5453;return n-Math.floor(n)};
+ for(let i=0;i<680;i++){const x=(rand(i*3)-.5)*58,z=(rand(i*3+1)-.5)*53,sy=.43+rand(i*3+2)*1.3;p.set(x,.15*sy,z);q.setFromAxisAngle(new THREE.Vector3(0,1,0),rand(i+60)*Math.PI);scale.set(1,sy,1);matrix.compose(p,q,scale);patch.setMatrixAt(i,matrix)}g.add(patch);
+ // Rugged low-poly rock and a distinctive fortified city skyline.
+ for(let i=0;i<11;i++){
+  const m=new THREE.Mesh(new THREE.ConeGeometry(6+rand(i)*7,7+rand(i+11)*9,5),material(i%2?'#48645f':'#5b7266'));m.position.set(-43+i*8,3.0,-36-rand(i+23)*9);m.rotation.y=i*.47;g.add(m);
+ }
+ for(let i=0;i<13;i++)tree(g,-24+i*4.3,-18-rand(i+80)*8,2.0+rand(i+62)*.75);
+ for(let i=0;i<9;i++){
+  const x=-23+i*5.8,h=3.8+rand(i+30)*3.4;
+  const tower=box(g,[2.3,h,2.2],[x,h/2,-25],'#3e5358',.17);
+  tower.material=material('#3e5358',.46,.36);
+  box(g,[2.8,.35,2.8],[x,h,-25],'#7d8e81',.12);
+  for(let k=0;k<3;k++)box(g,[.19,.36,.10],[x-.65+k*.65,h-.75,-23.84],'#d6ba69',.02,0,'#ffc55b');
+ }
+ for(let i=0;i<20;i++){const x=(rand(i+5)-.5)*36,z=(rand(i+90)-.5)*17-3;
+  const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.31+rand(i+11)*.38,0),material('#818575'));rock.position.set(x,.14,z);rock.rotation.set(i*.6,i*.4,0);rock.castShadow=true;rock.receiveShadow=true;g.add(rock);
+ }
+}
+
 export function buildSet(name:SceneSpec['set'],lighting:SceneSpec['lighting']){
  const g=new THREE.Group();
- switch(name){case 'town':outdoors(g);break;case 'house':homeExterior(g,lighting==='night'||lighting==='suspense');break;case 'bedroom':bedroom(g);break;case 'hallway':corridor(g);break;case 'classroom':classroom(g);break;case 'factory':factory(g);break;case 'forest':forest(g);break;case 'station':station(g);break;case 'train':train(g);break;case 'studio':floor(g,20,20,'#9faebf',1);break}
+ switch(name){case 'town':outdoors(g);break;case 'house':homeExterior(g,lighting==='night'||lighting==='suspense');break;case 'bedroom':bedroom(g);break;case 'hallway':corridor(g);break;case 'classroom':classroom(g);break;case 'factory':factory(g);break;case 'forest':forest(g);break;case 'station':station(g);break;case 'train':train(g);break;case 'studio':floor(g,20,20,'#9faebf',1);break;case 'battlefield':battlefield(g);break}
  return g;
 }

@@ -86,7 +86,14 @@ try{
   const file=path.join(out,ep.slug+'.mp4');
   const rate=Math.max(850,Math.min(3600,Math.floor((17.4*1024*1024*8/duration)/1000-170)));
   const quality=args.values['full-quality']?['-crf','18']:['-b:v',rate+'k','-maxrate',Math.ceil(rate*1.14)+'k','-bufsize',rate*2+'k'];
-  const filter=`scale=${finalWidth}:${finalHeight}:flags=lanczos:in_range=full:out_range=tv,subtitles=captions.ass,format=yuv420p`;
+  let captions='captions.ass';
+  if(ep.scenes.some(s=>s.look==='cinematic')){
+   // Visual caption treatment only: preserve measured ASR times and text.
+   const raw=fs.readFileSync(path.join(out,'captions.ass'),'utf8');
+   const stylized=raw.replace('Style: Main,Noto Sans,69,','Style: Main,Noto Sans,74,').replaceAll('{\\fad(35,35)}','{\\fad(55,55)\\fscx96\\fscy96\\t(0,100,\\fscx104\\fscy104)\\t(100,180,\\fscx100\\fscy100)}');
+   captions='captions.cinematic.ass';fs.writeFileSync(path.join(out,captions),stylized);
+  }
+  const filter=`scale=${finalWidth}:${finalHeight}:flags=lanczos:in_range=full:out_range=tv,subtitles=${captions},format=yuv420p`;
   // Checkpoint independent frames. A browser restart or interrupted encode does not lose rendered shots.
   const hash=createHash('sha256').update(JSON.stringify({ep,timeline,width,height})).update(fs.readFileSync(path.join(root,'package-lock.json')));
   for(const f of fs.readdirSync(path.join(root,'src')).filter(x=>x.endsWith('.ts')).sort())hash.update(fs.readFileSync(path.join(root,'src',f)));
