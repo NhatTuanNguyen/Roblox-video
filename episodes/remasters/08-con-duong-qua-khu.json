@@ -42,7 +42,7 @@
       "id": "road-rule",
       "set": "forest",
       "lighting": "sunset",
-      "narration": "Tuấn phát hiện một con đường mà cứ đi thêm 100 mét, thời gian lại lùi một năm. Những con số trên bảng đường giảm dần sau mỗi đoạn cậu đi.",
+      "narration": "Tuấn phát hiện một con đường mà cứ đi thêm 100 mét, thời gian lại lùi một năm. Những con số trên biển báo giảm dần sau mỗi chặng đường.",
       "camera": {
         "from": {
           "position": [
