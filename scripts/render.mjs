@@ -6,6 +6,7 @@ import {parseArgs} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
 import {parseEpisode,splitCaption} from '../src/schema.ts';
+import {CONTACT_PHASE} from '../src/motion.ts';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 process.env.PLAYWRIGHT_BROWSERS_PATH??=path.join(root,'.storyforge','browsers');
@@ -14,12 +15,13 @@ const args=parseArgs({allowPositionals:true,options:{
  assets:{type:'string',default:'assets/private'},out:{type:'string'},
  preview:{type:'boolean',default:false},silent:{type:'boolean',default:false},
  width:{type:'string',default:'720'},'output-width':{type:'string',default:'1080'},
- seed:{type:'string',default:'9'},'approved-take':{type:'string',multiple:true},'full-quality':{type:'boolean',default:false},help:{type:'boolean'}
+ workers:{type:'string',default:'1'},seed:{type:'string',default:'9'},'approved-take':{type:'string',multiple:true},'full-quality':{type:'boolean',default:false},help:{type:'boolean'}
 }});
-if(args.values.help){console.log('npm run render -- episodes/nguoi-thua.json [--assets assets/private] [--preview|--silent] [--width 720] [--full-quality]');process.exit(0)}
+if(args.values.help){console.log('npm run render -- episodes/nguoi-thua.json [--assets assets/private] [--preview|--silent] [--width 720] [--workers 2] [--full-quality]');process.exit(0)}
 const epPath=path.resolve(args.positionals[0]??path.join(root,'episodes/nguoi-thua.json'));
 const ep=parseEpisode(JSON.parse(fs.readFileSync(epPath,'utf8')));
 const out=path.resolve(args.values.out??path.join(root,'output',ep.slug+(args.values.silent?'-silent':'')));fs.mkdirSync(out,{recursive:true});
+const workers=Number(args.values.workers);if(!Number.isInteger(workers)||workers<1||workers>3)throw new Error('workers must be an integer in 1..3');
 const width=Number(args.values.width),height=width*16/9,finalWidth=Number(args.values['output-width']),finalHeight=finalWidth*16/9;
 if(![360,540,576,720,1080].includes(width)||![360,540,720,1080].includes(finalWidth))throw new Error('Use a supported 9:16 width (360,540,576,720,1080)');
 const epFile=path.join(out,'episode.normalized.json');fs.writeFileSync(epFile,JSON.stringify(ep,null,2));
@@ -56,7 +58,7 @@ else {
 }
 const duration=timeline.at(-1).end,totalFrames=timeline.reduce((a,s)=>a+s.frames,0);
 if(Math.abs(duration-ep.targetSeconds)>ep.targetSeconds*.18&&!args.values.preview)console.warn(`Actual narration duration ${duration.toFixed(1)}s differs from requested ${ep.targetSeconds}s; review the script rather than cutting speech.`);
-let server,browser;
+let server,browser;const extraBrowsers=[];
 try{
  server=await createServer({root,cacheDir:path.join(root,'.storyforge','vite',ep.slug),server:{host:'127.0.0.1',port:4173,strictPort:false,hmr:false,watch:null},logLevel:'error'});await server.listen();
  const port=server.httpServer.address().port;
@@ -67,18 +69,30 @@ try{
   localChromium=await packaged.executablePath();
   extra=['--single-process','--no-zygote','--in-process-gpu'];
  }
- browser=await chromium.launch({headless:true,executablePath:localChromium,chromiumSandbox:false,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--mute-audio',...extra]});
- const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});page.setDefaultTimeout(60000);
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(`http://127.0.0.1:${port}/?render=1`,{waitUntil:'networkidle'});
- await page.waitForFunction(()=>window.storyforgeReady===true);
- const initialized=await page.evaluate(({ep,timeline,width,height})=>window.storyforge.load(ep,timeline,width,height),{ep,timeline,width,height});
- console.log('Renderer ready:',JSON.stringify(initialized));
+ const launchConfig={headless:true,executablePath:localChromium,chromiumSandbox:false,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--mute-audio',...extra]};
+ const openPage=async instance=>{
+  const page=await instance.newPage({viewport:{width,height},deviceScaleFactor:1});page.setDefaultTimeout(60000);
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(`http://127.0.0.1:${port}/?render=1`,{waitUntil:'networkidle'});
+  await page.waitForFunction(()=>window.storyforgeReady===true);
+  const initialized=await page.evaluate(({ep,timeline,width,height})=>window.storyforge.load(ep,timeline,width,height),{ep,timeline,width,height});
+  console.log('Renderer ready:',JSON.stringify(initialized));return {page,errors};
+ };
+ browser=await chromium.launch(launchConfig);const {page,errors}=await openPage(browser);
  if(args.values.preview){
   const dir=path.join(out,'previews');fs.mkdirSync(dir,{recursive:true});
-  for(const [i,s] of timeline.entries())for(const frac of [.15,.58,.88]){
-   const b64=await page.evaluate(({t})=>window.storyforge.capture(t,.94),{t:s.start+(s.end-s.start)*frac});
-   fs.writeFileSync(path.join(dir,`${String(i+1).padStart(2,'0')}-${Math.round(frac*100)}-${s.sceneId}.jpg`),Buffer.from(b64,'base64'));
+  for(const [i,s] of timeline.entries()){
+   const marks=new Map([[.15,'15'],[.58,'58'],[.88,'88']]);
+   for(const a of ep.scenes[i].actors){const beats=a.beats??[];for(const [j,b] of beats.entries()){
+    if(b.pose!=='strike'||!b.target||j===beats.length-1||(j>0&&beats[j-1].pose==='strike'))continue;
+    let end=j+1;while(end<beats.length-1&&beats[end].pose==='strike')end++;
+    const contact=b.at+(beats[end].at-b.at)*CONTACT_PHASE;
+    for(const [offset,label] of [[-.055,'pre'],[0,'hit'],[.055,'post']])marks.set(Math.max(0,Math.min(.99,contact+offset)),`${a.id}-${label}`);
+   }}
+   for(const [frac,label] of marks){
+    const b64=await page.evaluate(({t})=>window.storyforge.capture(t,.94),{t:s.start+(s.end-s.start)*frac});
+    fs.writeFileSync(path.join(dir,`${String(i+1).padStart(2,'0')}-${label}-${s.sceneId}.jpg`),Buffer.from(b64,'base64'));
+   }
   }
   if(errors.length)throw new Error(errors.join('; '));console.log('Preview frames:',dir);
  }else{
@@ -98,17 +112,25 @@ try{
   const hash=createHash('sha256').update(JSON.stringify({ep,timeline,width,height})).update(fs.readFileSync(path.join(root,'package-lock.json')));
   for(const f of fs.readdirSync(path.join(root,'src')).filter(x=>x.endsWith('.ts')).sort())hash.update(fs.readFileSync(path.join(root,'src',f)));
   const frameDir=path.join(out,'frames',hash.digest('hex').slice(0,20));fs.mkdirSync(frameDir,{recursive:true});
-  let reused=0;
-  for(let i=0;i<totalFrames;i++){
-   const framePath=path.join(frameDir,String(i).padStart(6,'0')+'.jpg');
-   if(fs.existsSync(framePath)&&fs.statSync(framePath).size>100){reused++;continue}
-   const b64=await page.evaluate(({t})=>window.storyforge.capture(t,.93),{t:i/ep.fps});
-   if(errors.length)throw new Error(errors.join('; '));
-   const jpg=Buffer.from(b64,'base64');
-   if(jpg.length<100||jpg[0]!==0xff||jpg[1]!==0xd8)throw new Error('Invalid captured frame '+i);
-   fs.writeFileSync(framePath+'.tmp',jpg);fs.renameSync(framePath+'.tmp',framePath);
-   if(i%90===0)console.log(`Rendered ${i+1}/${totalFrames}`);
+  let reused=0,done=0;
+  // Independent deterministic ranges share only the frame checkpoint directory.
+  // The default remains one worker; use 2–3 only on machines with enough RAM.
+  const pages=[{page,errors}];
+  for(let i=1;i<workers;i++){const b=await chromium.launch(launchConfig);extraBrowsers.push(b);pages.push(await openPage(b));}
+  async function captureRange({page,errors},from,to){
+   for(let i=from;i<to;i++){
+    const framePath=path.join(frameDir,String(i).padStart(6,'0')+'.jpg');
+    if(fs.existsSync(framePath)&&fs.statSync(framePath).size>100){reused++;done++;continue}
+    const b64=await page.evaluate(({t})=>window.storyforge.capture(t,.93),{t:i/ep.fps});
+    if(errors.length)throw new Error(errors.join('; '));
+    const jpg=Buffer.from(b64,'base64');
+    if(jpg.length<100||jpg[0]!==0xff||jpg[1]!==0xd8)throw new Error('Invalid captured frame '+i);
+    fs.writeFileSync(framePath+'.tmp',jpg);fs.renameSync(framePath+'.tmp',framePath);
+    done++;if(done%90===1)console.log(`Rendered ${done}/${totalFrames}`);
+   }
   }
+  const outcomes=await Promise.allSettled(pages.map((p,i)=>captureRange(p,Math.floor(i*totalFrames/workers),Math.floor((i+1)*totalFrames/workers))));
+  const failed=outcomes.find(x=>x.status==='rejected');if(failed)throw failed.reason;
   console.log(`Frames complete: ${totalFrames} (${reused} reused)`);
   const temp=path.join(out,ep.slug+'.pending.mp4');
   run('ffmpeg',['-hide_banner','-loglevel','error','-y','-framerate',String(ep.fps),'-i',path.join(frameDir,'%06d.jpg'),'-i','mix.wav','-vf',filter,'-c:v','libx264','-preset','veryfast',...quality,'-threads','5','-color_range','tv','-c:a','aac','-b:a','160k','-ar','48000','-ac','2','-t',String(duration),'-movflags','+faststart',temp],{cwd:out});
@@ -124,5 +146,5 @@ try{
   run(process.execPath,[path.join(root,'scripts/export-delivery.mjs'),file,'--audio',path.join(out,'mix.wav')]);
  }
 }finally{
- await browser?.close();await server?.close();
+ await Promise.allSettled(extraBrowsers.map(b=>b.close()));await browser?.close();await server?.close();
 }

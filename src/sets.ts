@@ -181,8 +181,19 @@ function battlefield(g:THREE.Object3D){
  }
 }
 
+function citadel(g:THREE.Object3D){
+ floor(g,44,44,'#797d7b');
+ for(let i=-8;i<=8;i++){box(g,[.035,.013,30],[i*1.8,.015,-3],'#4b5b60',0);box(g,[30,.013,.035],[0,.015,i*1.8-3],'#4b5b60',0)}
+ for(const x of [-4.5,4.5])for(const z of [-5,-1,3]){
+  box(g,[1.05,.33,1.05],[x,.15,z],'#474e5b',.045);box(g,[.61,5.4,.61],[x,2.7,z],'#625f68',.06);box(g,[.89,.23,.89],[x,5.4,z],'#b09557',.03);
+  box(g,[.08,3.9,.08],[x+(x<0?.33:-.33),2.8,z],'#4bcee1',.018,0,'#46bbd5');
+ }
+ box(g,[11,.52,2],[0,5.25,-5],'#3c4854',.08);box(g,[11,.13,.25],[0,4.89,-4.0],'#bd9b52',.025);
+ for(let i=0;i<10;i++){const x=-10+i*2.2,h=4+(i%3)*1.7;box(g,[1.5,h,1.7],[x,h/2,-12],'#3a505b',.08);box(g,[1.55,.23,1.8],[x,h,-12],'#c4a362',.035);for(let k=0;k<3;k++)box(g,[.16,.4,.06],[x+(k-1)*.38,h-.65,-11.12],'#9acdd4',.016,0,'#5bc5db')}
+}
+
 export function buildSet(name:SceneSpec['set'],lighting:SceneSpec['lighting']){
  const g=new THREE.Group();
- switch(name){case 'town':outdoors(g);break;case 'house':homeExterior(g,lighting==='night'||lighting==='suspense');break;case 'bedroom':bedroom(g);break;case 'hallway':corridor(g);break;case 'classroom':classroom(g);break;case 'factory':factory(g);break;case 'forest':forest(g);break;case 'station':station(g);break;case 'train':train(g);break;case 'studio':floor(g,20,20,'#9faebf',1);break;case 'battlefield':battlefield(g);break}
+ switch(name){case 'town':outdoors(g);break;case 'house':homeExterior(g,lighting==='night'||lighting==='suspense');break;case 'bedroom':bedroom(g);break;case 'hallway':corridor(g);break;case 'classroom':classroom(g);break;case 'factory':factory(g);break;case 'forest':forest(g);break;case 'station':station(g);break;case 'train':train(g);break;case 'studio':floor(g,20,20,'#9faebf',1);break;case 'battlefield':battlefield(g);break;case 'citadel':citadel(g);break}
  return g;
 }

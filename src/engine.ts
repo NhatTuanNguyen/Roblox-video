@@ -1,9 +1,11 @@
 import * as THREE from 'three';
 import {gsap} from 'gsap';
 import {parseEpisode,type Episode,type SceneSpec,type TimelineScene} from './schema.ts';
-import {createCharacter,poseRig,createProp,updateProp,type Rig,type BuiltProp} from './models.ts';
+import {createCharacter,poseRig,setExpression,createProp,updateProp,type Rig,type BuiltProp} from './models.ts';
 import {buildSet} from './sets.ts';
 import {dressRig,makeCinema,updateCinema,updateCinematicRig,addCinematicSky,makeDissolution,updateDissolution,type Dissolution,type Cinema} from './cinematic.ts';
+import {articulate,poseArticulated,aimImpact,orientShield,type Articulation} from './articulated.ts';
+import {motionSample,type MotionSample} from './motion.ts';
 const smooth=gsap.parseEase('power2.inOut');
 const linear=gsap.parseEase('none');
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
@@ -17,6 +19,7 @@ interface Shot{
  spec:SceneSpec;
  cinema?:Cinema;
  dissolves:Map<string,Dissolution>;
+ joints:Map<string,Articulation>;
 }
 const palettes={
  day:{sky:'#91bdd7',fog:'#a8c6d7',hemi:'#e9f5ff',ground:'#9a8c77',sun:'#fff0ce',intensity:2.35,ambient:2.0},
@@ -66,11 +69,11 @@ export class StoryForge {
   const fill=new THREE.DirectionalLight(spec.lighting==='night'?'#8bace7':'#f5dac9',spec.lighting==='day'?.55:.75);fill.position.set(5,3,8);scene.add(fill);
   if(cinematic){addCinematicSky(scene);const rim=new THREE.DirectionalLight('#83ccff',1.55);rim.position.set(6,4,4);scene.add(rim);scene.fog=new THREE.FogExp2('#8a8884',.035);}
   scene.add(buildSet(spec.set,spec.lighting));
-  const actors=new Map<string,Rig>(),dissolves=new Map<string,Dissolution>();
-  for(const a of spec.actors){const rig=createCharacter(this.episode.characters[a.character],a.held);dressRig(rig,a.held);actors.set(a.id,rig);scene.add(rig.root);const d=makeDissolution(scene,rig,a);if(d)dissolves.set(a.id,d);}
+  const actors=new Map<string,Rig>(),dissolves=new Map<string,Dissolution>(),joints=new Map<string,Articulation>();
+  for(const a of spec.actors){const rig=createCharacter(this.episode.characters[a.character],a.held);dressRig(rig,a.held,a.stones);if(spec.rig==='articulated')joints.set(a.id,articulate(rig));actors.set(a.id,rig);scene.add(rig.root);const d=makeDissolution(scene,rig,a);if(d)dissolves.set(a.id,d);}
   const props=spec.props.map(p=>{const b=createProp(p);scene.add(b.root);return b});
   const camera=new THREE.PerspectiveCamera(spec.camera.from.fov,this.width/this.height,.06,90);
-  return {scene,actors,props,camera,background,spec,dissolves,cinema:cinematic?makeCinema(scene,spec):undefined};
+  return {scene,actors,props,camera,background,spec,dissolves,joints,cinema:cinematic?makeCinema(scene,spec):undefined};
  }
  private getShot(index:number){
   let x=this.cache.get(index);if(!x){x=this.makeShot(index);this.cache.set(index,x)}return x;
@@ -81,6 +84,7 @@ export class StoryForge {
   let i=this.timeline.findIndex(x=>t<x.end);if(i<0)i=this.timeline.length-1;
   const cut=this.timeline[i],shot=this.getShot(i),{spec}=shot, local=t-cut.start,p=clamp(local/(cut.end-cut.start)),q=smooth(p);
   this.sceneIndex=i;
+  const contacts:{rig:Rig,joints:Articulation,m:MotionSample}[]=[];
   for(const a of spec.actors){
    const r=shot.actors.get(a.id)!,progress=clamp((p-a.motionFrom)/(a.motionUntil-a.motionFrom)),motion=a.pose==='walk'||a.pose==='run'||a.pose==='charge'?linear(progress):smooth(progress);
    r.root.visible=p>=a.visibleFrom&&p<=a.visibleUntil;
@@ -89,9 +93,15 @@ export class StoryForge {
    r.root.rotation.y=lerp(a.from.yaw,to.yaw,q);r.root.scale.setScalar(r.character.scale*lerp(a.from.scale,to.scale,q));
    const pose=p>=a.changeAt?a.poseAfter??a.pose:a.pose,expr=p>=a.changeAt?a.expressionAfter??a.expression:a.expression;
    const poseProgress=shot.cinema&&a.poseAfter?(p<a.changeAt?clamp(p/Math.max(.001,a.changeAt)):clamp((p-a.changeAt)/Math.max(.001,1-a.changeAt))):p;
-   poseRig(r,pose,expr,local,poseProgress);if(shot.cinema)updateCinematicRig(r,local,poseProgress,pose);
+   const joints=shot.joints.get(a.id);
+   if(joints){
+    const m:MotionSample=a.beats?motionSample(a,p,cut.end-cut.start):{position:r.root.position.toArray(),yaw:r.root.rotation.y,pose,previous:pose,previousPhase:0,blend:1,expression:expr,phase:poseProgress,elapsed:local,speed:a.to?Math.hypot(a.to.position[0]-a.from.position[0],a.to.position[2]-a.from.position[2])/((cut.end-cut.start)*(a.motionUntil-a.motionFrom)):0};
+    r.root.position.set(...m.position);r.root.rotation.y=m.yaw;setExpression(r,m.expression);poseArticulated(r,joints,m,local);if(shot.cinema)updateCinematicRig(r,local,m.phase,m.pose);if(m.pose==='strike'&&m.target)contacts.push({rig:r,joints,m});
+   }else{poseRig(r,pose,expr,local,poseProgress);if(shot.cinema)updateCinematicRig(r,local,poseProgress,pose);}
    const d=shot.dissolves.get(a.id);if(d)updateDissolution(d,p);
   }
+  for(const c of contacts){const target=shot.actors.get(c.m.target!);if(target?.root.visible)aimImpact(c.rig,c.joints,target,c.m.phase);}
+  for(const [id] of shot.joints)orientShield(shot.actors.get(id)!);
   for(const b of shot.props)updateProp(b,p,local);
   const f=spec.camera.from,to=spec.camera.to??f;
   const pos=f.position.map((v,j)=>lerp(v,to.position[j],q)) as [number,number,number];

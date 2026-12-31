@@ -98,8 +98,11 @@ export function createCharacter(c:CharacterSpec,held='none'):Rig{
  return {root,body,head,arms,legs,face,character:c,expression:'neutral'};
 }
 export function shade(hex:string,factor:number){const c=new THREE.Color(hex);c.multiplyScalar(factor);return '#'+c.getHexString()}
-export function poseRig(r:Rig,pose:PoseName,expr:Expr,t:number,progress:number){
+export function setExpression(r:Rig,expr:Expr){
  if(r.expression!==expr){r.face.material.map=faceTexture(expr,r.character.accessory);r.face.material.needsUpdate=true;r.expression=expr}
+}
+export function poseRig(r:Rig,pose:PoseName,expr:Expr,t:number,progress:number){
+ setExpression(r,expr);
  const [l,rr]=r.arms,[ll,rl]=r.legs;
  for(const b of [l,rr,ll,rl,r.head])b.rotation.set(0,0,0);
  r.body.position.set(0,.025*Math.sin(t*3.4),0);r.body.rotation.set(0,0,0);

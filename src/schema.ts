@@ -6,15 +6,19 @@ export const CharacterSchema=z.object({
   skin:Color.default("#e5b88d"), shirt:Color.default("#f2b549"),
   pants:Color.default("#344d77"), hair:Color.default("#2c2432"),
   style:z.enum(["hoodie","shirt","uniform","coat"]).default("shirt"),
-  costume:z.enum(["shield-hero","thunder-hero","gauntlet-villain","raider","panther-hero"]).optional(),
+  costume:z.enum(["shield-hero","thunder-hero","gauntlet-villain","raider","panther-hero","vision-hero","witch-hero"]).optional(),
   accessory:z.enum(["none","cap","scarf","glasses"]).default("none"),
   scale:z.number().min(.5).max(1.6).default(1)
 }).strict();
 const Transform=z.object({
   position:Vec3, yaw:z.number().finite().default(0), scale:z.number().min(.1).max(3).default(1)
 }).strict();
-export const Pose=z.enum(["idle","walk","run","point","gasp","wave","reach","hug","sneak","crouch","sit","charge","strike","block","leap","summon","snap","fall"]);
+export const Pose=z.enum(["idle","walk","run","point","gasp","wave","reach","hug","sneak","crouch","sit","charge","strike","block","leap","summon","snap","fall","stagger","land","kneel","guard"]);
 export const Expression=z.enum(["neutral","happy","worried","shocked","angry","sad","smirk"]);
+const MotionBeat=z.object({
+ at:z.number().min(0).max(1),position:Vec3,yaw:z.number().finite(),pose:Pose,
+ expression:Expression.optional(),ease:z.enum(["linear","smooth","out"]).default("smooth"),target:z.string().optional()
+}).strict();
 const ActorSchema=z.object({
   id:z.string().regex(/^[a-zA-Z0-9_-]+$/), character:z.string(),
   from:Transform, to:Transform.optional(),
@@ -23,6 +27,8 @@ const ActorSchema=z.object({
   visibleFrom:z.number().min(0).max(1).default(0), visibleUntil:z.number().min(0).max(1).default(1),
   motionFrom:z.number().min(0).max(1).default(0), motionUntil:z.number().min(0).max(1).default(1),
   dissolveFrom:z.number().min(0).max(1).optional(),
+  beats:z.array(MotionBeat).min(2).max(30).optional(),
+  stones:z.number().int().min(0).max(6).default(6),
   held:z.enum(["none","phone","note","flashlight","shield","axe","gauntlet"]).default("none")
 }).strict();
 const CameraKey=z.object({position:Vec3,lookAt:Vec3,fov:z.number().min(25).max(80).default(46)}).strict();
@@ -36,7 +42,7 @@ export const PropSchema=z.object({
 }).strict();
 export const SceneSchema=z.object({
   id:z.string().regex(/^[a-zA-Z0-9_-]+$/),
-  set:z.enum(["town","house","bedroom","hallway","classroom","factory","forest","studio","station","train","battlefield"]),
+  set:z.enum(["town","house","bedroom","hallway","classroom","factory","forest","studio","station","train","battlefield","citadel"]),
   lighting:z.enum(["day","sunset","night","suspense"]).default("day"),
   narration:z.string().min(1).max(400),
   voiceSeedOffsets:z.array(z.number().int().min(0).max(10000)).max(30).optional(),
@@ -45,6 +51,7 @@ export const SceneSchema=z.object({
   actors:z.array(ActorSchema).max(16),
   props:z.array(PropSchema).max(40).default([]),
   look:z.enum(["classic","cinematic"]).default("classic"),
+  rig:z.enum(["classic","articulated"]).default("classic"),
   fx:z.array(z.object({
     kind:z.enum(["lightning","shockwave","sparks","portal","dust","energy"]),
     position:Vec3, at:z.number().min(0).max(1), duration:z.number().gt(0).max(1).default(.3),
@@ -73,6 +80,11 @@ export const EpisodeSchema=z.object({
       if(ids.has(a.id))ctx.addIssue({code:"custom",path:["scenes",i,"actors",j,"id"],message:"Duplicate actor id"});
       ids.add(a.id);
       if(!Object.hasOwn(ep.characters,a.character))ctx.addIssue({code:"custom",path:["scenes",i,"actors",j,"character"],message:"Unknown character"});
+      if(a.beats){
+        const b=a.beats;
+        if(s.rig!=="articulated"||b[0].at!==0||b.at(-1)!.at!==1||b.some((k,j)=>j>0&&k.at<=b[j-1].at))ctx.addIssue({code:"custom",path:["scenes",i,"actors",j,"beats"],message:"Articulated beats must increase strictly from 0 to 1"});
+        for(const k of b)if(k.target&&(k.target===a.id||!s.actors.some(x=>x.id===k.target)))ctx.addIssue({code:"custom",path:["scenes",i,"actors",j,"beats"],message:"Unknown or self contact target"});
+      }
       if(a.visibleFrom>a.visibleUntil||a.motionFrom>=a.motionUntil||(a.dissolveFrom!==undefined&&(a.dissolveFrom<a.visibleFrom||a.dissolveFrom>=a.visibleUntil)))ctx.addIssue({code:"custom",path:["scenes",i,"actors",j],message:"Invalid timing interval"});
     }
     for(const [j,p] of s.props.entries()){

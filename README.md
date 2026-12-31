@@ -56,6 +56,7 @@ The spoken timeline is measured from actual audio. The renderer synthesizes each
 | `src/models.ts` | Reusable beveled block rigs and animated props |
 | `src/sets.ts` | Eleven reusable environments, including a battlefield |
 | `src/cinematic.ts` | Optional cinematic costumes, atmosphere, lighting, energy effects, ash dissolution |
+| `src/motion.ts` and `src/articulated.ts` | Opt-in deterministic layered joint animation, gait IK and timed choreography |
 | `src/engine.ts` | Deterministic camera/actor animation and renderer |
 | `scripts/voice.py` | Boxy speech, timestamps, local music ducking and captions |
 | `scripts/render.mjs` | Preview, render, mux, verify |
@@ -75,3 +76,14 @@ Initial scope: Vietnamese Boxy narration, eleven visual sets, eighteen poses, ed
 Audio assets, model caches, render outputs and credentials are excluded from Git. Use only audio you have permission to use; possessing the bundle does not establish redistribution or commercial rights. The video is rendered locally and never published automatically.
 
 When a narration changes but the underlying scene visuals and cast are identical, `scripts/reuse-frames.py OLD_OUTPUT NEW_OUTPUT` can encode the new verified timeline from the original complete frame sequence rather than rendering the geometry again.
+
+### Articulated action stories
+
+`rig: "articulated"` is an opt-in scene setting. Use ordered `beats` to coordinate approach, guard, strike, hit reaction and fall. The engine preserves legacy scenes and the existing verified speech pipeline. The longer Wakanda example is a block-character retelling with 14 shots.
+
+```sh
+npm run preview-frames -- episodes/demos/wakanda-infinity-story.json
+npm run render -- episodes/demos/wakanda-infinity-story.json --width 1080 --full-quality --workers 2
+```
+
+`--workers 2` renders independent frame ranges in separate browser instances (default 1, maximum 3); only use multiple workers on a computer with enough memory. Frame checkpoints and the full output validation still apply. See the [choreography guide](.agents/skills/storyforge/references/choreography.md).

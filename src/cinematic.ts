@@ -17,7 +17,7 @@ function star(p:THREE.Object3D,r:number,y:number,z:number,color:string){
 function metalBox(p:THREE.Object3D,sz:[number,number,number],pos:[number,number,number],color:string){
  const m=box(p,sz,pos,color,.06);m.material=material(color,.42,.48);return m;
 }
-export function dressRig(r:Rig,held:ActorSpec['held']){
+export function dressRig(r:Rig,held:ActorSpec['held'],stones=6){
  const {body,head,arms,legs}=r,c=r.character;const outfit=c.costume;
  if(outfit==='shield-hero'){
   box(body,[.9,.6,.1],[0,1.57,.32],'#172b45',.075);star(body,.18,1.66,.385,'#e9e6d8');
@@ -64,24 +64,34 @@ export function dressRig(r:Rig,held:ActorSpec['held']){
   for(const x of [-.32,.32]){box(head,[.16,.06,.05],[x,.03,.44],'#f89439',.01,0,'#f8931c')}
   for(const a of arms)for(let j=0;j<3;j++){const claw=box(a,[.075,.24,.075],[(j-1)*.10,-.95,.12],'#a7b8b6',.018);claw.rotation.x=.22}
  }
+ if(outfit==='vision-hero'){
+  metalBox(body,[.93,.68,.12],[0,1.55,.34],'#25604e');metalBox(body,[.64,.17,.14],[0,1.69,.38],'#b69953');
+  const gem=box(head,[.12,.13,.06],[0,.22,.43],'#ffdf6e',.025,0,'#ffe34d');gem.rotation.z=PI/4;
+  const cape=group(body,[0,1.94,-.34]);cape.name='cinematic-cape';for(let i=0;i<5;i++)box(cape,[.21,1.50,.075],[(i-2)*.21,-.68,-.12],'#c8a95e',.045);
+ }
+ if(outfit==='witch-hero'){
+  metalBox(body,[.94,.7,.1],[0,1.55,.34],'#711e3c');
+  for(const x of [-.35,.35])box(head,[.20,.60,.78],[x,.02,-.07],'#6c3a2f',.045);
+  const cape=group(body,[0,1.92,-.34]);cape.name='cinematic-cape';for(let i=0;i<5;i++)box(cape,[.21,1.42,.075],[(i-2)*.21,-.68,-.12],'#77192b',.045);
+ }
  if(held==='shield'){
-  const shield=group(arms[0],[0,-.62,.31]);shield.rotation.y=-.05;
+  const shield=group(arms[0],[0,-.62,.31]);shield.name='cinematic-shield';shield.rotation.y=-.05;
   cylinder(shield,.52,.12,'#a62e38',v(0,0,0),.55,48);
   cylinder(shield,.42,.035,'#d8d9d2',v(0,0,.071),.62,48);
   cylinder(shield,.32,.035,'#a82d39',v(0,0,.097),.45,48);
   cylinder(shield,.225,.04,'#254b77',v(0,0,.124),.45,48);star(shield,.15,0,.149,'#eef0e7');
  }
  if(held==='axe'){
-  const axe=group(arms[1],[0,-.78,.14]);axe.rotation.z=-PI/2;
+  const axe=group(arms[1],[0,-.78,.14]);axe.name='cinematic-axe';axe.rotation.z=-PI/2;
   box(axe,[.15,1.26,.15],[0,.47,0],'#6d4935',.035);
   metalBox(axe,[.53,.37,.28],[.08,.97,0],'#849fae');
   const edge=metalBox(axe,[.26,.64,.15],[.33,.97,0],'#c3dbe0');edge.rotation.z=-.17;
  }
  if(held==='gauntlet'){
   const hand=group(arms[0],[0,-.78,0]);hand.name='cinematic-gauntlet';metalBox(hand,[.43,.55,.53],[0,.035,0],'#cba24d');
-  for(const [i,col] of ['#f8d45b','#42ddee','#ff525b','#bd73ff','#59eb82','#fa9746'].entries()){
+  for(const [i,col] of ['#42ddee','#ff525b','#bd73ff','#59eb82','#fa9746','#f8d45b'].slice(0,stones).entries()){
    const stone=new THREE.Mesh(new THREE.SphereGeometry(i===5?.087:.061,10,6),new THREE.MeshBasicMaterial({color:col}));
-   stone.position.set((i%3-1)*.125,-.25,(Math.floor(i/3)-.5)*.15);hand.add(stone);
+   stone.position.set((i%3-1)*.125,-.13-Math.floor(i/3)*.105,.278);hand.add(stone);
   }
   const fingers=group(hand,[0,-.24,.03]);fingers.name='snap-fingers';
   for(let k=0;k<4;k++){const finger=box(fingers,[.075,.23,.085],[(k-1.5)*.10,-.09,0],'#c3a050',.022);finger.rotation.x=k%2?-.27:.23}
