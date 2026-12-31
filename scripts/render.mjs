@@ -13,11 +13,11 @@ process.env.PLAYWRIGHT_BROWSERS_PATH??=path.join(root,'.storyforge','browsers');
 const {chromium}=await import('playwright');
 const args=parseArgs({allowPositionals:true,options:{
  assets:{type:'string',default:'assets/private'},out:{type:'string'},
- preview:{type:'boolean',default:false},silent:{type:'boolean',default:false},
+ preview:{type:'boolean',default:false},silent:{type:'boolean',default:false},'reuse-audio':{type:'string'},'timeline-file':{type:'string'},'captions-file':{type:'string'},
  width:{type:'string',default:'720'},'output-width':{type:'string',default:'1080'},
  workers:{type:'string',default:'1'},seed:{type:'string',default:'9'},'approved-take':{type:'string',multiple:true},'full-quality':{type:'boolean',default:false},help:{type:'boolean'}
 }});
-if(args.values.help){console.log('npm run render -- episodes/nguoi-thua.json [--assets assets/private] [--preview|--silent] [--width 720] [--workers 2] [--full-quality]');process.exit(0)}
+if(args.values.help){console.log('npm run render -- episodes/nguoi-thua.json [--assets assets/private] [--preview|--silent] [--width 720] [--workers 2] [--full-quality] [--reuse-audio APPROVED.mp4 --timeline-file timeline.json --captions-file captions.ass]');process.exit(0)}
 const epPath=path.resolve(args.positionals[0]??path.join(root,'episodes/nguoi-thua.json'));
 const ep=parseEpisode(JSON.parse(fs.readFileSync(epPath,'utf8')));
 const out=path.resolve(args.values.out??path.join(root,'output',ep.slug+(args.values.silent?'-silent':'')));fs.mkdirSync(out,{recursive:true});
@@ -42,8 +42,19 @@ function silentAssets(timeline){
  // Prevent accidental reuse of a silent mix in a voice render.
  fs.rmSync(path.join(out,'audio-key.txt'),{force:true});
 }
+const reuseSource=args.values['reuse-audio']?path.resolve(args.values['reuse-audio']):null;
+if([args.values['reuse-audio'],args.values['timeline-file'],args.values['captions-file']].filter(Boolean).length!==0&&(!reuseSource||!args.values['timeline-file']||!args.values['captions-file']||args.values.silent))throw new Error('Reuse requires --reuse-audio, --timeline-file, --captions-file together (not --silent)');
+function probeFile(f){const r=spawnSync('ffprobe',['-v','error','-show_entries','format=duration,size:stream=codec_name,width,height,r_frame_rate,nb_frames,duration','-of','json',f],{encoding:'utf8'});if(r.status!==0)throw new Error('Unable to probe '+f);return JSON.parse(r.stdout);}
+function packetHashes(f){const r=spawnSync('ffprobe',['-v','error','-select_streams','a:0','-show_packets','-show_data_hash','sha256','-show_entries','packet=data_hash','-of','json',f],{encoding:'utf8',maxBuffer:16*1024*1024});if(r.status!==0)throw new Error('Audio packet validation failed');return JSON.parse(r.stdout).packets.map(p=>p.data_hash);}
 let timeline;
-if(args.values.preview){timeline=estimate()}
+if(reuseSource){
+ timeline=JSON.parse(fs.readFileSync(path.resolve(args.values['timeline-file']),'utf8'));
+ const source=probeFile(reuseSource),video=source.streams.find(s=>s.codec_name==='h264'),audio=source.streams.find(s=>s.codec_name==='aac');
+ const end=timeline.at(-1)?.end,count=timeline.reduce((n,t)=>n+t.frames,0);
+ if(!audio||!video||video.r_frame_rate!==`${ep.fps}/1`||Number(video.nb_frames)!==count||Math.abs(Number(source.format.duration)-end)>.05)throw Error('Approved source duration/FPS/frame count differs from supplied timeline');
+ fs.copyFileSync(path.resolve(args.values['captions-file']),path.join(out,'captions.ass'));fs.writeFileSync(path.join(out,'timeline.json'),JSON.stringify(timeline,null,2));
+ console.log('Preserving the approved source AAC stream and exact shot timeline');
+}else if(args.values.preview){timeline=estimate()}
 else if(args.values.silent){timeline=estimate();silentAssets(timeline)}
 else {
  const assetDir=path.resolve(args.values.assets);
@@ -96,7 +107,7 @@ try{
   }
   if(errors.length)throw new Error(errors.join('; '));console.log('Preview frames:',dir);
  }else{
-  if(!fs.existsSync(path.join(out,'mix.wav')))throw new Error('Audio missing');
+  if(!reuseSource&&!fs.existsSync(path.join(out,'mix.wav')))throw new Error('Audio missing');
   const file=path.join(out,ep.slug+'.mp4');
   const rate=Math.max(850,Math.min(3600,Math.floor((17.4*1024*1024*8/duration)/1000-170)));
   const quality=args.values['full-quality']?['-crf','18']:['-b:v',rate+'k','-maxrate',Math.ceil(rate*1.14)+'k','-bufsize',rate*2+'k'];
@@ -133,17 +144,18 @@ try{
   const failed=outcomes.find(x=>x.status==='rejected');if(failed)throw failed.reason;
   console.log(`Frames complete: ${totalFrames} (${reused} reused)`);
   const temp=path.join(out,ep.slug+'.pending.mp4');
-  run('ffmpeg',['-hide_banner','-loglevel','error','-y','-framerate',String(ep.fps),'-i',path.join(frameDir,'%06d.jpg'),'-i','mix.wav','-vf',filter,'-c:v','libx264','-preset','veryfast',...quality,'-threads','5','-color_range','tv','-c:a','aac','-b:a','160k','-ar','48000','-ac','2','-t',String(duration),'-movflags','+faststart',temp],{cwd:out});
+  run('ffmpeg',['-hide_banner','-loglevel','error','-y','-framerate',String(ep.fps),'-i',path.join(frameDir,'%06d.jpg'),'-i',reuseSource??'mix.wav','-map','0:v:0','-map','1:a:0','-vf',filter,'-c:v','libx264','-preset','veryfast',...quality,'-threads','5','-color_range','tv',...(reuseSource?['-c:a','copy']:['-c:a','aac','-b:a','160k','-ar','48000','-ac','2']),'-t',String(duration),'-movflags','+faststart',temp],{cwd:out});
   const probe=spawnSync('ffprobe',['-v','error','-show_entries','format=duration,size:stream=codec_name,width,height,r_frame_rate,nb_frames,channels,duration','-of','json',temp],{encoding:'utf8'});
   if(probe.status!==0)throw new Error('ffprobe failed');
   const report=JSON.parse(probe.stdout);const v=report.streams.find(s=>s.codec_name==='h264'),a=report.streams.find(s=>s.codec_name==='aac');
   if(!v||!a||v.width!==finalWidth||v.height!==finalHeight||Number(v.nb_frames)!==totalFrames||Math.abs(Number(report.format.duration)-duration)>1/ep.fps+.06)throw new Error('Output validation failed: '+JSON.stringify(report));
   run('ffmpeg',['-v','error','-i',temp,'-f','null','-']);
+  if(reuseSource){const a=packetHashes(reuseSource),b=packetHashes(temp);if(a.length!==b.length||a.some((x,i)=>x!==b[i]))throw Error('Approved AAC packet payload changed');report.approvedAacPacketsCopied=b.length;}
   fs.renameSync(temp,file);
   fs.writeFileSync(path.join(out,'verified.json'),JSON.stringify(report,null,2));
   console.log('MP4 verified:',file,JSON.stringify(report));
   // Preserve the original master resolution/FPS; independently encode and copy the approved mix.
-  run(process.execPath,[path.join(root,'scripts/export-delivery.mjs'),file,'--audio',path.join(out,'mix.wav')]);
+  if(!reuseSource)run(process.execPath,[path.join(root,'scripts/export-delivery.mjs'),file,'--audio',path.join(out,'mix.wav')]);
  }
 }finally{
  await Promise.allSettled(extraBrowsers.map(b=>b.close()));await browser?.close();await server?.close();

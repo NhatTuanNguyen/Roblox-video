@@ -192,8 +192,28 @@ function citadel(g:THREE.Object3D){
  for(let i=0;i<10;i++){const x=-10+i*2.2,h=4+(i%3)*1.7;box(g,[1.5,h,1.7],[x,h/2,-12],'#3a505b',.08);box(g,[1.55,.23,1.8],[x,h,-12],'#c4a362',.035);for(let k=0;k<3;k++)box(g,[.16,.4,.06],[x+(k-1)*.38,h-.65,-11.12],'#9acdd4',.016,0,'#5bc5db')}
 }
 
+// Indoor location with a real doorway aperture, side panels, deep passage and camera fixtures.
+function elevatorLobby(g:THREE.Object3D){
+ floor(g,8,16,'#474a52',.78);
+ for(const x of [-3.88,3.88]){box(g,[.24,4,16],[x,2,0],'#505a64',.025);box(g,[.10,.22,15.9],[x*.966,.12,0],'#242a32',.01);}
+ for(const x of [-2.45,2.45]){
+  box(g,[2.8,4.0,.26],[x,2,-.43],'#48515b',.024);
+  box(g,[2.75,1.02,.065],[x,.57,-.26],'#343b43',.018);
+  box(g,[2.75,.065,.08],[x,1.10,-.22],'#78828b',.012);
+  box(g,[.09,3.98,.07],[Math.sign(x)*1.12,2,-.22],'#87939c',.01);
+ }
+ box(g,[2.20,.58,.30],[0,3.69,-.43],'#313a43',.025);
+ // The corridor through the lift remains dark and physically enclosed.
+ for(const x of [-1.02,1.02]){box(g,[.14,3.20,4.8],[x,1.6,-2.9],'#28313c',.015);box(g,[.04,.1,4.6],[x*.92,.16,-2.9],'#7b323a',.01,0,'#a42948')}
+ box(g,[2.08,3.25,.20],[0,1.63,-5.3],'#171d28',.025);
+ for(const z of [-3.75,-1.95,1.45,4.35]){box(g,[1.9,.16,.34],[0,3.83,z],'#26313a',.02);box(g,[1.63,.035,.23],[0,3.73,z],'#d0e4e9',.018,0,'#7aa8c6')}
+ for(const x of [-2.5,2.5]){box(g,[.48,.63,.09],[x,2.53,-.23],'#222a34',.025);box(g,[.37,.48,.025],[x,2.53,-.175],'#878f90',.01);for(let i=0;i<4;i++)box(g,[.25,.025,.012],[x,2.67-.078*i,-.155],'#414951',.005)}
+ // Security camera body and lens set at the top right of the doorway.
+ const c=group(g,[2.85,3.35,-.06]);c.rotation.y=-.45;box(c,[.14,.24,.18],[0,.02,0],'#252e36',.02);box(c,[.46,.26,.37],[0,-.08,.20],'#adb6bd',.035);box(c,[.21,.15,.07],[0,-.08,.416],'#171c21',.03);box(c,[.052,.045,.018],[.16,-.08,.42],'#f3405c',.008,0,'#f3405c');
+}
+
 export function buildSet(name:SceneSpec['set'],lighting:SceneSpec['lighting']){
  const g=new THREE.Group();
- switch(name){case 'town':outdoors(g);break;case 'house':homeExterior(g,lighting==='night'||lighting==='suspense');break;case 'bedroom':bedroom(g);break;case 'hallway':corridor(g);break;case 'classroom':classroom(g);break;case 'factory':factory(g);break;case 'forest':forest(g);break;case 'station':station(g);break;case 'train':train(g);break;case 'studio':floor(g,20,20,'#9faebf',1);break;case 'battlefield':battlefield(g);break;case 'citadel':citadel(g);break}
+ switch(name){case 'town':outdoors(g);break;case 'house':homeExterior(g,lighting==='night'||lighting==='suspense');break;case 'bedroom':bedroom(g);break;case 'hallway':corridor(g);break;case 'classroom':classroom(g);break;case 'factory':factory(g);break;case 'forest':forest(g);break;case 'station':station(g);break;case 'train':train(g);break;case 'studio':floor(g,20,20,'#9faebf',1);break;case 'battlefield':battlefield(g);break;case 'citadel':citadel(g);break;case 'elevator-lobby':elevatorLobby(g);break}
  return g;
 }

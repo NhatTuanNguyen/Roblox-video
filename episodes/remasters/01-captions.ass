@@ -1,0 +1,58 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Main,Noto Sans,68,&H00FFFFFF,&H00FFFFFF,&H00161924,&H90000000,-1,0,0,0,100,100,0,0,1,6,3,2,75,75,328,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.06,0:00:01.32,Main,,0,0,0,,{\fad(35,35)}Ở chung cư của Nam,
+Dialogue: 0,0:00:01.32,0:00:02.06,Main,,0,0,0,,{\fad(35,35)}thang máy có một quy
+Dialogue: 0,0:00:02.06,0:00:03.44,Main,,0,0,0,,{\fad(35,35)}tắc: nếu nút tầng 0
+Dialogue: 0,0:00:03.44,0:00:04.82,Main,,0,0,0,,{\fad(35,35)}sáng lên, tuyệt đối đừng
+Dialogue: 0,0:00:04.82,0:00:05.94,Main,,0,0,0,,{\fad(35,35)}bước ra. Chung cư này
+Dialogue: 0,0:00:05.94,0:00:06.94,Main,,0,0,0,,{\fad(35,35)}còn chẳng có tầng 0
+Dialogue: 0,0:00:06.94,0:00:07.75,Main,,0,0,0,,{\fad(35,35)}trên bảng hướng dẫn.
+Dialogue: 0,0:00:08.20,0:00:09.06,Main,,0,0,0,,{\fad(35,35)}Một đêm, mẹ gọi Nam
+Dialogue: 0,0:00:09.06,0:00:10.32,Main,,0,0,0,,{\fad(35,35)}xuống đón. Cậu vội cầm
+Dialogue: 0,0:00:10.32,0:00:11.06,Main,,0,0,0,,{\fad(35,35)}điện thoại chạy ra hành
+Dialogue: 0,0:00:11.06,0:00:12.56,Main,,0,0,0,,{\fad(35,35)}lang, không kịp hỏi mẹ
+Dialogue: 0,0:00:12.56,0:00:13.12,Main,,0,0,0,,{\fad(35,35)}đang ở đâu.
+Dialogue: 0,0:00:13.70,0:00:14.44,Main,,0,0,0,,{\fad(35,35)}Cửa thang máy mở ở
+Dialogue: 0,0:00:14.44,0:00:15.70,Main,,0,0,0,,{\fad(35,35)}tầng 0. Nam giật mình
+Dialogue: 0,0:00:15.70,0:00:16.94,Main,,0,0,0,,{\fad(35,35)}khi thấy con số đỏ
+Dialogue: 0,0:00:16.94,0:00:17.70,Main,,0,0,0,,{\fad(35,35)}rực, dù cậu đã chọn
+Dialogue: 0,0:00:17.70,0:00:18.25,Main,,0,0,0,,{\fad(35,35)}tầng một.
+Dialogue: 0,0:00:18.57,0:00:20.20,Main,,0,0,0,,{\fad(35,35)}Nam thấy mẹ đứng ngoài.
+Dialogue: 0,0:00:20.20,0:00:20.70,Main,,0,0,0,,{\fad(35,35)}Bà vẫy tay,
+Dialogue: 0,0:00:20.70,0:00:21.82,Main,,0,0,0,,{\fad(35,35)}như thể đã chờ cậu
+Dialogue: 0,0:00:21.82,0:00:22.50,Main,,0,0,0,,{\fad(35,35)}rất lâu rồi.
+Dialogue: 0,0:00:22.96,0:00:24.44,Main,,0,0,0,,{\fad(35,35)}Nhưng điện thoại lại hiện
+Dialogue: 0,0:00:24.44,0:00:25.70,Main,,0,0,0,,{\fad(35,35)}tin nhắn của mẹ: “Mẹ
+Dialogue: 0,0:00:25.70,0:00:26.82,Main,,0,0,0,,{\fad(35,35)}đang ở nhà.” Cả người
+Dialogue: 0,0:00:26.82,0:00:27.82,Main,,0,0,0,,{\fad(35,35)}Nam lạnh toát.
+Dialogue: 0,0:00:27.82,0:00:29.38,Main,,0,0,0,,{\fad(35,35)}Vậy người ở ngoài là ai?
+Dialogue: 0,0:00:29.94,0:00:31.20,Main,,0,0,0,,{\fad(35,35)}Nam lập tức đóng cửa.
+Dialogue: 0,0:00:31.20,0:00:32.20,Main,,0,0,0,,{\fad(35,35)}Cậu cứ tưởng mình đã
+Dialogue: 0,0:00:32.20,0:00:33.12,Main,,0,0,0,,{\fad(35,35)}thoát khỏi chuyện đó.
+Dialogue: 0,0:00:33.56,0:00:34.33,Main,,0,0,0,,{\fad(35,35)}Sáng hôm sau,
+Dialogue: 0,0:00:34.33,0:00:35.33,Main,,0,0,0,,{\fad(35,35)}cậu mở camera để xem
+Dialogue: 0,0:00:35.33,0:00:36.56,Main,,0,0,0,,{\fad(35,35)}lại. Hình ảnh ở tầng
+Dialogue: 0,0:00:36.56,0:00:37.62,Main,,0,0,0,,{\fad(35,35)}không làm cậu chết lặng.
+Dialogue: 0,0:00:37.96,0:00:38.83,Main,,0,0,0,,{\fad(35,35)}Người đứng ngoài hôm qua
+Dialogue: 0,0:00:38.83,0:00:39.83,Main,,0,0,0,,{\fad(35,35)}không phải mẹ.
+Dialogue: 0,0:00:39.83,0:00:40.56,Main,,0,0,0,,{\fad(35,35)}Hình ảnh trên màn hình
+Dialogue: 0,0:00:40.56,0:00:41.25,Main,,0,0,0,,{\fad(35,35)}dần thay đổi.
+Dialogue: 0,0:00:41.70,0:00:42.32,Main,,0,0,0,,{\fad(35,35)}Đó là chính Nam,
+Dialogue: 0,0:00:42.32,0:00:43.32,Main,,0,0,0,,{\fad(35,35)}đang cố ngăn bản thân
+Dialogue: 0,0:00:43.32,0:00:44.56,Main,,0,0,0,,{\fad(35,35)}bước ra. Cậu nhìn kỹ
+Dialogue: 0,0:00:44.56,0:00:45.44,Main,,0,0,0,,{\fad(35,35)}bộ áo vàng của người
+Dialogue: 0,0:00:45.44,0:00:46.12,Main,,0,0,0,,{\fad(35,35)}trong video.
+Dialogue: 0,0:00:46.58,0:00:47.82,Main,,0,0,0,,{\fad(35,35)}Và trên màn hình camera,
+Dialogue: 0,0:00:47.82,0:00:48.82,Main,,0,0,0,,{\fad(35,35)}cậu vẫn chưa rời khỏi
+Dialogue: 0,0:00:48.82,0:00:49.94,Main,,0,0,0,,{\fad(35,35)}tầng 0. Hóa ra đoạn
+Dialogue: 0,0:00:49.94,0:00:51.32,Main,,0,0,0,,{\fad(35,35)}video không phải bản ghi.
+Dialogue: 0,0:00:51.32,0:00:52.12,Main,,0,0,0,,{\fad(35,35)}Nó đang phát trực tiếp.

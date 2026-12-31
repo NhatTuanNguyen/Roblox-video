@@ -52,6 +52,7 @@ function labelTexture(text:string,theme:string){
   lines.forEach((l,i)=>{c.fillText(l,w/2,h/2+(i-(lines.length-1)/2)*f*1.05)});
  });
 }
+function floorDisplayTexture(text:string){return canvasTexture('floor-display:'+text,512,200,(c,w,h)=>{c.fillStyle='#151820';c.fillRect(0,0,w,h);c.strokeStyle='#464b54';c.lineWidth=7;c.strokeRect(4,4,w-8,h-8);c.fillStyle='#ff334f';c.shadowColor='#ff3048';c.shadowBlur=18;c.font='bold 140px monospace';c.textAlign='center';c.textBaseline='middle';c.fillText(text,w/2,h*.53);});}
 export function textPanel(parent:THREE.Object3D,text:string,w:number,h:number,theme='#334d70'){
  const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:labelTexture(text,theme),transparent:true,depthWrite:false,side:THREE.DoubleSide}));parent.add(p);return p;
 }
@@ -131,6 +132,8 @@ export function createProp(s:PropSpec):BuiltProp{
  const root=new THREE.Group();root.position.set(...s.position);root.rotation.y=s.yaw;root.scale.setScalar(s.scale);
  const co=s.color??'#46627b';let moving:THREE.Object3D|undefined,panel:BuiltProp['panel'];
  switch(s.kind){
+ case 'floor-display':{
+  box(root,[1.0,.42,.115],[0,.21,0],s.color??'#22262c',.035);panel=new THREE.Mesh(new THREE.PlaneGeometry(.91,.34),new THREE.MeshBasicMaterial({map:floorDisplayTexture(s.text??'0'),transparent:false}));panel.position.set(0,.21,.065);root.add(panel);break;}
  case 'sign':case 'counter':case 'note':{
   const w=s.kind==='counter'?1.45:s.kind==='note'?1.1:2.8,h=s.kind==='counter'?.77:s.kind==='note'?.75:.92;
   box(root,[w,h,.13],[0,h/2,0],co,.045);panel=textPanel(root,s.text??'',w*.97,h*.91,co);panel.position.set(0,h/2,.071);break;}
@@ -181,12 +184,12 @@ export function updateProp(p:BuiltProp,progress:number,t:number){
  p.root.visible=s.action!=='appear'||progress>=s.changeAt;
  if(p.moving){
   if(s.kind==='lever')p.moving.rotation.x=s.action==='switch'?q*1.2:0;
-  else if(s.kind==='elevator'){const amount=s.action==='open'?q:s.action==='close'?1-q:0;for(const [i,leaf] of p.moving.children.entries()){const side=i===0?-1:1;leaf.position.x=side*(1.48/4+amount*.72)}}
-  else p.moving.rotation.y=s.action==='open'?q*-1.56:s.action==='close'?(1-q)*-1.56:0;
+  else if(s.kind==='elevator'){const amount=s.action==='opened'?1:s.action==='open'?q:s.action==='close'?1-q:0;for(const [i,leaf] of p.moving.children.entries()){const side=i===0?-1:1;leaf.position.x=side*(1.48/4+amount*.72)}}
+  else p.moving.rotation.y=s.action==='opened'?-1.56:s.action==='open'?q*-1.56:s.action==='close'?(1-q)*-1.56:0;
  }
  if(p.panel){
   const text=s.textAfter&&progress>=s.changeAt?s.textAfter:s.text??'';
-  const tex=labelTexture(text,s.color??'#46627b');if(p.panel.material.map!==tex){p.panel.material.map=tex;p.panel.material.needsUpdate=true;}
+  const tex=s.kind==='floor-display'?floorDisplayTexture(text):labelTexture(text,s.color??'#46627b');if(p.panel.material.map!==tex){p.panel.material.map=tex;p.panel.material.needsUpdate=true;}
   p.panel.scale.setScalar(s.action==='pulse'?(1+.055*Math.sin(t*8)):1);
  }
 }

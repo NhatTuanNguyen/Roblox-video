@@ -5,6 +5,7 @@ import {createCharacter,poseRig,setExpression,createProp,updateProp,type Rig,typ
 import {buildSet} from './sets.ts';
 import {dressRig,makeCinema,updateCinema,updateCinematicRig,addCinematicSky,makeDissolution,updateDissolution,type Dissolution,type Cinema} from './cinematic.ts';
 import {articulate,poseArticulated,aimImpact,orientShield,type Articulation} from './articulated.ts';
+import {horrorLighting,drawScreen} from './atmosphere.ts';
 import {motionSample,type MotionSample} from './motion.ts';
 const smooth=gsap.parseEase('power2.inOut');
 const linear=gsap.parseEase('none');
@@ -57,9 +58,9 @@ export class StoryForge {
   if(!this.episode)throw new Error('No episode loaded');
   const spec=this.episode.scenes[index],scene=new THREE.Scene(),colors=palettes[spec.lighting],background=new THREE.Color(colors.sky);
   scene.background=background.clone();scene.fog=new THREE.Fog(colors.fog,19,65);
-  const cinematic=spec.look==='cinematic';
-  scene.add(new THREE.HemisphereLight(colors.hemi,colors.ground,colors.ambient*(cinematic?.48:1)));
-  const sun=new THREE.DirectionalLight(cinematic?'#ffbf77':colors.sun,colors.intensity*(cinematic?1.35:1));
+  const cinematic=spec.look==='cinematic',horror=spec.look==='horror';
+  scene.add(new THREE.HemisphereLight(colors.hemi,colors.ground,colors.ambient*(cinematic?.48:horror?.70:1)));
+  const sun=new THREE.DirectionalLight(cinematic?'#ffbf77':horror&&spec.lighting!=='day'?'#b8d8ed':colors.sun,colors.intensity*(cinematic?1.35:horror?.75:1));
   sun.position.set(cinematic?-9:-6,10,cinematic?-7:7);sun.target.position.set(0,0,0);
   sun.castShadow=true;sun.shadow.mapSize.set(cinematic?2048:1024,cinematic?2048:1024);
   const sc=sun.shadow.camera;sc.left=-11;sc.right=11;sc.top=11;sc.bottom=-11;sc.near=.5;sc.far=34;sc.updateProjectionMatrix();
@@ -68,6 +69,7 @@ export class StoryForge {
   // Camera-side fill leaves dark scenes legible on phones.
   const fill=new THREE.DirectionalLight(spec.lighting==='night'?'#8bace7':'#f5dac9',spec.lighting==='day'?.55:.75);fill.position.set(5,3,8);scene.add(fill);
   if(cinematic){addCinematicSky(scene);const rim=new THREE.DirectionalLight('#83ccff',1.55);rim.position.set(6,4,4);scene.add(rim);scene.fog=new THREE.FogExp2('#8a8884',.035);}
+  if(horror)horrorLighting(scene,spec);
   scene.add(buildSet(spec.set,spec.lighting));
   const actors=new Map<string,Rig>(),dissolves=new Map<string,Dissolution>(),joints=new Map<string,Articulation>();
   for(const a of spec.actors){const rig=createCharacter(this.episode.characters[a.character],a.held);dressRig(rig,a.held,a.stones);if(spec.rig==='articulated')joints.set(a.id,articulate(rig));actors.set(a.id,rig);scene.add(rig.root);const d=makeDissolution(scene,rig,a);if(d)dissolves.set(a.id,d);}
@@ -117,25 +119,26 @@ export class StoryForge {
   return {sceneId:spec.id,sceneIndex:i,progress:p,time:t};
  }
  capture(time:number,quality=.93){
-  this.frame(time);
+  const state=this.frame(time);const spec=this.episode?.scenes[this.sceneIndex];
   // Opt-in film finish; deterministic, preserves original resolution.
-  if(this.episode?.scenes[this.sceneIndex].look==='cinematic'){
+  if(spec&&(spec.look==='cinematic'||spec.look==='horror'||spec.screen)){
    const c=this.composite.getContext('2d')!,w=this.width,h=this.height;
    c.drawImage(this.renderer.domElement,0,0,w,h);
    const g=c.createRadialGradient(w*.5,h*.43,Math.min(w,h)*.22,w*.5,h*.5,h*.65);
-   g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.48,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(3,10,24,.57)');
+   g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.48,'rgba(0,0,0,0)');g.addColorStop(1,spec.look==='horror'?'rgba(3,8,18,.69)':'rgba(3,10,24,.57)');
    c.fillStyle=g;c.fillRect(0,0,w,h);
    // Brief original title overlay: does not delay the opening action.
-   if(this.sceneIndex===0&&time<1.8){
+   if(spec.look==='cinematic'&&this.sceneIndex===0&&time<1.8){
     const fade=Math.min(1,time/.20,(1.8-time)/.38),x=w*.067,y=h*.071;
     c.save();c.globalAlpha=Math.max(0,fade);
     c.fillStyle='#e7bc79';c.fillRect(x,y,w*.095,Math.max(2,w*.005));
     c.font=`700 ${Math.round(w*.024)}px Arial, sans-serif`;c.fillText('STORYFORGE  /  CINEMATIC',x,y+h*.031);
     c.font=`900 ${Math.round(w*.048)}px Arial, sans-serif`;c.fillStyle='#f7f3ed';
-    const title=this.episode.title,max=w*.88;if(c.measureText(title).width<=max)c.fillText(title,x,y+h*.066);
+    const title=this.episode!.title,max=w*.88;if(c.measureText(title).width<=max)c.fillText(title,x,y+h*.066);
     else {const parts=title.split(' — ');for(let j=0;j<parts.length;j++)c.fillText(parts[j],x,y+h*(.066+j*.034),max)}
     c.restore();
    }
+   drawScreen(c,w,h,spec,state.progress,time);
    return this.composite.toDataURL('image/jpeg',quality).split(',')[1];
   }
   return this.renderer.domElement.toDataURL('image/jpeg',quality).split(',')[1];

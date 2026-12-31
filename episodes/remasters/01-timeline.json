@@ -1,0 +1,82 @@
+[
+  {
+    "sceneId": "rule",
+    "start": 0.0,
+    "end": 8.166666666666666,
+    "frames": 196,
+    "voiceStart": 0.0,
+    "voiceEnd": 8.166666666666666
+  },
+  {
+    "sceneId": "call",
+    "start": 8.166666666666666,
+    "end": 13.625,
+    "frames": 131,
+    "voiceStart": 8.166666666666666,
+    "voiceEnd": 13.625
+  },
+  {
+    "sceneId": "zero",
+    "start": 13.625,
+    "end": 18.541666666666668,
+    "frames": 118,
+    "voiceStart": 13.625,
+    "voiceEnd": 18.541666666666668
+  },
+  {
+    "sceneId": "mother-outside",
+    "start": 18.541666666666668,
+    "end": 22.958333333333332,
+    "frames": 106,
+    "voiceStart": 18.541666666666668,
+    "voiceEnd": 22.958333333333332
+  },
+  {
+    "sceneId": "message",
+    "start": 22.958333333333332,
+    "end": 29.916666666666668,
+    "frames": 167,
+    "voiceStart": 22.958333333333332,
+    "voiceEnd": 29.916666666666668
+  },
+  {
+    "sceneId": "closes",
+    "start": 29.916666666666668,
+    "end": 33.5,
+    "frames": 86,
+    "voiceStart": 29.916666666666668,
+    "voiceEnd": 33.5
+  },
+  {
+    "sceneId": "replay",
+    "start": 33.5,
+    "end": 37.958333333333336,
+    "frames": 107,
+    "voiceStart": 33.5,
+    "voiceEnd": 37.958333333333336
+  },
+  {
+    "sceneId": "not-mother",
+    "start": 37.958333333333336,
+    "end": 41.666666666666664,
+    "frames": 89,
+    "voiceStart": 37.958333333333336,
+    "voiceEnd": 41.666666666666664
+  },
+  {
+    "sceneId": "double",
+    "start": 41.666666666666664,
+    "end": 46.583333333333336,
+    "frames": 118,
+    "voiceStart": 41.666666666666664,
+    "voiceEnd": 46.583333333333336
+  },
+  {
+    "sceneId": "still-zero",
+    "start": 46.583333333333336,
+    "end": 52.791666666666664,
+    "frames": 149,
+    "voiceStart": 46.583333333333336,
+    "voiceEnd": 52.791666666666664
+  }
+]

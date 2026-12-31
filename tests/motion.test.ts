@@ -10,3 +10,17 @@ test('two-bone IK reaches a planted ankle without stretching',()=>{for(const [y,
 test('gait stance cancels linear root displacement and swing returns smoothly',()=>{const a=gaitFoot(.1,1,.2),b=gaitFoot(.2,1,.2);assert.ok(Math.abs(a.z-b.z-.2)<1e-9);assert.equal(a.lift,0);assert.equal(gaitFoot(.5,1,.2).lift,0);assert.ok(gaitFoot(.75,1,.2).lift>.19);assert.ok(Math.abs(gaitFoot(.999999,1,.2).z-gaitFoot(0,1,.2).z)<1e-5);});
 test('motion samples preserve endpoints, reverse yaw shortest path, continued falls and contact phase',()=>{const e=parseEpisode(demo()),enemy=e.scenes[3].actors[1],cap=e.scenes[3].actors[0];assert.deepEqual(motionSample(cap,0,5).position,cap.beats![0].position);assert.deepEqual(motionSample(cap,1,5).position,cap.beats!.at(-1)!.position);assert.ok(motionSample(enemy,.91,5).phase>.6);assert.ok(motionSample(enemy,.91,5).phase>motionSample(enemy,.89,5).phase);const impact=motionSample(cap,.4+(.61-.4)*CONTACT_PHASE,5);assert.equal(impact.pose,'strike');assert.equal(impact.target,'enemy');assert.ok(Math.abs(impact.phase-CONTACT_PHASE)<1e-9);assert.ok(Math.abs(shortestYaw(3,-3,.5)-Math.PI)<1e-8);});
 test('gait phase follows traveled distance rather than frame order or clock speed',()=>{const a=parseEpisode(demo()).scenes[2].actors[0];const m=motionSample(a,.4,5),n=motionSample(a,.5,5);assert.ok(n.distance!>m.distance!);assert.equal(m.pace,n.pace);const stride=.4,p=m.distance!/(stride*2),q=n.distance!/(stride*2);assert.ok(q>p);assert.deepEqual(m,motionSample(a,.4,5));});
+
+test('the episode-one remaster retains every narration and uses the articulated horror rig',()=>{
+ const original=parseEpisode(JSON.parse(readFileSync('episodes/batch/01-thang-may-tang-0.json','utf8'))),remaster=parseEpisode(JSON.parse(readFileSync('episodes/remasters/01-thang-may-tang-0.json','utf8')));
+ assert.deepEqual(remaster.scenes.map(s=>[s.id,s.narration]),original.scenes.map(s=>[s.id,s.narration]));
+ assert.ok(remaster.scenes.every(s=>s.look==='horror'&&s.rig==='articulated'));
+ assert.ok(remaster.scenes.some(s=>s.screen?.kind==='cctv'&&s.screen.labelAfter));
+ assert.ok(remaster.scenes.some(s=>s.actors.some(a=>a.beats?.some(b=>b.pose==='backstep'))));
+ const t=JSON.parse(readFileSync('episodes/remasters/01-timeline.json','utf8'));assert.equal(t.reduce((n:number,s:{frames:number})=>n+s.frames,0),1267);
+ assert.equal(t.at(-1).end,1267/24);
+});
+test('invalid overlay interval and missing floor label are rejected',()=>{
+ const e=JSON.parse(readFileSync('episodes/remasters/01-thang-may-tang-0.json','utf8'));e.scenes[1].screen.until=0;assert.throws(()=>parseEpisode(e));
+ e.scenes[1].screen.until=.49;delete e.scenes[0].props[1].text;assert.throws(()=>parseEpisode(e));
+});

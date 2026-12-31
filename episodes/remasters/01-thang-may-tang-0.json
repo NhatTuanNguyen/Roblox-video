@@ -1,0 +1,1913 @@
+{
+  "title": "THANG MÁY TẦNG 0",
+  "slug": "01-thang-may-tang-0-v5",
+  "language": "vi",
+  "music": "ky-bi",
+  "targetSeconds": 52.8,
+  "fps": 24,
+  "characters": {
+    "nam": {
+      "name": "Nam",
+      "skin": "#e9b88d",
+      "shirt": "#d3a246",
+      "pants": "#36556d",
+      "hair": "#302d32",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 0.81
+    },
+    "mom": {
+      "name": "Mẹ",
+      "skin": "#e9b88d",
+      "shirt": "#bd6575",
+      "pants": "#414d68",
+      "hair": "#493740",
+      "style": "coat",
+      "accessory": "glasses",
+      "scale": 0.89
+    }
+  },
+  "scenes": [
+    {
+      "id": "rule",
+      "set": "elevator-lobby",
+      "lighting": "suspense",
+      "narration": "Ở chung cư của Nam, thang máy có một quy tắc: nếu nút tầng 0 sáng lên, tuyệt đối đừng bước ra. Chung cư này còn chẳng có tầng 0 trên bảng hướng dẫn.",
+      "camera": {
+        "from": {
+          "position": [
+            -0.14,
+            3.05,
+            3.35
+          ],
+          "lookAt": [
+            0,
+            2.78,
+            -0.16
+          ],
+          "fov": 53
+        },
+        "to": {
+          "position": [
+            0.75,
+            2.8,
+            6.3
+          ],
+          "lookAt": [
+            0.52,
+            1.95,
+            0.32
+          ],
+          "fov": 57
+        }
+      },
+      "actors": [
+        {
+          "id": "nam",
+          "character": "nam",
+          "from": {
+            "position": [
+              1.12,
+              0,
+              1.0
+            ],
+            "yaw": -0.65
+          },
+          "expression": "neutral",
+          "pose": "idle",
+          "held": "none",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.12,
+                0,
+                1.0
+              ],
+              "yaw": -0.65,
+              "pose": "idle",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.33,
+              "position": [
+                1.12,
+                0,
+                1.0
+              ],
+              "yaw": -1.8,
+              "pose": "point",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.48,
+              "position": [
+                1.12,
+                0,
+                1.0
+              ],
+              "yaw": -2.55,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.55,
+              "position": [
+                1.12,
+                0,
+                1.0
+              ],
+              "yaw": -2.55,
+              "pose": "backstep",
+              "ease": "linear",
+              "expression": "worried"
+            },
+            {
+              "at": 0.77,
+              "position": [
+                1.27,
+                0,
+                1.55
+              ],
+              "yaw": -2.35,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.27,
+                0,
+                1.55
+              ],
+              "yaw": -1.8,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "lift-door",
+          "kind": "elevator",
+          "position": [
+            0,
+            0,
+            -0.25
+          ],
+          "scale": 1.16,
+          "action": "none",
+          "changeAt": 0.5,
+          "color": "#667781"
+        },
+        {
+          "id": "floor-number",
+          "kind": "floor-display",
+          "position": [
+            0,
+            3.22,
+            -0.12
+          ],
+          "scale": 1.28,
+          "text": "4",
+          "changeAt": 0.48,
+          "textAfter": "0"
+        },
+        {
+          "id": "button",
+          "kind": "counter",
+          "position": [
+            1.4,
+            1.28,
+            -0.08
+          ],
+          "scale": 0.24,
+          "color": "#2d414f",
+          "text": "▲ ▼"
+        },
+        {
+          "id": "rule",
+          "kind": "sign",
+          "position": [
+            -2.36,
+            1.55,
+            -0.14
+          ],
+          "scale": 0.49,
+          "color": "#472932",
+          "text": "TẦNG 0\nKHÔNG RA"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.48
+        },
+        {
+          "kind": "impact",
+          "at": 0.72
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": []
+    },
+    {
+      "id": "call",
+      "set": "bedroom",
+      "lighting": "night",
+      "narration": "Một đêm, mẹ gọi Nam xuống đón. Cậu vội cầm điện thoại chạy ra hành lang, không kịp hỏi mẹ đang ở đâu.",
+      "camera": {
+        "from": {
+          "position": [
+            0.55,
+            2.3,
+            4.8
+          ],
+          "lookAt": [
+            -0.25,
+            1.48,
+            0.45
+          ],
+          "fov": 51
+        },
+        "to": {
+          "position": [
+            1.2,
+            2.2,
+            5.15
+          ],
+          "lookAt": [
+            0.7,
+            1.4,
+            0.65
+          ],
+          "fov": 54
+        }
+      },
+      "actors": [
+        {
+          "id": "nam",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.62,
+              0,
+              0.54
+            ],
+            "yaw": 0.1
+          },
+          "expression": "neutral",
+          "pose": "idle",
+          "held": "phone",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.62,
+                0,
+                0.54
+              ],
+              "yaw": 0.1,
+              "pose": "idle",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.05,
+              "position": [
+                -0.62,
+                0,
+                0.54
+              ],
+              "yaw": 0.1,
+              "pose": "phone-ear",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.29,
+              "position": [
+                -0.62,
+                0,
+                0.54
+              ],
+              "yaw": 0.14,
+              "pose": "phone-read",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.43,
+              "position": [
+                -0.62,
+                0,
+                0.54
+              ],
+              "yaw": 1.4,
+              "pose": "run",
+              "ease": "linear",
+              "expression": "worried"
+            },
+            {
+              "at": 0.86,
+              "position": [
+                1.0,
+                0,
+                0.82
+              ],
+              "yaw": 1.4,
+              "pose": "run",
+              "ease": "linear",
+              "expression": "worried"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.4,
+                0,
+                0.9
+              ],
+              "yaw": 1.4,
+              "pose": "run",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.16
+        },
+        {
+          "kind": "beep",
+          "at": 0.46
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": [],
+      "screen": {
+        "kind": "phone",
+        "label": "CUỘC GỌI ĐẾN",
+        "text": "Mẹ đang gọi",
+        "at": 0.03,
+        "until": 0.49
+      }
+    },
+    {
+      "id": "zero",
+      "set": "elevator-lobby",
+      "lighting": "night",
+      "narration": "Cửa thang máy mở ở tầng 0. Nam giật mình khi thấy con số đỏ rực, dù cậu đã chọn tầng một.",
+      "camera": {
+        "from": {
+          "position": [
+            1.4,
+            2.65,
+            6.05
+          ],
+          "lookAt": [
+            0,
+            1.94,
+            -0.2
+          ],
+          "fov": 52
+        },
+        "to": {
+          "position": [
+            0.9,
+            2.38,
+            5.05
+          ],
+          "lookAt": [
+            0,
+            1.85,
+            -0.25
+          ],
+          "fov": 51
+        }
+      },
+      "actors": [
+        {
+          "id": "nam",
+          "character": "nam",
+          "from": {
+            "position": [
+              0.94,
+              0,
+              1.85
+            ],
+            "yaw": -2.9
+          },
+          "expression": "worried",
+          "pose": "walk",
+          "held": "none",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.94,
+                0,
+                1.85
+              ],
+              "yaw": -2.9,
+              "pose": "walk",
+              "ease": "linear",
+              "expression": "worried"
+            },
+            {
+              "at": 0.43,
+              "position": [
+                0.68,
+                0,
+                0.87
+              ],
+              "yaw": -2.9,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.5,
+              "position": [
+                0.68,
+                0,
+                0.87
+              ],
+              "yaw": -2.95,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.57,
+              "position": [
+                0.68,
+                0,
+                0.87
+              ],
+              "yaw": -2.95,
+              "pose": "backstep",
+              "ease": "out",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.8,
+              "position": [
+                0.78,
+                0,
+                1.36
+              ],
+              "yaw": -2.95,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.78,
+                0,
+                1.36
+              ],
+              "yaw": -2.95,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "lift-door",
+          "kind": "elevator",
+          "position": [
+            0,
+            0,
+            -0.25
+          ],
+          "scale": 1.16,
+          "action": "open",
+          "changeAt": 0.44,
+          "color": "#667781"
+        },
+        {
+          "id": "floor-number",
+          "kind": "floor-display",
+          "position": [
+            0,
+            3.22,
+            -0.12
+          ],
+          "scale": 1.28,
+          "text": "0",
+          "changeAt": 0.48
+        },
+        {
+          "id": "button",
+          "kind": "counter",
+          "position": [
+            1.4,
+            1.28,
+            -0.08
+          ],
+          "scale": 0.24,
+          "color": "#2d414f",
+          "text": "▲ ▼"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.26
+        },
+        {
+          "kind": "door",
+          "at": 0.44
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": []
+    },
+    {
+      "id": "mother-outside",
+      "set": "elevator-lobby",
+      "lighting": "night",
+      "narration": "Nam thấy mẹ đứng ngoài. Bà vẫy tay, như thể đã chờ cậu rất lâu rồi.",
+      "camera": {
+        "from": {
+          "position": [
+            -0.65,
+            2.43,
+            5.7
+          ],
+          "lookAt": [
+            0,
+            1.58,
+            -0.3
+          ],
+          "fov": 52
+        },
+        "to": {
+          "position": [
+            -0.18,
+            2.28,
+            5.0
+          ],
+          "lookAt": [
+            0,
+            1.66,
+            -0.3
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "nam",
+          "character": "nam",
+          "from": {
+            "position": [
+              1.02,
+              0,
+              1.35
+            ],
+            "yaw": -2.6
+          },
+          "expression": "neutral",
+          "pose": "idle",
+          "held": "none",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.02,
+                0,
+                1.35
+              ],
+              "yaw": -2.6,
+              "pose": "idle",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.25,
+              "position": [
+                1.02,
+                0,
+                1.35
+              ],
+              "yaw": -2.6,
+              "pose": "reach",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.6,
+              "position": [
+                0.85,
+                0,
+                1.0
+              ],
+              "yaw": -2.6,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.85,
+                0,
+                1.0
+              ],
+              "yaw": -2.6,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              0,
+              0,
+              -1.1
+            ],
+            "yaw": 0.03
+          },
+          "expression": "happy",
+          "pose": "idle",
+          "held": "none",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0,
+                0,
+                -1.1
+              ],
+              "yaw": 0.03,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.16,
+              "position": [
+                0,
+                0,
+                -1.1
+              ],
+              "yaw": 0.03,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.68,
+              "position": [
+                0,
+                0,
+                -0.9
+              ],
+              "yaw": 0.03,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 1,
+              "position": [
+                0,
+                0,
+                -0.9
+              ],
+              "yaw": 0.03,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "lift-door",
+          "kind": "elevator",
+          "position": [
+            0,
+            0,
+            -0.25
+          ],
+          "scale": 1.16,
+          "action": "opened",
+          "changeAt": 0.5,
+          "color": "#667781"
+        },
+        {
+          "id": "floor-number",
+          "kind": "floor-display",
+          "position": [
+            0,
+            3.22,
+            -0.12
+          ],
+          "scale": 1.28,
+          "text": "0",
+          "changeAt": 0.48
+        },
+        {
+          "id": "button",
+          "kind": "counter",
+          "position": [
+            1.4,
+            1.28,
+            -0.08
+          ],
+          "scale": 0.24,
+          "color": "#2d414f",
+          "text": "▲ ▼"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.38
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": []
+    },
+    {
+      "id": "message",
+      "set": "elevator-lobby",
+      "lighting": "suspense",
+      "narration": "Nhưng điện thoại lại hiện tin nhắn của mẹ: “Mẹ đang ở nhà.” Cả người Nam lạnh toát. Vậy người ở ngoài là ai?",
+      "camera": {
+        "from": {
+          "position": [
+            0.55,
+            2.1,
+            4.65
+          ],
+          "lookAt": [
+            -0.4,
+            1.43,
+            0.65
+          ],
+          "fov": 49
+        },
+        "to": {
+          "position": [
+            0.25,
+            2.15,
+            4.4
+          ],
+          "lookAt": [
+            -0.36,
+            1.52,
+            0.91
+          ],
+          "fov": 50
+        }
+      },
+      "actors": [
+        {
+          "id": "nam",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.63,
+              0,
+              0.81
+            ],
+            "yaw": 0.1
+          },
+          "expression": "worried",
+          "pose": "phone-read",
+          "held": "phone",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.63,
+                0,
+                0.81
+              ],
+              "yaw": 0.1,
+              "pose": "phone-read",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.37,
+              "position": [
+                -0.63,
+                0,
+                0.81
+              ],
+              "yaw": 0.1,
+              "pose": "phone-read",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.49,
+              "position": [
+                -0.63,
+                0,
+                0.81
+              ],
+              "yaw": 0.45,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.62,
+              "position": [
+                -0.63,
+                0,
+                0.81
+              ],
+              "yaw": 2.85,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.77,
+              "position": [
+                -0.63,
+                0,
+                1.25
+              ],
+              "yaw": 2.85,
+              "pose": "backstep",
+              "ease": "out",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.63,
+                0,
+                1.53
+              ],
+              "yaw": 0.35,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "lift-door",
+          "kind": "elevator",
+          "position": [
+            0,
+            0,
+            -0.25
+          ],
+          "scale": 1.16,
+          "action": "opened",
+          "changeAt": 0.5,
+          "color": "#667781"
+        },
+        {
+          "id": "floor-number",
+          "kind": "floor-display",
+          "position": [
+            0,
+            3.22,
+            -0.12
+          ],
+          "scale": 1.28,
+          "text": "0",
+          "changeAt": 0.48
+        },
+        {
+          "id": "button",
+          "kind": "counter",
+          "position": [
+            1.4,
+            1.28,
+            -0.08
+          ],
+          "scale": 0.24,
+          "color": "#2d414f",
+          "text": "▲ ▼"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "chime",
+          "at": 0.22
+        },
+        {
+          "kind": "impact",
+          "at": 0.56
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": [],
+      "screen": {
+        "kind": "phone",
+        "label": "TIN NHẮN MỚI · MẸ",
+        "text": "Mẹ đang ở nhà.",
+        "at": 0.22
+      }
+    },
+    {
+      "id": "closes",
+      "set": "elevator-lobby",
+      "lighting": "suspense",
+      "narration": "Nam lập tức đóng cửa. Cậu cứ tưởng mình đã thoát khỏi chuyện đó.",
+      "camera": {
+        "from": {
+          "position": [
+            -0.4,
+            2.6,
+            5.85
+          ],
+          "lookAt": [
+            0.18,
+            1.75,
+            -0.1
+          ],
+          "fov": 54
+        },
+        "to": {
+          "position": [
+            0.52,
+            2.38,
+            5.85
+          ],
+          "lookAt": [
+            0.5,
+            1.65,
+            0.75
+          ],
+          "fov": 54
+        }
+      },
+      "actors": [
+        {
+          "id": "nam",
+          "character": "nam",
+          "from": {
+            "position": [
+              1.18,
+              0,
+              0.52
+            ],
+            "yaw": -2.9
+          },
+          "expression": "shocked",
+          "pose": "point",
+          "held": "none",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.18,
+                0,
+                0.52
+              ],
+              "yaw": -2.9,
+              "pose": "point",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.16,
+              "position": [
+                1.18,
+                0,
+                0.52
+              ],
+              "yaw": -2.9,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.27,
+              "position": [
+                1.18,
+                0,
+                0.52
+              ],
+              "yaw": -2.95,
+              "pose": "backstep",
+              "ease": "linear",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.68,
+              "position": [
+                1.24,
+                0,
+                1.68
+              ],
+              "yaw": -2.95,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.83,
+              "position": [
+                1.24,
+                0,
+                1.68
+              ],
+              "yaw": -0.25,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 1,
+              "position": [
+                1.24,
+                0,
+                1.68
+              ],
+              "yaw": -0.25,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ]
+        },
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              0,
+              0,
+              -0.8
+            ],
+            "yaw": 0
+          },
+          "expression": "happy",
+          "pose": "wave",
+          "held": "none",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0,
+                0,
+                -0.8
+              ],
+              "yaw": 0,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.34,
+              "position": [
+                0,
+                0,
+                -0.8
+              ],
+              "yaw": 0,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 1,
+              "position": [
+                0,
+                0,
+                -0.8
+              ],
+              "yaw": 0,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "lift-door",
+          "kind": "elevator",
+          "position": [
+            0,
+            0,
+            -0.25
+          ],
+          "scale": 1.16,
+          "action": "close",
+          "changeAt": 0.19,
+          "color": "#667781"
+        },
+        {
+          "id": "floor-number",
+          "kind": "floor-display",
+          "position": [
+            0,
+            3.22,
+            -0.12
+          ],
+          "scale": 1.28,
+          "text": "0",
+          "changeAt": 0.48
+        },
+        {
+          "id": "button",
+          "kind": "counter",
+          "position": [
+            1.4,
+            1.28,
+            -0.08
+          ],
+          "scale": 0.24,
+          "color": "#2d414f",
+          "text": "▲ ▼"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.14
+        },
+        {
+          "kind": "door",
+          "at": 0.19
+        },
+        {
+          "kind": "impact",
+          "at": 0.55
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": []
+    },
+    {
+      "id": "replay",
+      "set": "bedroom",
+      "lighting": "day",
+      "narration": "Sáng hôm sau, cậu mở camera để xem lại. Hình ảnh ở tầng không làm cậu chết lặng.",
+      "camera": {
+        "from": {
+          "position": [
+            0.6,
+            2.55,
+            4.6
+          ],
+          "lookAt": [
+            -0.43,
+            1.38,
+            0.46
+          ],
+          "fov": 48
+        },
+        "to": {
+          "position": [
+            -0.25,
+            2.25,
+            3.85
+          ],
+          "lookAt": [
+            -0.42,
+            1.43,
+            0.46
+          ],
+          "fov": 45
+        }
+      },
+      "actors": [
+        {
+          "id": "nam",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.62,
+              0,
+              0.43
+            ],
+            "yaw": 0.08
+          },
+          "expression": "neutral",
+          "pose": "phone-read",
+          "held": "phone",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.62,
+                0,
+                0.43
+              ],
+              "yaw": 0.08,
+              "pose": "phone-read",
+              "ease": "smooth",
+              "expression": "neutral"
+            },
+            {
+              "at": 0.46,
+              "position": [
+                -0.62,
+                0,
+                0.43
+              ],
+              "yaw": 0.08,
+              "pose": "phone-read",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.63,
+              "position": [
+                -0.62,
+                0,
+                0.43
+              ],
+              "yaw": 0.08,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.62,
+                0,
+                0.43
+              ],
+              "yaw": 0.08,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            }
+          ]
+        }
+      ],
+      "props": [],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.35
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": [],
+      "screen": {
+        "kind": "phone",
+        "label": "CAM 01 · PHÁT LẠI",
+        "text": "Tầng 0 — 00:00",
+        "at": 0.14
+      }
+    },
+    {
+      "id": "not-mother",
+      "set": "elevator-lobby",
+      "lighting": "night",
+      "narration": "Người đứng ngoài hôm qua không phải mẹ. Hình ảnh trên màn hình dần thay đổi.",
+      "camera": {
+        "from": {
+          "position": [
+            0.75,
+            3.48,
+            4.85
+          ],
+          "lookAt": [
+            0,
+            1.55,
+            -0.24
+          ],
+          "fov": 55
+        },
+        "to": {
+          "position": [
+            0.75,
+            3.48,
+            4.85
+          ],
+          "lookAt": [
+            0,
+            1.55,
+            -0.24
+          ],
+          "fov": 55
+        }
+      },
+      "actors": [
+        {
+          "id": "mother",
+          "character": "mom",
+          "from": {
+            "position": [
+              0,
+              0,
+              -0.84
+            ],
+            "yaw": 0.05
+          },
+          "expression": "happy",
+          "pose": "wave",
+          "held": "none",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0,
+                0,
+                -0.84
+              ],
+              "yaw": 0.05,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 0.38,
+              "position": [
+                0,
+                0,
+                -0.84
+              ],
+              "yaw": 0.05,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "happy"
+            },
+            {
+              "at": 1,
+              "position": [
+                0,
+                0,
+                -0.84
+              ],
+              "yaw": 0.05,
+              "pose": "idle",
+              "ease": "smooth",
+              "expression": "neutral"
+            }
+          ],
+          "dissolveFrom": 0.26,
+          "visibleUntil": 0.45
+        },
+        {
+          "id": "shadow",
+          "character": "nam",
+          "from": {
+            "position": [
+              0,
+              0,
+              -0.84
+            ],
+            "yaw": 0.05
+          },
+          "expression": "worried",
+          "pose": "guard",
+          "held": "none",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0,
+                0,
+                -0.84
+              ],
+              "yaw": 0.05,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.52,
+              "position": [
+                0,
+                0,
+                -0.84
+              ],
+              "yaw": 0.05,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                0,
+                0,
+                -0.84
+              ],
+              "yaw": 0.05,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            }
+          ],
+          "visibleFrom": 0.4
+        }
+      ],
+      "props": [
+        {
+          "id": "lift-door",
+          "kind": "elevator",
+          "position": [
+            0,
+            0,
+            -0.25
+          ],
+          "scale": 1.16,
+          "action": "opened",
+          "changeAt": 0.5,
+          "color": "#667781"
+        },
+        {
+          "id": "floor-number",
+          "kind": "floor-display",
+          "position": [
+            0,
+            3.22,
+            -0.12
+          ],
+          "scale": 1.28,
+          "text": "0",
+          "changeAt": 0.48
+        },
+        {
+          "id": "button",
+          "kind": "counter",
+          "position": [
+            1.4,
+            1.28,
+            -0.08
+          ],
+          "scale": 0.24,
+          "color": "#2d414f",
+          "text": "▲ ▼"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.37
+        },
+        {
+          "kind": "impact",
+          "at": 0.4
+        }
+      ],
+      "effect": "flash",
+      "effectAt": 0.38,
+      "look": "horror",
+      "rig": "articulated",
+      "fx": [],
+      "screen": {
+        "kind": "cctv",
+        "label": "CAM 01  •  PHÁT LẠI",
+        "glitchAt": 0.38
+      }
+    },
+    {
+      "id": "double",
+      "set": "elevator-lobby",
+      "lighting": "night",
+      "narration": "Đó là chính Nam, đang cố ngăn bản thân bước ra. Cậu nhìn kỹ bộ áo vàng của người trong video.",
+      "camera": {
+        "from": {
+          "position": [
+            0.85,
+            3.35,
+            5.4
+          ],
+          "lookAt": [
+            0,
+            1.55,
+            -0.05
+          ],
+          "fov": 55
+        },
+        "to": {
+          "position": [
+            0.85,
+            3.35,
+            5.4
+          ],
+          "lookAt": [
+            0,
+            1.55,
+            -0.05
+          ],
+          "fov": 55
+        }
+      },
+      "actors": [
+        {
+          "id": "nam",
+          "character": "nam",
+          "from": {
+            "position": [
+              1.13,
+              0,
+              1.7
+            ],
+            "yaw": -2.75
+          },
+          "expression": "neutral",
+          "pose": "walk",
+          "held": "none",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                1.13,
+                0,
+                1.7
+              ],
+              "yaw": -2.75,
+              "pose": "walk",
+              "ease": "linear",
+              "expression": "neutral"
+            },
+            {
+              "at": 0.31,
+              "position": [
+                0.83,
+                0,
+                0.93
+              ],
+              "yaw": -2.75,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.58,
+              "position": [
+                0.83,
+                0,
+                0.93
+              ],
+              "yaw": -2.75,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.72,
+              "position": [
+                0.83,
+                0,
+                0.93
+              ],
+              "yaw": -2.75,
+              "pose": "backstep",
+              "ease": "out",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.95,
+                0,
+                1.5
+              ],
+              "yaw": -2.75,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "shocked"
+            }
+          ]
+        },
+        {
+          "id": "double",
+          "character": "nam",
+          "from": {
+            "position": [
+              -0.21,
+              0,
+              -0.84
+            ],
+            "yaw": 0.13
+          },
+          "expression": "worried",
+          "pose": "reach",
+          "held": "none",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                -0.21,
+                0,
+                -0.84
+              ],
+              "yaw": 0.13,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.44,
+              "position": [
+                -0.21,
+                0,
+                -0.52
+              ],
+              "yaw": 0.13,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "worried"
+            },
+            {
+              "at": 0.6,
+              "position": [
+                -0.21,
+                0,
+                -0.42
+              ],
+              "yaw": 0.13,
+              "pose": "wave",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 1,
+              "position": [
+                -0.21,
+                0,
+                -0.42
+              ],
+              "yaw": 0.13,
+              "pose": "guard",
+              "ease": "smooth",
+              "expression": "shocked"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "lift-door",
+          "kind": "elevator",
+          "position": [
+            0,
+            0,
+            -0.25
+          ],
+          "scale": 1.16,
+          "action": "opened",
+          "changeAt": 0.5,
+          "color": "#667781"
+        },
+        {
+          "id": "floor-number",
+          "kind": "floor-display",
+          "position": [
+            0,
+            3.22,
+            -0.12
+          ],
+          "scale": 1.28,
+          "text": "0",
+          "changeAt": 0.48
+        },
+        {
+          "id": "button",
+          "kind": "counter",
+          "position": [
+            1.4,
+            1.28,
+            -0.08
+          ],
+          "scale": 0.24,
+          "color": "#2d414f",
+          "text": "▲ ▼"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "footstep",
+          "at": 0.34
+        },
+        {
+          "kind": "impact",
+          "at": 0.61
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": [],
+      "screen": {
+        "kind": "cctv",
+        "label": "CAM 01  •  PHÁT LẠI"
+      }
+    },
+    {
+      "id": "still-zero",
+      "set": "elevator-lobby",
+      "lighting": "suspense",
+      "narration": "Và trên màn hình camera, cậu vẫn chưa rời khỏi tầng 0. Hóa ra đoạn video không phải bản ghi. Nó đang phát trực tiếp.",
+      "camera": {
+        "from": {
+          "position": [
+            0.8,
+            3.45,
+            5.85
+          ],
+          "lookAt": [
+            0,
+            1.6,
+            0.05
+          ],
+          "fov": 53
+        },
+        "to": {
+          "position": [
+            0.8,
+            3.45,
+            5.85
+          ],
+          "lookAt": [
+            0,
+            1.6,
+            0.05
+          ],
+          "fov": 53
+        }
+      },
+      "actors": [
+        {
+          "id": "nam",
+          "character": "nam",
+          "from": {
+            "position": [
+              0.1,
+              0,
+              0.9
+            ],
+            "yaw": -0.22
+          },
+          "expression": "shocked",
+          "pose": "gasp",
+          "held": "none",
+          "beats": [
+            {
+              "at": 0,
+              "position": [
+                0.1,
+                0,
+                0.9
+              ],
+              "yaw": -0.22,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.27,
+              "position": [
+                0.1,
+                0,
+                0.9
+              ],
+              "yaw": -2.95,
+              "pose": "reach",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.47,
+              "position": [
+                0.1,
+                0,
+                0.9
+              ],
+              "yaw": -2.95,
+              "pose": "backstep",
+              "ease": "out",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.61,
+              "position": [
+                0.1,
+                0,
+                1.29
+              ],
+              "yaw": -0.1,
+              "pose": "gasp",
+              "ease": "smooth",
+              "expression": "shocked"
+            },
+            {
+              "at": 0.73,
+              "position": [
+                0.1,
+                0,
+                1.29
+              ],
+              "yaw": -0.1,
+              "pose": "kneel",
+              "ease": "smooth",
+              "expression": "sad"
+            },
+            {
+              "at": 1,
+              "position": [
+                0.1,
+                0,
+                1.29
+              ],
+              "yaw": -0.1,
+              "pose": "kneel",
+              "ease": "smooth",
+              "expression": "sad"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "lift-door",
+          "kind": "elevator",
+          "position": [
+            0,
+            0,
+            -0.25
+          ],
+          "scale": 1.16,
+          "action": "close",
+          "changeAt": 0.4,
+          "color": "#667781"
+        },
+        {
+          "id": "floor-number",
+          "kind": "floor-display",
+          "position": [
+            0,
+            3.22,
+            -0.12
+          ],
+          "scale": 1.28,
+          "text": "0",
+          "changeAt": 0.48
+        },
+        {
+          "id": "button",
+          "kind": "counter",
+          "position": [
+            1.4,
+            1.28,
+            -0.08
+          ],
+          "scale": 0.24,
+          "color": "#2d414f",
+          "text": "▲ ▼"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "beep",
+          "at": 0.1
+        },
+        {
+          "kind": "door",
+          "at": 0.48
+        },
+        {
+          "kind": "impact",
+          "at": 0.8
+        }
+      ],
+      "look": "horror",
+      "rig": "articulated",
+      "fx": [],
+      "screen": {
+        "kind": "cctv",
+        "label": "CAM 01  •  PHÁT LẠI",
+        "labelAfter": "CAM 01  •  TRỰC TIẾP",
+        "changeAt": 0.65,
+        "glitchAt": 0.65
+      }
+    }
+  ]
+}

@@ -27,7 +27,13 @@ function state(pose:PoseName,p:number,t:number,speed:number,distance?:number,pac
  if(walking(pose)){
   const v=Math.max(0,speed),run=pose==='run'||pose==='charge';const stride=Math.min(run?.75:.55,Math.max(.06,(pace??v)/(2*(run?1.8:1.1))));
   const phase=(distance??t*v)/(2*stride);const amp=Math.min(1,v/.75);s.hipY=-.11+.04*Math.cos(phase*PI*4)*amp;s.torsoX=(run?.28:.13)*amp;s.torsoY=.13*Math.sin(phase*PI*2)*amp;s.torsoZ=.045*Math.cos(phase*PI*2)*amp;
-  for(let i=0;i<2;i++){const f=gaitFoot(phase+i*.5,stride,run?.22:.13),ik=legIK(-(.83+s.hipY)+f.lift,f.z);s.hips[i]=ik.hip;s.knees[i]=ik.knee;s.ankles[i]=ik.ankle;s.arms[i]=(i?1:-1)*.72*Math.cos(phase*PI*2)*amp;s.elbows[i]=-(run?1.1:.43);}
+  for(let i=0;i<2;i++){const f=gaitFoot(phase+i*.5,stride,run?.22:.13),ik=legIK(-(.83+s.hipY)+f.lift,pose==='backstep'?-f.z:f.z);s.hips[i]=ik.hip;s.knees[i]=ik.knee;s.ankles[i]=ik.ankle;s.arms[i]=(i?1:-1)*.72*Math.cos(phase*PI*2)*amp;s.elbows[i]=-(run?1.1:.43);}
+ }else if(pose==='phone-ear'){
+  s.arms=[-.08,-1.45];s.spread=[.09,-.25];s.elbows=[-.18,-1.48];s.torsoY=-.06;s.headX=.08;s.torsoZ=.025*Math.sin(t*2);
+ }else if(pose==='phone-read'){
+  s.arms=[-.1,-.84];s.elbows=[-.20,-1.10];s.spread=[.08,-.10];s.headX=.37;s.torsoX=.11;
+ }else if(pose==='wave'){
+  s.arms=[.02,-1.34];s.spread=[.06,-.64-.20*Math.sin(t*6.8)];s.elbows=[-.20,-1.10-.18*Math.sin(t*6.8+.8)];s.headX=.03;s.torsoZ=.025*Math.sin(t*3);
  }else if(pose==='strike'){
   // Wind-up > fast acceleration > full reach at 48% > deceleration and recovery.
   const wind=p<.24?smooth01(p/.24):1-smooth01((p-.24)/.24),hit=p<CONTACT_PHASE?smooth01((p-.24)/(.48-.24)):1-smooth01((p-.48)/.52);

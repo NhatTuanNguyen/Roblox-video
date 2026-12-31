@@ -4,7 +4,7 @@ import type {ActorSpec,PoseName,Expr,Vec} from './schema.ts';
 export const clamp01=(x:number)=>Math.max(0,Math.min(1,x));
 export const smooth01=(x:number)=>{const a=clamp01(x);return a*a*(3-2*a)};
 export const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
-export const walking=(p:PoseName)=>['walk','run','charge','sneak'].includes(p);
+export const walking=(p:PoseName)=>['walk','run','charge','sneak','backstep'].includes(p);
 export const CONTACT_PHASE=.48;
 export function shortestYaw(a:number,b:number,t:number){return a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*t}
 export type MotionSample={position:Vec,yaw:number,pose:PoseName,previous:PoseName,previousPhase:number,blend:number,expression:Expr,phase:number,elapsed:number,speed:number,distance?:number,pace?:number,previousElapsed?:number,previousSpeed?:number,previousDistance?:number,previousPace?:number,target?:string};
