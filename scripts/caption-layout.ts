@@ -5,7 +5,7 @@ export function tiktokCaptionLayout(ass:string):string {
     if(!line.startsWith("Style: Main,"))return line;
     const fields=line.split(",");
     if(fields.length!==23)throw Error("Unexpected Main ASS caption style");
-    fields[2]="64";fields[19]="86";fields[20]="216";fields[21]="550";
+    fields[2]="64";fields[19]="86";fields[20]="216";fields[21]="672";
     return fields.join(",");
   }).join("\n");
 }

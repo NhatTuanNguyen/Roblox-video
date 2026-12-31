@@ -118,7 +118,10 @@ from the authored actor motion and key signs/counters. It keeps lead actors and
 story clues away from the top, bottom and right-hand social UI; it does not
 resize the rig or alter world positions, speech timing or motion. The
 conservative composition target in this project is x = 8–82%, y = 14–72% of
-the vertical frame, with a separate band for captions around y = 68–72%.
+the vertical frame. Keep story text and subtitles above y = 65% to account
+for the larger bottom overlay in Reels; important faces and clues are centered
+in the shared TikTok/Reels/Shorts viewing area, rather than shrinking every
+actor merely to keep background or feet out of UI regions.
 This is a project-specific preview target, not a guarantee for every TikTok
 device, caption or UI variant. Render a contact sheet on representative scenes
 and review against simulated UI before batch export. Use
