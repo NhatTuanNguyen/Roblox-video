@@ -110,11 +110,12 @@ export class StoryForge {
   for(const [id,j] of shot.joints){updateContinuousLimbs(j);orientShield(shot.actors.get(id)!);}
   for(const b of shot.props)updateProp(b,p,local);
   const f=spec.camera.from,to=spec.camera.to??f;
-  const pos=f.position.map((v,j)=>lerp(v,to.position[j],q)) as [number,number,number];
-  const look=f.lookAt.map((v,j)=>lerp(v,to.lookAt[j],q)) as [number,number,number];
+  const cameraQ=smooth(clamp((p-spec.camera.motionFrom)/(spec.camera.motionUntil-spec.camera.motionFrom)));
+  const pos=f.position.map((v,j)=>lerp(v,to.position[j],cameraQ)) as [number,number,number];
+  const look=f.lookAt.map((v,j)=>lerp(v,to.lookAt[j],cameraQ)) as [number,number,number];
   const shake=shot.cinema?updateCinema(shot.cinema,p,local):0;
   if(shake){pos[0]+=shake*Math.sin(local*57);pos[1]+=shake*.65*Math.cos(local*47);pos[2]+=shake*.35*Math.sin(local*31);}
-  shot.camera.position.set(...pos);shot.camera.lookAt(...look);shot.camera.fov=widenFov(lerp(f.fov,to.fov,q),shot.framing.factor);shot.camera.updateProjectionMatrix();
+  shot.camera.position.set(...pos);shot.camera.lookAt(...look);shot.camera.fov=widenFov(lerp(f.fov,to.fov,cameraQ),shot.framing.factor);shot.camera.updateProjectionMatrix();
   let exposure=1.15;
   if(spec.effect==='blackout'){const proximity=Math.max(0,1-Math.abs(p-spec.effectAt)/.20);exposure*=1-.94*proximity}
   if(spec.effect==='flash'){const proximity=Math.max(0,1-Math.abs(p-spec.effectAt)/.10);exposure+=1.5*proximity}

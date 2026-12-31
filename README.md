@@ -117,10 +117,10 @@ StoryForge defaults to native 9:16 at 1080×1920 (`--width 1080`). The default
 from the authored actor motion and key signs/counters. It keeps lead actors and
 story clues away from the top, bottom and right-hand social UI; it does not
 resize the rig or alter world positions, speech timing or motion. The
-conservative composition target in this project is x = 8–82%, y = 14–72% of
+conservative composition target in this project is x = 18–82%, y = 14–72% of
 the vertical frame. Keep story text and subtitles above y = 65% to account
 for the larger bottom overlay in Reels; important faces and clues are centered
-in the shared TikTok/Reels/Shorts viewing area, rather than shrinking every
+on the horizontal center of the full frame, rather than shifting left to avoid UI or shrinking every
 actor merely to keep background or feet out of UI regions.
 This is a project-specific preview target, not a guarantee for every TikTok
 device, caption or UI variant. Render a contact sheet on representative scenes

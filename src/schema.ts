@@ -47,7 +47,7 @@ export const SceneSchema=z.object({
   narration:z.string().min(1).max(400),
   voiceSeedOffsets:z.array(z.number().int().min(0).max(10000)).max(30).optional(),
   captions:z.array(z.string().min(1).max(80)).min(1).max(20).optional(),
-  camera:z.object({from:CameraKey,to:CameraKey.optional()}).strict(),
+  camera:z.object({from:CameraKey,to:CameraKey.optional(),motionFrom:z.number().min(0).max(1).default(0),motionUntil:z.number().min(0).max(1).default(1)}).strict().refine(c=>c.motionFrom<c.motionUntil,"Invalid camera motion interval"),
   actors:z.array(ActorSchema).max(16),
   props:z.array(PropSchema).max(40).default([]),
   look:z.enum(["classic","cinematic","horror"]).default("classic"),

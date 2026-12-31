@@ -3,7 +3,7 @@ import type { Episode, SceneSpec, Vec } from "./schema.ts";
 import { clamp01, motionSample } from "./motion.ts";
 
 export type FramingMode = "tiktok" | "original";
-export const TIKTOK_SAFE = { left: .08, right: .82, top: .14, bottom: .72 } as const;
+export const TIKTOK_SAFE = { left: .18, right: .82, top: .14, bottom: .72 } as const;
 export type PortraitFraming = { factor: number; offsetX: number; offsetY: number };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (p: number) => p < .5 ? 4*p*p*p : 1-4*(1-p)**3;
@@ -26,7 +26,7 @@ export function portraitFraming(spec:SceneSpec, characters:Episode["characters"]
   let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
   const from=spec.camera.from,to=spec.camera.to??from;
   for(const p of points) {
-    const q=ease(p);
+    const q=ease(clamp01((p-spec.camera.motionFrom)/(spec.camera.motionUntil-spec.camera.motionFrom)));
     camera.position.set(...mixVec(from.position,to.position,q));
     camera.lookAt(...mixVec(from.lookAt,to.lookAt,q));
     camera.fov=mix(from.fov,to.fov,q);
@@ -37,8 +37,9 @@ export function portraitFraming(spec:SceneSpec, characters:Episode["characters"]
       const m=a.beats?motionSample(a,p,duration):undefined;
       const linear=["walk","run","charge"].includes(a.pose);
       const pos=m?.position??mixVec(a.from.position,end.position,linear?phase:ease(phase));
-      const yaw=m?.yaw??mix(a.from.yaw,end.yaw,q);
-      const k=characters[a.character].scale*mix(a.from.scale,end.scale,q);
+      const actorQ=ease(p);
+      const yaw=m?.yaw??mix(a.from.yaw,end.yaw,actorQ);
+      const k=characters[a.character].scale*mix(a.from.scale,end.scale,actorQ);
       const pose=m?.pose??(p>=a.changeAt?a.poseAfter??a.pose:a.pose);
       // Rounded body, hair, shoes and the typical moving hand/foot envelope.
       const top=pose==="leap"?3.7:3.08;
@@ -85,7 +86,8 @@ export function portraitFraming(spec:SceneSpec, characters:Episode["characters"]
   const targetW=(TIKTOK_SAFE.right-TIKTOK_SAFE.left)*2;
   const targetH=(actorBottom-actorTop)*2;
   const factor=clamp(Math.max(1,(x1-x0)/targetW,(y1-y0)/targetH),1,1.85);
-  const targetX=TIKTOK_SAFE.left+TIKTOK_SAFE.right-1;
+  // Symmetric horizontal safe region: the subject stays on the actual screen center.
+  const targetX=0;
   const targetY=1-actorTop-actorBottom;
   return {factor,offsetX:clamp(((x0+x1)/(2*factor)-targetX)/2,-.24,.24),
     offsetY:clamp((targetY-(y0+y1)/(2*factor))/2,-.24,.24)};
