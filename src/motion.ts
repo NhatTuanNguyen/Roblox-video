@@ -32,8 +32,15 @@ export function legIK(y:number,z:number,a=.43,b=.40){
 }
 // A half gait cycle keeps the planted foot moving backwards relative to actor
 // at the same speed as root travel. Swing foot arcs forward, never teleports.
-export function gaitFoot(phase:number,stride:number,lift:number){
+export function gaitFoot(phase:number,stride:number,lift:number,duty=.5){
  const p=((phase%1)+1)%1;
- if(p<.5)return {z:stride*(.5-2*p),lift:0};
- const q=(p-.5)*2;return {z:stride*(-.5+smooth01(q)),lift:lift*Math.sin(Math.PI*q)};
+ // Ground contact speed remains -2*stride, regardless of the duty cycle.
+ if(p<duty)return {z:stride*(duty-2*p),lift:0};
+ const q=(p-duty)/(1-duty);return {z:stride*(-duty+2*duty*smooth01(q)),lift:lift*Math.sin(Math.PI*q)};
+}
+export function gaitProfile(requestedRun:boolean,pace:number){
+ // Do not pose a slowly translating actor like a sprinting one. World pace is
+ // expressed in actor-local units, so small characters remain proportional.
+ const effort=requestedRun?smooth01((pace-1.05)/.85):0;
+ return {effort,stride:Math.min(mix(.55,.75,effort),Math.max(.06,pace/(2*mix(1.1,1.8,effort)))),lift:mix(.13,.25,effort),duty:mix(.5,.38,effort),lean:mix(.13,.30,effort),elbow:mix(.43,1.10,effort)};
 }

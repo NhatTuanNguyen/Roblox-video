@@ -56,13 +56,14 @@ def assess(text:str,words:list[Word]):
  for i in boundaries:
   if i not in mapping:failed.append(expected[i])
   elif i>1 and not any(j in mapping for j in (i-1,i-2)):failed.append(expected[i])
+ first=mapping.get(0,-1);extra_head=heard[:first] if first>=0 else heard;start_ok=first>=0 and not extra_head
  last=mapping.get(len(expected)-1,-1);extra=heard[last+1:] if last>=0 else heard
  # Final token must be matched exactly if short; a near match on long accented syllables is allowed.
  final_ok=last>=0 and similar(expected[-1],heard[last]) and not extra
  longest_missing=0;run=0
  for i in range(len(expected)):
   run=0 if i in mapping else run+1;longest_missing=max(longest_missing,run)
- return {'ok':bool(coverage>=.78 and final_ok and not failed and longest_missing<4),'coverage':coverage,'failedEndings':failed,'extraTail':extra,'longestMissing':longest_missing,'mapping':mapping,'lastWordEnd':words[last].end if last>=0 else 0.0,'transcript':' '.join(heard)}
+ return {'ok':bool(coverage>=.78 and start_ok and final_ok and not failed and longest_missing<4),'coverage':coverage,'failedEndings':failed,'extraHead':extra_head,'firstWordStart':words[first].start if first>=0 else None,'failedStart':not start_ok,'extraTail':extra,'longestMissing':longest_missing,'mapping':mapping,'lastWordEnd':words[last].end if last>=0 else 0.0,'transcript':' '.join(heard)}
 
 class SpeechRecognizer:
  def __init__(self,threads=2):
@@ -81,6 +82,28 @@ class SpeechRecognizer:
     for i,t in enumerate(ts):
      words.append(Word(t,float(w.start)+(float(w.end)-float(w.start))*i/len(ts),float(w.start)+(float(w.end)-float(w.start))*(i+1)/len(ts)))
   return words
+
+def detached_onset(data,sr,first_word_start):
+ """Flag an audible isolated fragment before the first aligned word; never cut it blindly."""
+ import numpy as np,math
+ if first_word_start is None or first_word_start<.12:return None
+ a=np.asarray(data,dtype=np.float32);w=max(1,round(sr*.01));n=len(a)//w
+ if n<2:return None
+ rms=np.sqrt(np.mean(a[:n*w].reshape(n,w)**2,axis=1));peak=float(rms.max())
+ if peak<1e-6:return None
+ quiet=max(peak*.012,1e-6);audible=max(peak*.035,3e-6)
+ hi=min(n,max(0,math.floor((first_word_start-.025)*sr/w)));i=0
+ while i<hi:
+  if rms[i]<=quiet:i+=1;continue
+  begin=i
+  while i<hi and rms[i]>quiet:i+=1
+  end=i
+  j=i
+  while j<hi and rms[j]<=quiet:j+=1
+  if end-begin>=3 and j-end>=8 and float(rms[begin:end].max())>=audible:
+   return {'fragmentStart':begin*w/sr,'fragmentEnd':end*w/sr,'quietGapMs':(j-end)*w/sr*1000,'firstWordStart':first_word_start}
+  i=max(j,i+1)
+ return None
 
 def strip_detached_tail(data,sr,last_word_end):
  """Remove only a detached post-sentence fragment after verified speech.
@@ -174,7 +197,7 @@ def cut_guarded_utterance(data,sr,text,guard,words,min_final=None):
  if right is None and mapping.get(len(ref)+1)==left+2:right=left+1
  if right is None or right<=left:return None,None,{'ok':False,'reason':'guard boundary missing'}
  ref_words=words[:left+1];r=assess(text,ref_words)
- if not r['ok']:return None,None,{'ok':False,'reason':'reference transcript failed','coverage':r['coverage'],'endings':r['failedEndings']}
+ if not r['ok']:return None,None,{'ok':False,'reason':'reference transcript failed','coverage':r['coverage'],'head':r['extraHead'],'failedStart':r['failedStart'],'endings':r['failedEndings']}
  L,R=words[left],words[right];dur=L.end-L.start;minimum=min_syllable_duration(ref[-1]) if min_final is None else min_final
  if dur<minimum-1e-5:return None,None,{'ok':False,'reason':'last syllable too short','lastWordDuration':dur}
  a=np.asarray(data,dtype=np.float32);w=max(1,round(sr*.01));n=len(a)//w;rms=np.sqrt(np.mean(a[:n*w].reshape(n,w)**2,axis=1));quiet=max(float(rms.max())*.025,1e-6)

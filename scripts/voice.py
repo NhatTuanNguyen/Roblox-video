@@ -6,7 +6,7 @@ import soundfile as sf
 from scipy import signal
 from zerotts import ZeroTTS
 from zerotts.voices import load_voice_dir
-from speech_qa import SpeechRecognizer,assess,spoken_form,normalized,sentence_groups,strip_detached_tail,add_sentence_pauses,cut_guarded_utterance,Word
+from speech_qa import SpeechRecognizer,assess,spoken_form,normalized,sentence_groups,strip_detached_tail,detached_onset,add_sentence_pauses,cut_guarded_utterance,Word
 
 SR=48000
 def ff(args):subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y',*map(str,args)],check=True)
@@ -143,7 +143,9 @@ def main():
    if ratio>.018:last_error=f'active endpoint {ratio:.4f}';continue
    r=assess(text,w)
    if not r['ok']:
-    last_error=f"coverage={r['coverage']:.2f}, endings={r['failedEndings']}, extra={r['extraTail'][:5]}";print(f'Retake {stem} #{attempt+1}: {last_error}',flush=True);continue
+    last_error=f"coverage={r['coverage']:.2f}, head={r['extraHead'][:5]}, endings={r['failedEndings']}, tail={r['extraTail'][:5]}";print(f'Retake {stem} #{attempt+1}: {last_error}',flush=True);continue
+   onset=detached_onset(data,SR,r['firstWordStart'])
+   if onset:last_error=f'detached leading vocal fragment: {onset}';print(f'Retake {stem} #{attempt+1}: {last_error}',flush=True);continue
    # The ASR word endpoint is only an estimate. Preserve an actual quiet release, never chop audible speech.
    final_word=float(r['lastWordEnd']);data,detached=strip_detached_tail(data,SR,final_word)
    if detached:print(f'Removed isolated post-word fragment {stem}: {detached}',flush=True)
@@ -160,7 +162,7 @@ def main():
    if keep<=0 or actual_end>len(data)/SR+.04:last_error='ASR endpoint outside audio';continue
    data=data[:keep].copy();fade=min(len(data)//2,round(SR*.010));data[:fade]*=np.linspace(0,1,fade,dtype=np.float32);data[-fade:]*=np.linspace(1,0,fade,dtype=np.float32)
    sf.write(processed,data,SR)
-   report={'key':sk,'verified':True,'text':text,'rawTailEnergyRatio':ratio,'eoaExtraFrames':extra,'seedOffset':seed_offset+attempt*5,'coverage':r['coverage'],'transcript':r['transcript'],'lastWordEnd':final_word,'speechEnd':actual_end,'detachedTailRemoved':detached,'sentencePauses':pauses,'guard':guard_report,'samples':len(data),'words':[dict(token=x.token,start=x.start,end=x.end) for x in w]}
+   report={'key':sk,'verified':True,'headVerified':True,'text':text,'rawTailEnergyRatio':ratio,'eoaExtraFrames':extra,'seedOffset':seed_offset+attempt*5,'coverage':r['coverage'],'transcript':r['transcript'],'lastWordEnd':final_word,'speechEnd':actual_end,'detachedTailRemoved':detached,'sentencePauses':pauses,'guard':guard_report,'samples':len(data),'words':[dict(token=x.token,start=x.start,end=x.end) for x in w]}
    cached.write_text(json.dumps(report,ensure_ascii=False,indent=2));return data,report,w
   raise ValueError(f"Could not verify utterance {stem}: {last_error}; text={text}")
  def actual_captions(text,start,report,words):
@@ -185,7 +187,8 @@ def main():
    if sr!=SR or not m.get('userApproved') or m['text']!=text or not assess(text,w)['ok']:raise ValueError('Approved take does not match the requested scene')
    # Keep the exact user-approved waveform. Verification and caption alignment still apply.
    win=max(8,round(SR*.02));power=signal.convolve(data*data,np.ones(win,np.float32)/win,mode='same',method='fft');active=np.flatnonzero(power>max(float(power.max())*.00008,1e-9));speech_end=max(m['lastWordEnd'],(int(active[-1])+1)/SR)
-   report={**m,'speechEnd':speech_end,'detachedTailRemoved':None,'sentencePauses':[],'guard':{'userApproved':True},'eoaExtraFrames':0,'seedOffset':0}
+   if detached_onset(data,SR,assess(text,w)['firstWordStart']):raise ValueError('Approved take has an isolated leading fragment; obtain a clean take')
+   report={**m,'headVerified':True,'speechEnd':speech_end,'detachedTailRemoved':None,'sentencePauses':[],'guard':{'userApproved':True},'eoaExtraFrames':0,'seedOffset':0}
    sf.write(segments/f'{i:02}-00.wav',data,SR);(segments/f'{i:02}-00-verified.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
    candidates=[(text,data,report,w)]
   else:
@@ -199,7 +202,7 @@ def main():
   for j,(utterance,data,report,words) in enumerate(candidates):
    start=pos/SR;clips.append((pos,data));word_end=start+report['speechEnd'];clip_end=pos+len(data)
    actual_captions(utterance,start,report,words)
-   qa.append(dict(sceneId=s['id'],sentence=j,text=utterance,voiceStart=start,voiceEnd=word_end,clipEnd=clip_end/SR,**{k:report[k] for k in ('verified','coverage','transcript','rawTailEnergyRatio','eoaExtraFrames','seedOffset','detachedTailRemoved','sentencePauses','guard')}))
+   qa.append(dict(sceneId=s['id'],sentence=j,text=utterance,voiceStart=start,voiceEnd=word_end,clipEnd=clip_end/SR,**{k:report[k] for k in ('verified','headVerified','coverage','transcript','rawTailEnergyRatio','eoaExtraFrames','seedOffset','detachedTailRemoved','sentencePauses','guard')}))
    # Short controlled pause from the last audible sound, not additive tail + gap.
    pos=max(clip_end,math.ceil((word_end+.23)*SR)) if j+1<len(candidates) else clip_end
   voice_end=word_end;hold=scene_pause(text,i==len(ep['scenes'])-1);pos=max(pos,math.ceil((voice_end+hold)*SR))

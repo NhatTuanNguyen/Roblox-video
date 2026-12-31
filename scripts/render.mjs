@@ -53,6 +53,10 @@ if(reuseSource){
  const end=timeline.at(-1)?.end,count=timeline.reduce((n,t)=>n+t.frames,0);
  if(!audio||!video||video.r_frame_rate!==`${ep.fps}/1`||Number(video.nb_frames)!==count||Math.abs(Number(source.format.duration)-end)>.05)throw Error('Approved source duration/FPS/frame count differs from supplied timeline');
  fs.copyFileSync(path.resolve(args.values['captions-file']),path.join(out,'captions.ass'));fs.writeFileSync(path.join(out,'timeline.json'),JSON.stringify(timeline,null,2));
+ if(!args.values.preview){
+  const python=process.env.STORYFORGE_PYTHON??(process.platform==='win32'?'python':'python3');
+  run(python,[path.join(root,'scripts/audit-mix.py'),reuseSource,epFile,path.join(out,'timeline.json'),'--assets',path.resolve(args.values.assets),'--out',path.join(out,'mix-audit.json')]);
+ }
  console.log('Preserving the approved source AAC stream and exact shot timeline');
 }else if(args.values.preview){timeline=estimate()}
 else if(args.values.silent){timeline=estimate();silentAssets(timeline)}
@@ -65,7 +69,7 @@ else {
  // Narration must end before the camera cut, not exactly on it.
  if(timeline.some(t=>t.end-t.voiceEnd<.379))throw new Error('Voice timing lacks the required 380 ms scene hold');
  const qa=JSON.parse(fs.readFileSync(path.join(out,'speech-quality.json'),'utf8'));
- if(qa.some(q=>!q.verified||q.coverage<.78||q.rawTailEnergyRatio>.018))throw new Error('Voice QA failed; do not render unverified speech');
+ if(qa.some(q=>!q.verified||!q.headVerified||q.coverage<.78||q.rawTailEnergyRatio>.018))throw new Error('Voice QA failed; do not render unverified speech');
 }
 const duration=timeline.at(-1).end,totalFrames=timeline.reduce((a,s)=>a+s.frames,0);
 if(Math.abs(duration-ep.targetSeconds)>ep.targetSeconds*.18&&!args.values.preview)console.warn(`Actual narration duration ${duration.toFixed(1)}s differs from requested ${ep.targetSeconds}s; review the script rather than cutting speech.`);

@@ -1,0 +1,9 @@
+{
+  "sceneId": "mother-outside",
+  "source": "01-thang-may-tang-0-v5.mp4",
+  "sourceDurationSeconds": 52.791666666666664,
+  "issue": "A detached unintended voiced onset at approximately 18.58–18.65 seconds; the intended previous word ends near 18.125 seconds and the next Nam begins near 19.005 seconds.",
+  "repairWindowSeconds": [18.505, 18.94],
+  "method": "Crossfade to the synchronized authorized local background music only inside the quiet-to-quiet repair window; preserve the intended dialogue, original timebase and video packets.",
+  "verification": "Before: ASR recognized an extra leading token. After: ASR recognized the intended phrase without the token; no speech-shaped burst remains in the repair interval."
+}

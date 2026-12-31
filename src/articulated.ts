@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {box,group,type Rig} from './models.ts';
 import type {PoseName} from './schema.ts';
-import {clamp01,smooth01,mix,legIK,gaitFoot,walking,CONTACT_PHASE,type MotionSample} from './motion.ts';
+import {clamp01,smooth01,mix,legIK,gaitFoot,gaitProfile,walking,CONTACT_PHASE,type MotionSample} from './motion.ts';
 const PI=Math.PI;
 export type Articulation={torso:THREE.Group,elbows:THREE.Group[],knees:THREE.Group[],ankles:THREE.Group[]};
 // Upgrade only opt-in scenes. Existing costumes/props move with the lower limb;
@@ -21,13 +21,16 @@ export function articulate(r:Rig):Articulation{
  }
  return {torso,elbows,knees,ankles};
 }
-type State={hipY:number,torsoX:number,torsoY:number,torsoZ:number,headX:number,arms:number[],spread:number[],elbows:number[],hips:number[],knees:number[],ankles:number[],roll:number};
+type State={hipY:number,torsoX:number,torsoY:number,torsoZ:number,headX:number,arms:number[],spread:number[],elbows:number[],hips:number[],knees:number[],ankles:number[],roll:number,airborne:number};
 function state(pose:PoseName,p:number,t:number,speed:number,distance?:number,pace?:number):State{
- const s:State={hipY:-.035,torsoX:.02,torsoY:0,torsoZ:0,headX:0,arms:[.08,.08],spread:[.07,-.07],elbows:[-.24,-.24],hips:[-.12,-.12],knees:[.24,.24],ankles:[-.12,-.12],roll:0};
+ const s:State={hipY:-.035,torsoX:.02,torsoY:0,torsoZ:0,headX:0,arms:[.08,.08],spread:[.07,-.07],elbows:[-.24,-.24],hips:[-.12,-.12],knees:[.24,.24],ankles:[-.12,-.12],roll:0,airborne:0};
  if(walking(pose)){
-  const v=Math.max(0,speed),run=pose==='run'||pose==='charge';const stride=Math.min(run?.75:.55,Math.max(.06,(pace??v)/(2*(run?1.8:1.1))));
-  const phase=(distance??t*v)/(2*stride);const amp=Math.min(1,v/.75);s.hipY=-.11+.04*Math.cos(phase*PI*4)*amp;s.torsoX=(run?.28:.13)*amp;s.torsoY=.13*Math.sin(phase*PI*2)*amp;s.torsoZ=.045*Math.cos(phase*PI*2)*amp;
-  for(let i=0;i<2;i++){const f=gaitFoot(phase+i*.5,stride,run?.22:.13),ik=legIK(-(.83+s.hipY)+f.lift,pose==='backstep'?-f.z:f.z);s.hips[i]=ik.hip;s.knees[i]=ik.knee;s.ankles[i]=ik.ankle;s.arms[i]=(i?1:-1)*.72*Math.cos(phase*PI*2)*amp;s.elbows[i]=-(run?1.1:.43);}
+  const v=Math.max(0,speed),profile=gaitProfile(pose==='run'||pose==='charge',pace??v),stride=profile.stride;
+  const phase=(distance??t*v)/(2*stride);const amp=Math.min(1,v/.75);s.hipY=-.11+.04*Math.cos(phase*PI*4)*amp;s.torsoX=profile.lean*amp;s.torsoY=.13*Math.sin(phase*PI*2)*amp;s.torsoZ=.045*Math.cos(phase*PI*2)*amp;
+  const feet=[gaitFoot(phase,stride,profile.lift,profile.duty),gaitFoot(phase+.5,stride,profile.lift,profile.duty)];
+  // A genuine run has a short flight phase when both feet are swinging.
+  s.airborne=Math.min(feet[0].lift,feet[1].lift)*.55*profile.effort;
+  for(let i=0;i<2;i++){const f=feet[i],ik=legIK(-(.83+s.hipY)+f.lift,pose==='backstep'?-f.z:f.z);s.hips[i]=ik.hip;s.knees[i]=ik.knee;s.ankles[i]=ik.ankle;s.arms[i]=(i?1:-1)*.72*Math.cos(phase*PI*2)*amp;s.elbows[i]=-profile.elbow;}
  }else if(pose==='phone-ear'){
   s.arms=[-.08,-1.45];s.spread=[.09,-.25];s.elbows=[-.18,-1.48];s.torsoY=-.06;s.headX=.08;s.torsoZ=.025*Math.sin(t*2);
  }else if(pose==='phone-read'){
@@ -66,7 +69,7 @@ export function poseArticulated(r:Rig,j:Articulation,m:MotionSample,clock:number
  r.body.rotation.set(val('roll'),0,0);r.body.position.set(0,val('hipY'),0);j.torso.rotation.set(val('torsoX'),val('torsoY'),val('torsoZ'));r.head.rotation.set(val('headX'),0,0);
  for(let i=0;i<2;i++){r.arms[i].rotation.set(arr('arms',i),0,arr('spread',i));j.elbows[i].rotation.set(arr('elbows',i),0,0);r.legs[i].rotation.set(arr('hips',i),0,0);j.knees[i].rotation.set(arr('knees',i),0,0);j.ankles[i].rotation.set(arr('ankles',i),0,0);}
  // Without root jumps/falls, correct approximate sole contact to avoid hovering.
- if(!['leap','fall','kneel'].includes(m.pose)){r.root.updateMatrixWorld(true);let min=Infinity;for(const a of j.ankles){const sole=a.localToWorld(new THREE.Vector3(0,-.22,.065));min=Math.min(min,sole.y-r.root.position.y);}r.body.position.y-=min/r.root.scale.y;}
+ if(!['leap','fall','kneel'].includes(m.pose)){r.root.updateMatrixWorld(true);let min=Infinity;for(const a of j.ankles){const sole=a.localToWorld(new THREE.Vector3(0,-.22,.065));min=Math.min(min,sole.y-r.root.position.y);}r.body.position.y-=min/r.root.scale.y;r.body.position.y+=val('airborne');}
 }
 // Contact is an authored visual event: close the hand toward the other actor's
 // chest at impact, within the physical reach of the articulated segments.

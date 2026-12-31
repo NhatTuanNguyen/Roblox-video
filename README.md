@@ -92,10 +92,12 @@ npm run render -- episodes/demos/wakanda-infinity-story.json --width 1080 --full
 
 The horror look (`look: "horror"`) adds indoor lighting, a readable red floor display, and optional phone/CCTV overlays. Articulated scenes can use `phone-ear`, `phone-read`, `wave` and `backstep` with timed beats. `elevator-lobby` is a reusable enclosed doorway/location.
 
-If the previous MP4 already has approved narration/music and the dialogue does not change, use the original AAC stream rather than generating a new voice or mixing audio again. The timing file supplies exact scene boundaries in frames; the ASS file supplies matching subtitle timings. Episode one has a new visual remaster and matching timing/captions, without the original MP4 or any private audio in Git.
+If the previous MP4 has unchanged narration/music, reuse the original AAC only after an audit of the beginning and ending of each scene; packet equality alone does not establish clean speech. Import the original local music bundle before reuse so the audit can estimate the voice residual. The timing file supplies exact scene boundaries in frames; the ASS file supplies matching subtitle timings. Episode one has a new visual remaster and matching timing/captions, without the original MP4 or any private audio in Git.
 
 ```sh
 npm run render -- episodes/remasters/01-thang-may-tang-0.json --width 1080 --workers 2 --reuse-audio PATH_TO_APPROVED_V4.mp4 --timeline-file episodes/remasters/01-timeline.json --captions-file episodes/remasters/01-captions.ass
 ```
 
-This path verifies the supplied MP4's duration, FPS and frame count against the authored timeline, renders only new visual frames, then copies the original AAC stream. Final packet hashes must match the input exactly. Caption timings for this remaster were read from the prior on-screen captions at 8 samples/sec, not newly ASR-aligned. Timing metadata describes shot bounds, not measured speech endpoints. The standard guarded speech path remains the default for new or changed narration.
+This path audits the mixed audio against the original local music and verifies the supplied MP4's duration, FPS and frame count against the authored timeline, renders only new visual frames, then copies the original AAC stream. Final packet hashes must match the input exactly. Caption timings for this remaster were read from the prior on-screen captions at 8 samples/sec, not newly ASR-aligned. Timing metadata describes shot bounds, not measured speech endpoints. The standard guarded speech path remains the default for new or changed narration.
+
+For motion, author fast root travel for a true sprint. The articulated gait adapts to pace: slow movement uses walking mechanics; fast running has shorter ground contact and a brief flight phase.

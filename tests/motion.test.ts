@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parseEpisode} from '../src/schema.ts';
-import {legIK,gaitFoot,motionSample,shortestYaw,CONTACT_PHASE} from '../src/motion.ts';
+import {legIK,gaitFoot,gaitProfile,motionSample,shortestYaw,CONTACT_PHASE} from '../src/motion.ts';
 const demo=()=>JSON.parse(readFileSync('episodes/demos/wakanda-infinity-story.json','utf8'));
 test('story uses articulated choreography, and all contact targets resolve',()=>{const e=parseEpisode(demo());assert.equal(e.scenes.length,14);assert.ok(e.scenes.every(s=>s.rig==='articulated'));assert.ok(e.scenes.some(s=>s.actors.some(a=>a.beats?.some(k=>k.target))));});
 test('beats require increasing times, 0 and 1 endpoints and an existing target',()=>{let e=demo();e.scenes[0].actors[0].beats[0].at=.1;assert.throws(()=>parseEpisode(e));e=demo();e.scenes[3].actors[0].beats[2].target='nonexistent';assert.throws(()=>parseEpisode(e));e=demo();e.scenes[0].rig='classic';assert.throws(()=>parseEpisode(e));});
@@ -24,3 +24,6 @@ test('invalid overlay interval and missing floor label are rejected',()=>{
  const e=JSON.parse(readFileSync('episodes/remasters/01-thang-may-tang-0.json','utf8'));e.scenes[1].screen.until=0;assert.throws(()=>parseEpisode(e));
  e.scenes[1].screen.until=.49;delete e.scenes[0].props[1].text;assert.throws(()=>parseEpisode(e));
 });
+
+test('slow root motion uses walking mechanics and fast run has a flight phase',()=>{const slow=gaitProfile(true,.65),fast=gaitProfile(true,2.5);assert.equal(slow.effort,0);assert.equal(slow.duty,.5);assert.ok(fast.effort>.99&&fast.duty<.5);const a=gaitFoot(.44,fast.stride,fast.lift,fast.duty),b=gaitFoot(.94,fast.stride,fast.lift,fast.duty);assert.ok(a.lift>0&&b.lift>0);});
+test('Nam sprints toward the exit instead of running at walking pace',()=>{const ep=parseEpisode(JSON.parse(readFileSync('episodes/remasters/01-thang-may-tang-0.json','utf8'))),a=ep.scenes[1].actors[0];const m=motionSample(a,.6,131/24);assert.equal(m.pose,'run');assert.ok(m.speed>2);assert.ok(m.pace!>1.65);assert.ok(a.visibleUntil<1);});

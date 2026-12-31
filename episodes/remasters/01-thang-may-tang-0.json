@@ -237,14 +237,14 @@
         },
         "to": {
           "position": [
-            1.2,
+            1.6,
             2.2,
-            5.15
+            5.4
           ],
           "lookAt": [
-            0.7,
+            1.1,
             1.4,
-            0.65
+            0.72
           ],
           "fov": 54
         }
@@ -274,6 +274,7 @@
               ],
               "yaw": 0.1,
               "pose": "idle",
+              "expression": "neutral",
               "ease": "smooth"
             },
             {
@@ -285,6 +286,7 @@
               ],
               "yaw": 0.1,
               "pose": "phone-ear",
+              "expression": "neutral",
               "ease": "smooth"
             },
             {
@@ -296,46 +298,83 @@
               ],
               "yaw": 0.14,
               "pose": "phone-read",
-              "ease": "smooth",
-              "expression": "worried"
+              "expression": "worried",
+              "ease": "smooth"
             },
             {
-              "at": 0.43,
+              "at": 0.39,
               "position": [
                 -0.62,
                 0,
                 0.54
               ],
-              "yaw": 1.4,
-              "pose": "run",
-              "ease": "linear",
-              "expression": "worried"
+              "yaw": 0.14,
+              "pose": "phone-read",
+              "expression": "worried",
+              "ease": "smooth"
             },
             {
-              "at": 0.86,
+              "at": 0.42,
               "position": [
-                1.0,
+                -0.62,
                 0,
-                0.82
+                0.54
               ],
-              "yaw": 1.4,
+              "yaw": 1.37,
               "pose": "run",
-              "ease": "linear",
-              "expression": "worried"
+              "expression": "worried",
+              "ease": "smooth"
+            },
+            {
+              "at": 0.49,
+              "position": [
+                -0.2,
+                0,
+                0.62
+              ],
+              "yaw": 1.37,
+              "pose": "run",
+              "expression": "worried",
+              "ease": "linear"
+            },
+            {
+              "at": 0.71,
+              "position": [
+                2.75,
+                0,
+                1.18
+              ],
+              "yaw": 1.37,
+              "pose": "run",
+              "expression": "worried",
+              "ease": "linear"
+            },
+            {
+              "at": 0.78,
+              "position": [
+                3.54,
+                0,
+                1.34
+              ],
+              "yaw": 1.37,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
             },
             {
               "at": 1,
               "position": [
-                1.4,
+                3.54,
                 0,
-                0.9
+                1.34
               ],
-              "yaw": 1.4,
-              "pose": "run",
-              "ease": "smooth",
-              "expression": "worried"
+              "yaw": 1.37,
+              "pose": "idle",
+              "expression": "worried",
+              "ease": "smooth"
             }
-          ]
+          ],
+          "visibleUntil": 0.79
         }
       ],
       "props": [],
