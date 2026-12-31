@@ -14,10 +14,17 @@ def vietnamese_number(n:int)->str:
  return ' '.join(DIGITS[int(x)] for x in str(n))
 def spoken_form(text:str)->str:
  text=re.sub(r'\bATM\b','a tê em',text,flags=re.I)
+ text=re.sub(r'\bthứ\s+4\b','thứ tư',text,flags=re.I)
  return re.sub(r'\b\d{1,6}\b',lambda m:vietnamese_number(int(m.group())),text)
 def normalized(text:str)->list[str]:
  text=spoken_form(text).lower().replace('đ','d');text=''.join(c for c in unicodedata.normalize('NFD',text) if unicodedata.category(c)!='Mn')
  return re.findall(r'[a-z0-9]+',text)
+def normalized_whisper_word(raw:str,previous:str|None=None)->list[str]:
+ # Whisper often emits the numeral in an ordinal as a separate timed word.
+ # Vietnamese "thứ 4" is spoken as "thứ tư", not "thứ bốn".
+ if previous=='thu' and raw.strip().strip(".,!?…“”’'\"")=='4':
+  return ['tu']
+ return normalized(raw)
 def sentence_groups(text:str)->list[str]:
  return [p.strip() for p in re.split(r'(?<=[.!?…])[”\"’\']*\s+',text) if p.strip()]
 def similar(a,b):
@@ -78,7 +85,7 @@ class SpeechRecognizer:
   words=[]
   for s in segs:
    for w in s.words or []:
-    ts=normalized(w.word)
+    ts=normalized_whisper_word(w.word,words[-1].token if words else None)
     for i,t in enumerate(ts):
      words.append(Word(t,float(w.start)+(float(w.end)-float(w.start))*i/len(ts),float(w.start)+(float(w.end)-float(w.start))*(i+1)/len(ts)))
   return words

@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import numpy as np
 from voice import trim,speech_tail_ratio,scene_pause
-from speech_qa import Word,assess,normalized,spoken_form,strip_detached_tail,detached_onset,add_sentence_pauses,cut_guarded_utterance
+from speech_qa import Word,assess,normalized,normalized_whisper_word,spoken_form,strip_detached_tail,detached_onset,add_sentence_pauses,cut_guarded_utterance
 
 class VoiceTimingTest(unittest.TestCase):
  def test_quiet_final_phone_kept_with_release(self):
@@ -42,6 +42,11 @@ class VoiceTimingTest(unittest.TestCase):
   a=np.concatenate([np.zeros(sr//20),fragment,np.zeros(round(sr*.24)),body]).astype(np.float32)
   self.assertIsNotNone(detached_onset(a,sr,.37));self.assertIsNone(detached_onset(a,sr,.05))
 
+ def test_whisper_ordinal_four_is_normalized_in_context(self):
+  self.assertEqual(normalized('người thứ 4'),normalized('người thứ tư'))
+  self.assertEqual(normalized_whisper_word(' 4,','thu'),['tu'])
+  self.assertEqual(normalized_whisper_word(' 4,','so'),['bon'])
+  self.assertEqual(normalized_whisper_word(' bốn','thu'),['bon'])
  def test_number_forms_and_sentence_ending(self):
   self.assertIn('ba mươi mốt',spoken_form('31 học sinh'))
   txt='Đồng hồ nhảy lên số ba! Mẹ bước ra.'
