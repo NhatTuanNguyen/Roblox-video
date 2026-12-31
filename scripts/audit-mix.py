@@ -27,6 +27,29 @@ def diagnostic_residual(mix,music):
  w=1920;hop=480;num=signal.fftconvolve(side*ref,np.ones(w)/w,'same');den=signal.fftconvolve(ref*ref,np.ones(w)/w,'same');g=ndimage.median_filter(np.clip(num/np.maximum(den,1e-10),0,3)[::hop],size=5);g=np.interp(np.arange(len(mix)),np.arange(len(g))*hop,g)
  return (mix-music*g[:,None]).mean(axis=1).astype(np.float32),corr
 
+def boundary_ok(text, result):
+ expected=normalized(text);last=len(expected)-1;mapping=result['mapping']
+ end_ok=last in mapping and (last<2 or any(i in mapping for i in (last-1,last-2))) and not result['extraTail']
+ return bool(result['coverage']>=.78 and not result['failedStart'] and end_ok)
+
+class MixAuditRecognizer:
+ """Optional independent stronger ASR pass for ambiguous mixed-voice boundaries.
+ The exact same strict boundary rule applies; never substitute words or lower thresholds.
+ """
+ def __init__(self,threads=2):
+  self.threads=threads;self.primary=SpeechRecognizer(threads);self.secondary=None
+ def check(self,text,part):
+  words=self.primary.recognize(part,SR);result=assess(text,words);model='small'
+  fallback=os.getenv('STORYFORGE_MIX_SECOND_PASS','')
+  if not boundary_ok(text,result) and fallback in ('medium','large-v3'):
+   if self.secondary is None:
+    from faster_whisper import WhisperModel
+    self.secondary=SpeechRecognizer.__new__(SpeechRecognizer)
+    self.secondary.model=WhisperModel(fallback,device='cpu',compute_type='int8',cpu_threads=self.threads,download_root=os.environ.get('STORYFORGE_ASR_CACHE'))
+   alternative=self.secondary.recognize(part,SR);other=assess(text,alternative)
+   if boundary_ok(text,other):words,result,model=alternative,other,fallback
+  return words,result,model
+
 def run():
  p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('episode',type=Path);p.add_argument('timeline',type=Path);p.add_argument('--assets',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
  ep=json.loads(a.episode.read_text());tl=json.loads(a.timeline.read_text());duration=tl[-1]['end'];source=decode(a.source,duration)
@@ -34,18 +57,17 @@ def run():
  track=None if ep['music']=='none' else a.assets/'music'/f"{ep['music']}.mp3"
  if track is not None and not track.is_file():raise ValueError('Import the original local music before auditing the reused mix')
  music=None if track is None else decode(track,len(source)/SR,loop=True)
- voice,corr=diagnostic_residual(source,music);asr=SpeechRecognizer(max(1,min(6,int(os.getenv('STORYFORGE_ASR_THREADS','2')))))
+ voice,corr=diagnostic_residual(source,music);asr=MixAuditRecognizer(max(1,min(6,int(os.getenv('STORYFORGE_ASR_THREADS','2')))))
  results=[]
  if len(ep['scenes'])!=len(tl):raise ValueError('Scene count differs from timeline')
  for s,t in zip(ep['scenes'],tl):
   if s['id']!=t['sceneId']:raise ValueError('Timeline scene mismatch')
-  part=voice[round(t['start']*SR):round(t['end']*SR)];words=asr.recognize(part,SR);r=assess(s['narration'],words)
+  part=voice[round(t['start']*SR):round(t['end']*SR)];words,r,model=asr.check(s['narration'],part)
   # This check concerns the scene boundaries. The approximate residual can
   # misrecognize an interior syllable; report that separately, never delete it.
-  expected=normalized(s['narration']);last=len(expected)-1;mapping=r['mapping'];end_ok=last in mapping and (last<2 or any(i in mapping for i in (last-1,last-2))) and not r['extraTail']
-  boundary_ok=bool(r['coverage']>=.78 and not r['failedStart'] and end_ok)
-  row={k:r[k] for k in ('coverage','failedStart','extraHead','failedEndings','extraTail','transcript')};row.update(sceneId=s['id'],ok=boundary_ok,fullTranscriptMatched=r['ok']);results.append(row)
-  print('Mix audit',s['id'],'PASS' if boundary_ok else 'REVIEW',r['extraHead'],r['extraTail'],'(interior ASR discrepancy)' if boundary_ok and not r['ok'] else '',flush=True)
+  ok=boundary_ok(s['narration'],r)
+  row={k:r[k] for k in ('coverage','failedStart','extraHead','failedEndings','extraTail','transcript')};row.update(sceneId=s['id'],ok=ok,asrModel=model,fullTranscriptMatched=r['ok']);results.append(row)
+  print('Mix audit',s['id'],'PASS' if ok else 'REVIEW',r['extraHead'],r['extraTail'],'(interior ASR discrepancy)' if ok and not r['ok'] else '',flush=True)
  report={'sourceSha256':hashlib.sha256(a.source.read_bytes()).hexdigest(),'duration':duration,'stereoCorrelation':corr,'ok':all(r['ok'] for r in results),'scenes':results}
  a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(report,ensure_ascii=False,indent=2))
  if not report['ok']:raise SystemExit('Mixed-audio transcript boundary audit requires review. Inspect the report before rendering or reuse; never delete an intended word automatically.')
