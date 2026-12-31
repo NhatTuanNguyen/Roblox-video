@@ -101,3 +101,11 @@ npm run render -- episodes/remasters/01-thang-may-tang-0.json --width 1080 --wor
 This path audits the mixed audio against the original local music and verifies the supplied MP4's duration, FPS and frame count against the authored timeline, renders only new visual frames, then copies the original AAC stream. Final packet hashes must match the input exactly. Caption timings for this remaster were read from the prior on-screen captions at 8 samples/sec, not newly ASR-aligned. Timing metadata describes shot bounds, not measured speech endpoints. The standard guarded speech path remains the default for new or changed narration.
 
 For motion, author fast root travel for a true sprint. The articulated gait adapts to pace: slow movement uses walking mechanics; fast running has shorter ground contact and a brief flight phase.
+
+### Continuous limb preview
+
+Articulated rigs use one flexible sleeve/trouser mesh per limb; existing IK, prop grip and pose timing still drive the joints. Preview the approved character shape without generating speech or a full film:
+
+```sh
+npm run preview-frames -- episodes/demos/continuous-rig-preview.json --width 720
+```

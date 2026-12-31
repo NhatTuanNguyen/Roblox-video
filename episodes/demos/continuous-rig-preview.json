@@ -1,0 +1,204 @@
+{
+  "title": "Mẫu nhân vật — rig liền mạch",
+  "slug": "continuous-rig-preview",
+  "language": "vi",
+  "music": "none",
+  "targetSeconds": 10,
+  "fps": 24,
+  "characters": {
+    "nam": {
+      "name": "Nam",
+      "skin": "#edbd90",
+      "shirt": "#eeb549",
+      "pants": "#29486e",
+      "hair": "#302937",
+      "style": "hoodie",
+      "accessory": "none",
+      "scale": 1
+    }
+  },
+  "scenes": [
+    {
+      "id": "stand",
+      "set": "studio",
+      "lighting": "day",
+      "rig": "articulated",
+      "narration": "Mẫu nhân vật mới, tay chân liền mạch.",
+      "camera": {
+        "from": {
+          "position": [
+            2.8,
+            2.2,
+            5.4
+          ],
+          "lookAt": [
+            0,
+            1.45,
+            0
+          ],
+          "fov": 35
+        }
+      },
+      "actors": [
+        {
+          "id": "nam",
+          "character": "nam",
+          "from": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "yaw": 0,
+            "scale": 1
+          },
+          "pose": "idle",
+          "expression": "neutral",
+          "held": "none"
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "set": "studio",
+      "lighting": "day",
+      "rig": "articulated",
+      "narration": "Mẫu nhân vật mới, tay chân liền mạch.",
+      "camera": {
+        "from": {
+          "position": [
+            3.1,
+            2.25,
+            5.2
+          ],
+          "lookAt": [
+            0,
+            1.45,
+            0
+          ],
+          "fov": 35
+        }
+      },
+      "actors": [
+        {
+          "id": "nam",
+          "character": "nam",
+          "from": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "yaw": -0.28,
+            "scale": 1
+          },
+          "pose": "phone-ear",
+          "expression": "neutral",
+          "held": "phone"
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "set": "studio",
+      "lighting": "day",
+      "rig": "articulated",
+      "narration": "Mẫu nhân vật mới, tay chân liền mạch.",
+      "camera": {
+        "from": {
+          "position": [
+            -3,
+            2.2,
+            7.4
+          ],
+          "lookAt": [
+            -3,
+            1.45,
+            0
+          ],
+          "fov": 40
+        },
+        "to": {
+          "position": [
+            3,
+            2.2,
+            7.4
+          ],
+          "lookAt": [
+            3,
+            1.45,
+            0
+          ],
+          "fov": 40
+        }
+      },
+      "actors": [
+        {
+          "id": "nam",
+          "character": "nam",
+          "from": {
+            "position": [
+              -3,
+              0,
+              0
+            ],
+            "yaw": 1.5707963,
+            "scale": 1
+          },
+          "pose": "run",
+          "expression": "neutral",
+          "held": "none",
+          "to": {
+            "position": [
+              3,
+              0,
+              0
+            ],
+            "yaw": 1.5707963,
+            "scale": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "crouch",
+      "set": "studio",
+      "lighting": "day",
+      "rig": "articulated",
+      "narration": "Mẫu nhân vật mới, tay chân liền mạch.",
+      "camera": {
+        "from": {
+          "position": [
+            4.5,
+            2.7,
+            6.9
+          ],
+          "lookAt": [
+            0,
+            1.25,
+            0.2
+          ],
+          "fov": 38
+        }
+      },
+      "actors": [
+        {
+          "id": "nam",
+          "character": "nam",
+          "from": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "yaw": -0.65,
+            "scale": 1
+          },
+          "pose": "crouch",
+          "expression": "neutral",
+          "held": "none"
+        }
+      ]
+    }
+  ]
+}

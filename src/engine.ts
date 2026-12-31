@@ -4,7 +4,7 @@ import {parseEpisode,type Episode,type SceneSpec,type TimelineScene} from './sch
 import {createCharacter,poseRig,setExpression,createProp,updateProp,type Rig,type BuiltProp} from './models.ts';
 import {buildSet} from './sets.ts';
 import {dressRig,makeCinema,updateCinema,updateCinematicRig,addCinematicSky,makeDissolution,updateDissolution,type Dissolution,type Cinema} from './cinematic.ts';
-import {articulate,poseArticulated,aimImpact,orientShield,type Articulation} from './articulated.ts';
+import {articulate,poseArticulated,aimImpact,orientShield,updateContinuousLimbs,type Articulation} from './articulated.ts';
 import {horrorLighting,drawScreen} from './atmosphere.ts';
 import {motionSample,type MotionSample} from './motion.ts';
 const smooth=gsap.parseEase('power2.inOut');
@@ -103,7 +103,7 @@ export class StoryForge {
    const d=shot.dissolves.get(a.id);if(d)updateDissolution(d,p);
   }
   for(const c of contacts){const target=shot.actors.get(c.m.target!);if(target?.root.visible)aimImpact(c.rig,c.joints,target,c.m.phase);}
-  for(const [id] of shot.joints)orientShield(shot.actors.get(id)!);
+  for(const [id,j] of shot.joints){updateContinuousLimbs(j);orientShield(shot.actors.get(id)!);}
   for(const b of shot.props)updateProp(b,p,local);
   const f=spec.camera.from,to=spec.camera.to??f;
   const pos=f.position.map((v,j)=>lerp(v,to.position[j],q)) as [number,number,number];

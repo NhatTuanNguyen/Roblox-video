@@ -1,25 +1,29 @@
 import * as THREE from 'three';
-import {box,group,type Rig} from './models.ts';
+import {group,material,type Rig} from './models.ts';
+import {createContinuousLimb,updateContinuousLimb,type ContinuousLimb} from './limb.ts';
 import type {PoseName} from './schema.ts';
 import {clamp01,smooth01,mix,legIK,gaitFoot,gaitProfile,walking,CONTACT_PHASE,type MotionSample} from './motion.ts';
 const PI=Math.PI;
-export type Articulation={torso:THREE.Group,elbows:THREE.Group[],knees:THREE.Group[],ankles:THREE.Group[]};
+export type Articulation={torso:THREE.Group,elbows:THREE.Group[],knees:THREE.Group[],ankles:THREE.Group[],sleeves:ContinuousLimb[],trousers:ContinuousLimb[]};
 // Upgrade only opt-in scenes. Existing costumes/props move with the lower limb;
 // classic scenes retain identical geometry and their original posing function.
 export function articulate(r:Rig):Articulation{
  const torso=group(r.body,[0,1.05,0]);for(const child of [...r.body.children])if(child!==torso&&!r.legs.includes(child as THREE.Group)){torso.add(child);child.position.y-=1.05;}
+ const sleeves:ContinuousLimb[]=[],trousers:ContinuousLimb[]=[];
  const elbows=r.arms.map(arm=>{
   const old=[...arm.children];arm.remove(old[0]);const joint=group(arm,[0,-.28,0]);
-  box(arm,[.37,.31,.48],[0,-.14,0],r.character.shirt,.055);
-  box(joint,[.35,.29,.46],[0,-.135,0],r.character.shirt,.055);
+  sleeves.push(createContinuousLimb(arm,{joint:.28,length:.60,top:.065,width:.37,depth:.48,lowerWidth:.35,lowerDepth:.46,bend:.145,bevel:.055},material(r.character.shirt,.8)));
   for(const c of old.slice(1))if(c.position.y<-.275){joint.add(c);c.position.y+=.28;}
   return joint;
  });
  const knees:THREE.Group[]=[],ankles:THREE.Group[]=[];
- for(const leg of r.legs){const old=[...leg.children];leg.remove(old[0]);const knee=group(leg,[0,-.43,0]),ankle=group(knee,[0,-.40,0]);knees.push(knee);ankles.push(ankle);box(leg,[.44,.44,.51],[0,-.21,0],r.character.pants,.055);box(knee,[.42,.42,.49],[0,-.20,0],r.character.pants,.055);
+ for(const leg of r.legs){const old=[...leg.children];leg.remove(old[0]);const knee=group(leg,[0,-.43,0]),ankle=group(knee,[0,-.40,0]);knees.push(knee);ankles.push(ankle);trousers.push(createContinuousLimb(leg,{joint:.43,length:.90,top:.06,width:.44,depth:.51,lowerWidth:.42,lowerDepth:.49,bend:.19,bevel:.055},material(r.character.pants,.8)));
   for(const c of old.slice(1)){if(c.position.y<-.78){ankle.add(c);c.position.y+=.83;}else if(c.position.y<-.425){knee.add(c);c.position.y+=.43;}}
  }
- return {torso,elbows,knees,ankles};
+ return {torso,elbows,knees,ankles,sleeves,trousers};
+}
+export function updateContinuousLimbs(j:Articulation){
+ for(let i=0;i<2;i++){updateContinuousLimb(j.sleeves[i],j.elbows[i].rotation.x);updateContinuousLimb(j.trousers[i],j.knees[i].rotation.x);}
 }
 type State={hipY:number,torsoX:number,torsoY:number,torsoZ:number,headX:number,arms:number[],spread:number[],elbows:number[],hips:number[],knees:number[],ankles:number[],roll:number,airborne:number};
 function state(pose:PoseName,p:number,t:number,speed:number,distance?:number,pace?:number):State{
