@@ -1520,7 +1520,7 @@
       "id": "open-again",
       "set": "house",
       "lighting": "night",
-      "narration": "Vy mở bưu kiện lần nữa. Mặt sau tấm ảnh có dòng chữ. Bấy giờ cô mới hiểu mình đã đọc sai quy tắc.",
+      "narration": "Cô mở chiếc hộp lần nữa. Mặt sau tấm ảnh có dòng chữ. Bấy giờ cô mới hiểu mình đã đọc sai quy tắc.",
       "camera": {
         "from": {
           "position": [
