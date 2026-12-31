@@ -109,3 +109,19 @@ Articulated rigs use one flexible sleeve/trouser mesh per limb; existing IK, pro
 ```sh
 npm run preview-frames -- episodes/demos/continuous-rig-preview.json --width 720
 ```
+
+### TikTok framing (default)
+
+StoryForge defaults to native 9:16 at 1080×1920 (`--width 1080`). The default
+`--framing tiktok` computes one fixed lens expansion and offset per shot
+from the authored actor motion and key signs/counters. It keeps lead actors and
+story clues away from the top, bottom and right-hand social UI; it does not
+resize the rig or alter world positions, speech timing or motion. The
+conservative composition target in this project is x = 8–82%, y = 14–72% of
+the vertical frame, with a separate band for captions around y = 68–72%.
+This is a project-specific preview target, not a guarantee for every TikTok
+device, caption or UI variant. Render a contact sheet on representative scenes
+and review against simulated UI before batch export. Use
+`--framing original` only to preserve an explicitly approved earlier composition.
+The subtitle layout is applied after audio verification, so caption timestamps
+and the approved audio remain unchanged.

@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
 import {parseEpisode,splitCaption} from '../src/schema.ts';
 import {CONTACT_PHASE} from '../src/motion.ts';
+import {tiktokCaptionLayout} from './caption-layout.ts';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 process.env.PLAYWRIGHT_BROWSERS_PATH??=path.join(root,'.storyforge','browsers');
@@ -14,13 +15,14 @@ const {chromium}=await import('playwright');
 const args=parseArgs({allowPositionals:true,options:{
  assets:{type:'string',default:'assets/private'},out:{type:'string'},
  preview:{type:'boolean',default:false},silent:{type:'boolean',default:false},'reuse-audio':{type:'string'},'timeline-file':{type:'string'},'captions-file':{type:'string'},
- width:{type:'string',default:'720'},'output-width':{type:'string',default:'1080'},
- workers:{type:'string',default:'1'},seed:{type:'string',default:'9'},'approved-take':{type:'string',multiple:true},'full-quality':{type:'boolean',default:false},help:{type:'boolean'}
+ width:{type:'string',default:'1080'},'output-width':{type:'string',default:'1080'},
+ framing:{type:'string',default:'tiktok'},workers:{type:'string',default:'1'},seed:{type:'string',default:'9'},'approved-take':{type:'string',multiple:true},'full-quality':{type:'boolean',default:false},help:{type:'boolean'}
 }});
-if(args.values.help){console.log('npm run render -- episodes/nguoi-thua.json [--assets assets/private] [--preview|--silent] [--width 720] [--workers 2] [--full-quality] [--reuse-audio APPROVED.mp4 --timeline-file timeline.json --captions-file captions.ass]');process.exit(0)}
+if(args.values.help){console.log('npm run render -- episodes/nguoi-thua.json [--assets assets/private] [--preview|--silent] [--width 720] [--workers 2] [--framing tiktok|original] [--full-quality] [--reuse-audio APPROVED.mp4 --timeline-file timeline.json --captions-file captions.ass]');process.exit(0)}
 const epPath=path.resolve(args.positionals[0]??path.join(root,'episodes/nguoi-thua.json'));
 const ep=parseEpisode(JSON.parse(fs.readFileSync(epPath,'utf8')));
 const out=path.resolve(args.values.out??path.join(root,'output',ep.slug+(args.values.silent?'-silent':'')));fs.mkdirSync(out,{recursive:true});
+const framing=args.values.framing;if(!['tiktok','original'].includes(framing))throw Error('framing must be tiktok or original');
 const workers=Number(args.values.workers);if(!Number.isInteger(workers)||workers<1||workers>3)throw new Error('workers must be an integer in 1..3');
 const width=Number(args.values.width),height=width*16/9,finalWidth=Number(args.values['output-width']),finalHeight=finalWidth*16/9;
 if(![360,540,576,720,1080].includes(width)||![360,540,720,1080].includes(finalWidth))throw new Error('Use a supported 9:16 width (360,540,576,720,1080)');
@@ -90,7 +92,7 @@ try{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(`http://127.0.0.1:${port}/?render=1`,{waitUntil:'networkidle'});
   await page.waitForFunction(()=>window.storyforgeReady===true);
-  const initialized=await page.evaluate(({ep,timeline,width,height})=>window.storyforge.load(ep,timeline,width,height),{ep,timeline,width,height});
+  const initialized=await page.evaluate(({ep,timeline,width,height,framing})=>window.storyforge.load(ep,timeline,width,height,framing),{ep,timeline,width,height,framing});
   console.log('Renderer ready:',JSON.stringify(initialized));return {page,errors};
  };
  browser=await chromium.launch(launchConfig);const {page,errors}=await openPage(browser);
@@ -122,9 +124,13 @@ try{
    const stylized=raw.replace('Style: Main,Noto Sans,69,','Style: Main,Noto Sans,74,').replaceAll('{\\fad(35,35)}','{\\fad(55,55)\\fscx96\\fscy96\\t(0,100,\\fscx104\\fscy104)\\t(100,180,\\fscx100\\fscy100)}');
    captions='captions.cinematic.ass';fs.writeFileSync(path.join(out,captions),stylized);
   }
+  if(framing==='tiktok'){
+   const safe=tiktokCaptionLayout(fs.readFileSync(path.join(out,captions),'utf8'));
+   captions='captions.tiktok.ass';fs.writeFileSync(path.join(out,captions),safe);
+  }
   const filter=`scale=${finalWidth}:${finalHeight}:flags=lanczos:in_range=full:out_range=tv,subtitles=${captions},format=yuv420p`;
   // Checkpoint independent frames. A browser restart or interrupted encode does not lose rendered shots.
-  const hash=createHash('sha256').update(JSON.stringify({ep,timeline,width,height})).update(fs.readFileSync(path.join(root,'package-lock.json')));
+  const hash=createHash('sha256').update(JSON.stringify({ep,timeline,width,height,framing})).update(fs.readFileSync(path.join(root,'package-lock.json')));
   for(const f of fs.readdirSync(path.join(root,'src')).filter(x=>x.endsWith('.ts')).sort())hash.update(fs.readFileSync(path.join(root,'src',f)));
   const frameDir=path.join(out,'frames',hash.digest('hex').slice(0,20));fs.mkdirSync(frameDir,{recursive:true});
   let reused=0,done=0;
