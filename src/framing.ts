@@ -3,7 +3,7 @@ import type { Episode, SceneSpec, Vec } from "./schema.ts";
 import { clamp01, motionSample } from "./motion.ts";
 
 export type FramingMode = "tiktok" | "original";
-export const TIKTOK_SAFE = { left: .18, right: .82, top: .14, bottom: .72 } as const;
+export const TIKTOK_SAFE = { left: .18, right: .82, top: .175, bottom: .755 } as const;
 export type PortraitFraming = { factor: number; offsetX: number; offsetY: number };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (p: number) => p < .5 ? 4*p*p*p : 1-4*(1-p)**3;
@@ -81,8 +81,8 @@ export function portraitFraming(spec:SceneSpec, characters:Episode["characters"]
   // Reserve a separate band above the characters for authored phone/CCTV
   // clues, and keep feet above the caption row when possible.
   const hasClue=spec.props.some(p=>p.text&&p.text!=="▲ ▼"&&["floor-display","counter","sign","note"].includes(p.kind));
-  const actorTop=spec.screen?.kind==="phone"?.255:spec.screen?.kind==="cctv"?.215:hasClue?.21:TIKTOK_SAFE.top;
-  const actorBottom=hasClue?.675:.655;
+  const actorTop=spec.screen?.kind==="phone"?.29:spec.screen?.kind==="cctv"?.25:hasClue?.245:TIKTOK_SAFE.top;
+  const actorBottom=hasClue?.71:.69;
   const targetW=(TIKTOK_SAFE.right-TIKTOK_SAFE.left)*2;
   const targetH=(actorBottom-actorTop)*2;
   const factor=clamp(Math.max(1,(x1-x0)/targetW,(y1-y0)/targetH),1,1.85);
